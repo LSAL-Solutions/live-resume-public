@@ -1,0 +1,29 @@
+---
+// One arm's column on the Lab: a stats strip, the answer and the "How it was answered" panel. The markup is static; the
+// script (scripts/lab.ts) fills it with textContent, never HTML, since an answer and a passage are text from a model and a
+// corpus.
+type Props = { arm: "haiku" | "super"; title: string; sub: string };
+const { arm, title, sub } = Astro.props;
+---
+<article class="sheet lab-col" data-arm={arm} aria-labelledby={`lab-h-${arm}`}>
+  <header>
+    <div>
+      <h3 id={`lab-h-${arm}`} class="h3">{title}</h3>
+      <p class="foot">{sub}</p>
+    </div>
+    <span class="tag" data-badge hidden></span>
+  </header>
+  <p class="lab-state" role="status" aria-live="polite" data-state></p>
+  <dl class="lab-stats">
+    <div><dt>First token</dt><dd data-stat="ttft">–</dd></div>
+    <div><dt>Total time</dt><dd data-stat="total">–</dd></div>
+    <div><dt>Tokens in, out</dt><dd data-stat="tokens">–</dd></div>
+    <div><dt>Cost</dt><dd data-stat="cost">–</dd></div>
+  </dl>
+  <div class="lab-answer is-empty" data-answer>Pick a question to see the answer.</div>
+  <div class="lab-problem" data-problem hidden></div>
+  <details class="lab-how" data-how>
+    <summary>How it was answered</summary>
+    <div data-how-body></div>
+  </details>
+</article>

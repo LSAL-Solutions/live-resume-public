@@ -1,0 +1,176 @@
+/* The Evals section's data display: Material 3 cards, chips, meter lists and a list, on the landing's own colours and type.
+   The M3 roles map onto the landing's variables (primary = ledger green, secondary container = tint, outline variant = rule);
+   the one colour the landing does not have is the second model's, a muted blue in M3's tertiary role. The pair passes the
+   data-viz palette checks on white (CVD ΔE 15.7, normal vision 18.0, both over 3:1), and the arms differ by shape as well as
+   colour: a circle for the first, a diamond for the second. Everything here is scoped to the section (.ev). */
+.ev{
+  --md-sys-color-primary:#1e6b3a;
+  --md-sys-color-on-primary:#ffffff;
+  --md-sys-color-secondary-container:#e1ece0;
+  --md-sys-color-on-secondary-container:#14201a;
+  --md-sys-color-tertiary:#3d5a99;
+  --md-sys-color-surface:#ffffff;
+  --md-sys-color-surface-container-low:#f4f6f3;
+  --md-sys-color-surface-container:#eef2ed;
+  --md-sys-color-on-surface:#14201a;
+  --md-sys-color-on-surface-variant:#56635b;
+  --md-sys-color-outline:#56635b;
+  --md-sys-color-outline-variant:#d6ddd5;
+  --md-sys-shape-corner-small:8px;
+  --md-sys-shape-corner-medium:12px;
+  --md-sys-shape-corner-full:9999px;
+  --ev-a:var(--md-sys-color-primary);
+  --ev-a-track:#e1ece0;
+  --ev-b:var(--md-sys-color-tertiary);
+  --ev-b-track:#e2e8f4;
+  --ev-ref:#56635b;
+  --ev-ref-track:#e9ede8;
+  --ev-grid:#e6ebe5;
+  --ev-sans:Archivo,'Helvetica Neue',Arial,sans-serif;
+  --ev-serif:'Source Serif 4',Georgia,serif;
+  background:var(--md-sys-color-surface);
+  border-top:1px solid var(--md-sys-color-outline-variant);
+}
+
+/* Type roles: label large and medium, title medium, in the landing's grotesk. */
+.ev .lbl{font:500 0.875rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface-variant)}
+.ev .lbl-m{font:500 0.75rem/1rem var(--ev-sans);letter-spacing:0.03em;color:var(--md-sys-color-on-surface-variant)}
+.ev .ttl{margin:0;font:700 1rem/1.5rem var(--ev-sans);color:var(--md-sys-color-on-surface)}
+.ev .sup{margin:4px 0 0;font:400 0.9375rem/1.5rem var(--ev-serif);color:var(--md-sys-color-on-surface-variant)}
+.ev .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Assist chips for the section's contents: 32px chips in a 44px touch target. */
+
+/* Status chips: not interactive, they say a state (a p value, a run done or not). */
+.ev-pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;box-sizing:border-box;border-radius:var(--md-sys-shape-corner-small);background:var(--md-sys-color-surface-container);color:var(--md-sys-color-on-surface);font:500 0.8125rem/1.125rem var(--ev-sans);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-pill.on{background:var(--md-sys-color-secondary-container)}
+.ev-pill.out{background:transparent;border:1px solid var(--md-sys-color-outline-variant);color:var(--md-sys-color-on-surface-variant)}
+.ev-pill svg{flex:none}
+.ev-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+
+/* The arms' marks: a circle for the first, a diamond for the second, a square for what does not depend on the model. */
+.ev .mk{display:inline-block;flex:none;width:10px;height:10px;box-sizing:border-box}
+.ev .mk-a{border-radius:50%;background:var(--ev-a)}
+.ev .mk-b{width:9px;height:9px;margin:0 0.5px;transform:rotate(45deg);border-radius:1px;background:var(--ev-b)}
+.ev .mk-ref{border-radius:2px;background:var(--ev-ref)}
+.ev-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.ev-legend li{display:inline-flex;align-items:center;gap:8px;font:500 0.8125rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface)}
+
+/* Cards. Filled for the figures at a glance, outlined for a chart. */
+.ev-card{background:var(--md-sys-color-surface);border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-corner-medium);padding:20px}
+.ev-card .hd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px}
+.ev-card .ft{margin-top:16px;padding-top:12px;border-top:1px solid var(--md-sys-color-outline-variant)}
+.ev-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+
+/* Stat tiles: a label, the figure for each arm with its mark, a line of support. Proportional figures at this size. */
+.ev-kpis{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
+.ev-tile{background:var(--md-sys-color-surface-container-low);border-radius:var(--md-sys-shape-corner-medium);padding:16px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.ev-tile .pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px}
+.ev-tile .who{font:500 0.8125rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface-variant)}
+.ev-tile .fig{font:700 1.375rem/1.75rem var(--ev-sans);letter-spacing:-0.01em;color:var(--md-sys-color-on-surface);text-align:right;white-space:nowrap}
+.ev-tile .fig.one{font-size:2.25rem;line-height:2.75rem;text-align:left}
+.ev-tile .sup{margin:0;font-size:0.875rem;line-height:1.375rem}
+
+/* A meter list: the name, the bar on a track one step lighter in the bar's own hue, the figure at the end. Where there is a
+   95% interval it is drawn over the bar's end in the page's ink. Below 600px the bar drops under the name. */
+.ev-meters{display:grid;gap:10px;margin-top:16px}
+.ev-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who fig" "bar bar";align-items:center;gap:6px 12px}
+.ev-meter .who{grid-area:who;display:inline-flex;align-items:center;gap:8px;min-width:0;font:500 0.8125rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface)}
+.ev-meter .fig{grid-area:fig;font:700 0.9375rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-meter .bar{grid-area:bar;position:relative;height:16px;display:flex;align-items:center}
+.ev-meter .trk{position:relative;flex:1 1 auto;height:10px;border-radius:var(--md-sys-shape-corner-full);overflow:hidden;background:var(--ev-ref-track)}
+.ev-meter .fil{position:absolute;left:0;top:0;bottom:0;border-radius:var(--md-sys-shape-corner-full);background:var(--ev-ref)}
+.ev-meter.ev-a .trk{background:var(--ev-a-track)}
+.ev-meter.ev-a .fil{background:var(--ev-a)}
+.ev-meter.ev-b .trk{background:var(--ev-b-track)}
+.ev-meter.ev-b .fil{background:var(--ev-b)}
+.ev-meter .ci{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--md-sys-color-on-surface);opacity:0.7}
+.ev-meter .ci::before,.ev-meter .ci::after{content:"";position:absolute;top:-4px;width:2px;height:10px;background:inherit}
+.ev-meter .ci::before{left:-1px}
+.ev-meter .ci::after{right:-1px}
+/* The row lays out by the width of its card, not the window's: name, bar and figure on one line once the bar keeps 200px. */
+.ev-meters{container-type:inline-size}
+@container (min-width:440px){
+  .ev-meters:not(.wide) .ev-meter{grid-template-columns:140px minmax(0,1fr) 92px;grid-template-areas:"who bar fig"}
+}
+@container (min-width:520px){
+  .ev-meters.wide .ev-meter{grid-template-columns:200px minmax(0,1fr) 92px;grid-template-areas:"who bar fig"}
+}
+.ev-group + .ev-group{margin-top:20px;padding-top:16px;border-top:1px solid var(--md-sys-color-outline-variant)}
+
+/* The time plot: one row per percentile, a lane per arm (its interval, its dot, its figure), on a shared log axis. */
+.ev-plot{margin-top:16px}
+.ev-prow{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--md-sys-color-outline-variant)}
+.ev-prow:first-child{border-top:0;padding-top:0}
+.ev-prow .nm{font:500 0.875rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface)}
+.ev-prow .gap{font:400 0.875rem/1.375rem var(--ev-serif);color:var(--md-sys-color-on-surface-variant)}
+.ev-pcell{position:relative;padding:2px 0}
+.ev-pcell .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--ev-grid)}
+.ev-lane{position:relative;height:24px}
+.ev-lane .wh{position:absolute;top:50%;height:2px;margin-top:-1px;border-radius:1px;opacity:0.45}
+.ev-lane .dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;box-shadow:0 0 0 2px #ffffff}
+.ev-lane .dot.mk-b{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+.ev-lane.ev-a .wh{background:var(--ev-a)}
+.ev-lane.ev-b .wh{background:var(--ev-b)}
+.ev-lane .val{position:absolute;top:50%;transform:translateY(-50%);font:700 0.8125rem/1rem var(--ev-sans);color:var(--md-sys-color-on-surface);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-axis{position:relative;height:20px;margin-top:4px}
+.ev-axis span{position:absolute;top:0;transform:translateX(-50%);font:500 0.75rem/1rem var(--ev-sans);color:var(--md-sys-color-on-surface-variant);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev-axis span:first-child{transform:none}
+.ev-axis span:last-child{transform:translateX(-100%)}
+.ev-axrow{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+.ev-axrow .pad{display:none}
+.ev-plotwrap{container-type:inline-size}
+@container (min-width:680px){
+  .ev-prow,.ev-axrow{grid-template-columns:150px minmax(0,1fr) 240px;align-items:center}
+  .ev-axrow .pad{display:block}
+}
+
+/* An M3 list for the studies still running: a leading icon in a tonal circle, headline, supporting text, trailing status. */
+.ev-list{list-style:none;margin:24px 0 0;padding:0;max-width:840px}
+.ev-li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 16px;padding:16px 0}
+.ev-li + .ev-li{border-top:1px solid var(--md-sys-color-outline-variant)}
+.ev-li .ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.ev-li .body{min-width:0}
+.ev-li .hl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.ev-li .ev-pills{margin-top:12px}
+
+/* Table view: the chart's twin, every figure with its interval, behind a text button. */
+.ev-tv{margin-top:12px}
+.ev-tv summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:var(--md-sys-shape-corner-full);font:500 0.875rem/1.25rem var(--ev-sans);color:var(--md-sys-color-primary);cursor:pointer;list-style:none;transition:background-color 150ms ease}
+.ev-tv summary::-webkit-details-marker{display:none}
+.ev-tv summary svg{transition:transform 200ms cubic-bezier(0.2,0,0,1)}
+.ev-tv[open] summary svg{transform:rotate(180deg)}
+.ev-tv summary:focus-visible{outline:none;box-shadow:0 0 0 2px #ffffff,0 0 0 4px var(--md-sys-color-primary)}
+.ev-tv .sheet{margin-top:8px}
+
+@media (hover:hover) and (pointer:fine){
+  .ev-tv summary:hover{background:rgba(30,107,58,0.08)}
+}
+@media (prefers-reduced-motion:reduce){.ev-tv summary svg{transition:none}}
+/* "Open the runs": an M3 filled tonal button, the one call to action in the section, to the runs' table. */
+.ev-open{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px 0 16px;box-sizing:border-box;border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);font:500 0.875rem/1.25rem var(--ev-sans);text-decoration:none;transition:background-color 150ms cubic-bezier(0.2,0,0,1)}
+.ev-open:focus-visible{outline:none;box-shadow:0 0 0 2px #ffffff,0 0 0 4px var(--md-sys-color-primary)}
+.ev-open:active{transform:translateY(1px)}
+@media (hover:hover) and (pointer:fine){.ev-open:hover{background:#d3e3d2}}
+@media (prefers-reduced-motion:reduce){.ev-open{transition:none}.ev-open:active{transform:none}}
+/* The runs' table: a cell is the verdict and its trace link on one centred row, then what reached the model below. */
+.ev-runs td{vertical-align:top}
+.ev-run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.ev-run .ext{min-height:32px}
+.ev-runs td .sub{display:block;margin-top:8px}
+/* Above a runs' table: each model's whole run, one Langfuse session page per model. */
+.ev-sessions{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;margin:8px 0 0;font:400 0.875rem/1.25rem var(--ev-sans);color:var(--md-sys-color-on-surface-variant)}
+.ev-sessions span{flex-basis:100%}
+@media (min-width:600px){.ev-sessions span{flex-basis:auto}}
+@media (min-width:600px){
+  .ev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:840px){
+  .ev-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1200px){
+  .ev-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (forced-colors:active){
+  .ev .mk,.ev-meter .fil,.ev-lane .dot{forced-color-adjust:none}
+}

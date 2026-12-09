@@ -1,0 +1,47 @@
+---
+// The build: Harness Build (specs/Harness Build.dc.html), the harness and the platforms on it, built as a site you can
+// scroll or play. It is the animation behind the landing's "Watch the build" links, at /build, and only that: its
+// buttons open the live work, not other pages of this site. Its
+// head is the design's helmet: its fonts, its page ground, and the three values the engine reads from window before it
+// starts (the 48 scenes, playback, the tweak defaults). The page itself is two React islands, rendered in the browser
+// as in the design: the build and the Ask palette (mode "landing"). Under them, the build's first frame as plain HTML
+// (FirstFrame.astro), so the site plan shows while their code loads; the build takes it away once it has drawn.
+import "../styles/build-topbar.css";
+import AskPalette from "../components/harness-build/AskPalette.jsx";
+import FirstFrame from "../components/harness-build/FirstFrame.astro";
+import HarnessBuildApp from "../components/harness-build/HarnessBuildApp.jsx";
+import { SCENES } from "../components/harness-build/scenes.js";
+
+// Hidden (owner, 2026-12-08: it doesn't add value). Nothing on the site links here any more, and /build sends a visitor to
+// the landing. The code stays as it was: to bring the page back, set SHOWN to true and put the "Watch the build" links
+// back in components/landing/Cover.astro and Notes.astro (Note 1). Rendered per request while hidden, so the redirect is
+// the server's (a prerendered page could only redirect with a holding page); remove the line below with it.
+export const prerender = false;
+const SHOWN = false;
+if (!SHOWN) return Astro.redirect("/");
+
+const boot = [
+  `window.OM_SCENES = ${JSON.stringify(JSON.stringify(SCENES))};`,
+  `window.OM_PLAYBACK = '{"mode":"loop"}';`,
+  `window.TWEAK_DEFAULTS = {"motionEditor":true,"mode":"Scroll","labels":true,"captions":true};`,
+].join("\n");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch the build | Leo Coleman</title>
+    <meta name="description" content="Watch the agent harness and the platforms on it go up, one build at a time: scroll it, play it, or ask about it." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Roboto:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+    <style is:global>html,body{margin:0;background:#f4f6f3}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}a{color:#1e6b3a}a:hover{color:#14201a}[data-hb-root] :is(button,a,[role=slider]):focus-visible{outline:none!important;box-shadow:0 0 0 2px #f4f6f3,0 0 0 4px #1e6b3a!important}</style>
+    <script is:inline set:html={boot}></script>
+  </head>
+  <body>
+    <FirstFrame />
+    <HarnessBuildApp client:only="react" />
+    <AskPalette client:only="react" mode="landing" />
+  </body>
+</html>

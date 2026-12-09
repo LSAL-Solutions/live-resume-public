@@ -1,0 +1,115 @@
+---
+// Note 5, "Storage by path", as a UML component diagram. HarnessBackend, the one part the note is about, extends Deep
+// Agents' CompositeBackend, checks each operation once (an absolute path, the mount's write and delete rights, a 128 KiB
+// write cap: Note 2's table) and routes it by path. It provides the BackendProtocol interface (nine operations, each with an
+// async twin, and a tenth, execute, on a sandbox). The eight routes are the rows of Note 5's table: each edge carries the
+// path group and a tag for its access; the three PostgresStore rows share one PostgresStore, and pgvector takes two. Deep
+// Agents' own backends are on the page tone, the harness's own (BoardBackend, VectorBackend, TensorBackend, AxisBackend)
+// are white, and the Estate console is an outside component that reads the work schema live (dashed). Styles are the
+// shared classes in styles/uml.css; the SVG is static.
+---
+<figure class="uml att">
+<p class="foot uml-swipe">Swipe sideways for the whole diagram.</p>
+<div class="uml-scroll">
+<svg viewBox="0 0 1080 688" width="1080" height="688" role="img" aria-label="UML component diagram of the harness's file storage. HarnessBackend, a component that extends Deep Agents' CompositeBackend, provides the BackendProtocol interface: nine operations, each with an async twin, and a sandbox adds a tenth, execute. It checks each operation once, for an absolute path, the mount's write and delete rights and a 128 KiB write cap, and then routes it by path. The root path, the default, goes to the team's sandbox pod or the thread's LangGraph state, read and write, and is the only place files are deleted. The paths /memories/user/, /agent/ and /team/ go to PostgresStore, read and write, across threads. The path /skills/learned/ goes to PostgresStore, read and write, so playbooks an agent learns are kept. The paths /policies/, /skills/org/, /memories/project/, /traces/ and /issues/ go to the same PostgresStore, kept by operators and read-only to agents. The path /knowledge/ goes to pgvector through VectorBackend, read and write, and /library/ goes to the same pgvector, read-only; pgvector is embedded by Nemotron and searched by meaning. The path /tensors/ goes to TensorStore, zarr v3, through TensorBackend, read-only with read and scan caps. The path /board/ goes to the Postgres work schema through BoardBackend, where edits become board intents that the Estate console, an outside component, reads live. The path /axis/ goes to Axis Learning's API through AxisBackend, read-only, and only for a run acting for that household." style="min-width:760px">
+<defs>
+<marker id="sp-head" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="u-heada" d="M0 1 L11 6 L0 11 Z"/></marker>
+<marker id="sp-open" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path class="u-open" d="M1 1 L10 6 L1 11"/></marker>
+</defs>
+<!-- Provided interface: BackendProtocol -->
+<line class="u-edge" x1="56" y1="44" x2="56" y2="80"/>
+<circle class="u-lolly" cx="56" cy="36" r="8"/>
+<text class="u-name" x="76" y="32">BackendProtocol</text>
+<text class="u-note" x="76" y="50">nine operations, each with an async twin; a sandbox adds a tenth, execute</text>
+<!-- HarnessBackend -->
+<rect class="u-key" x="24" y="80" width="272" height="584" rx="6"/>
+<text class="u-ster u-onv" x="40" y="108">«component»</text>
+<text class="u-name u-on" x="40" y="128">HarnessBackend</text>
+<text class="u-attr u-onv" x="40" y="148">extends Deep Agents’ CompositeBackend</text>
+<line class="u-divk" x1="24" y1="176" x2="296" y2="176"/>
+<text class="u-name u-on" x="40" y="269">Checks each operation once</text>
+<text class="u-attr u-onv" x="40" y="293">for an absolute path</text>
+<text class="u-attr u-onv" x="40" y="313">the mount’s write and delete rights</text>
+<text class="u-attr u-onv" x="40" y="333">a 128 KiB write cap</text>
+<line class="u-divk" x1="24" y1="420" x2="296" y2="420"/>
+<text class="u-name u-on" x="40" y="521">Then routes it by path</text>
+<rect class="u-ext" x="40" y="537" width="18" height="12" rx="3"/>
+<text class="u-attr u-onv" x="68" y="547">to Deep Agents’ own backends</text>
+<rect class="u-own" x="40" y="559" width="18" height="12" rx="3"/>
+<text class="u-attr u-onv" x="68" y="569">or to the harness’s own backends</text>
+<!-- Backends -->
+<rect class="u-ext" x="680" y="80" width="200" height="96" rx="6"/>
+<text class="u-ster" x="696" y="104">«Deep Agents backends»</text>
+<text class="u-attr" x="696" y="126">The team’s sandbox pod</text>
+<text class="u-note" x="696" y="142">or</text>
+<text class="u-attr" x="696" y="158">The thread’s LangGraph state</text>
+<rect class="u-ext" x="680" y="192" width="200" height="160" rx="6"/>
+<text class="u-ster" x="696" y="264">«Deep Agents backend»</text>
+<text class="u-name" x="696" y="284">PostgresStore</text>
+<rect class="u-own" x="680" y="368" width="200" height="104" rx="6"/>
+<text class="u-ster" x="696" y="394">«VectorBackend»</text>
+<text class="u-name" x="696" y="414">pgvector</text>
+<text class="u-note" x="696" y="434">embedded by Nemotron,</text>
+<text class="u-note" x="696" y="450">searched by meaning</text>
+<rect class="u-own" x="680" y="488" width="200" height="48" rx="6"/>
+<text class="u-ster" x="696" y="507">«TensorBackend»</text>
+<text class="u-name" x="696" y="525">TensorStore, zarr v3</text>
+<rect class="u-own" x="680" y="552" width="200" height="48" rx="6"/>
+<text class="u-ster" x="696" y="571">«BoardBackend»</text>
+<text class="u-name" x="696" y="589">Postgres work schema</text>
+<rect class="u-own" x="680" y="616" width="200" height="48" rx="6"/>
+<text class="u-ster" x="696" y="635">«AxisBackend»</text>
+<text class="u-name" x="696" y="653">Axis Learning’s API</text>
+<!-- Estate console reads the work schema live -->
+<rect class="u-ext" x="944" y="552" width="112" height="48" rx="6"/>
+<text class="u-ster" x="1000" y="571" text-anchor="middle">«component»</text>
+<text class="u-name" x="1000" y="589" text-anchor="middle">Estate console</text>
+<path class="u-dep" d="M944 576 H880" marker-end="url(#sp-open)"/>
+<text class="u-lbl" x="912" y="568" text-anchor="middle">reads live</text>
+<!-- Routes, one per path group -->
+<path class="u-acc" d="M296 128 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="122">/</text>
+<text class="u-note" x="332" y="122">the default</text>
+<rect class="u-tag" x="320" y="136" width="84" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="149">read and write</text>
+<text class="u-note" x="412" y="149">the only place files are deleted</text>
+<path class="u-acc" d="M296 216 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="210">/memories/user/, /agent/, /team/</text>
+<rect class="u-tag" x="320" y="224" width="84" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="237">read and write</text>
+<text class="u-note" x="412" y="237">across threads</text>
+<path class="u-acc" d="M296 272 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="266">/skills/learned/</text>
+<rect class="u-tag" x="320" y="280" width="84" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="293">read and write</text>
+<text class="u-note" x="412" y="293">playbooks an agent learns are kept</text>
+<path class="u-acc" d="M296 328 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="322">/policies/, /skills/org/, /memories/project/, /traces/, /issues/</text>
+<rect class="u-tagro" x="320" y="336" width="62" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="349">read-only</text>
+<text class="u-note" x="390" y="349">to agents; kept by operators</text>
+<path class="u-acc" d="M296 392 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="386">/knowledge/</text>
+<rect class="u-tag" x="320" y="400" width="84" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="413">read and write</text>
+<path class="u-acc" d="M296 448 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="442">/library/</text>
+<rect class="u-tagro" x="320" y="456" width="62" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="469">read-only</text>
+<path class="u-acc" d="M296 512 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="506">/tensors/</text>
+<rect class="u-tagro" x="320" y="520" width="62" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="533">read-only</text>
+<text class="u-note" x="390" y="533">with read and scan caps</text>
+<path class="u-acc" d="M296 576 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="570">/board/</text>
+<rect class="u-tag" x="320" y="584" width="144" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="597">edits become board intents</text>
+<path class="u-acc" d="M296 640 H677" marker-end="url(#sp-head)"/>
+<text class="u-path" x="320" y="634">/axis/</text>
+<rect class="u-tagro" x="320" y="648" width="62" height="18" rx="4"/>
+<text class="u-tagt" x="328" y="661">read-only</text>
+<text class="u-note" x="390" y="661">only for a run acting for that household</text>
+</svg>
+</div>
+</figure>

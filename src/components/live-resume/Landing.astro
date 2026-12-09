@@ -1,0 +1,158 @@
+---
+// Live Résumé's landing (myliveresi.com): the design's markup ("Live Résumé Landing", its Landing frames), copy as it has it.
+// The design's artboard sizes are gone (the page takes its own height), and the theme is set on <html> by the page.
+// Where a link pointed at the design tool's next frame or at nothing, see START and CONTACT below.
+//
+// START: the design sends "Build your site" to the app's first screen, which isn't live yet; until it is, the four buttons
+// open an email to Leo asking for early access. Point START at the app's sign-up when it exists.
+const START = "mailto:lcoleman0422@yahoo.com?subject=" + encodeURIComponent("Live Résumé: early access");
+const CONTACT = "mailto:lcoleman0422@yahoo.com?subject=" + encodeURIComponent("Live Résumé");
+---
+  <header class="wrap nav">
+    <a class="mark" href="#top">Live Résumé</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a class="hide-sm" href="#signin">Sign in</a>
+      <a class="btn btn-primary" href={START}>Build your site</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 class="h1" id="hero-title">A résumé that shows its work.</h1>
+        <p class="lede">Connect your sites, repos and files. You get a page where every claim links to its source.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={START}>Build your site</a>
+          <a class="btn btn-quiet" href="#example">See Leo's site</a>
+        </div>
+      </div>
+      <figure class="claim" style="margin: 0" aria-label="A claim from Leo Coleman's live résumé">
+        <span class="claim-site">leo.liveresume.site</span>
+        <p class="claim-text">Quantlay runs five models across a three-node DGX Spark cluster that Leo operates himself.</p>
+        <button type="button" class="src-toggle" aria-expanded="true" aria-controls="claim-source" data-src-toggle>Hide source</button>
+        <div class="src-wrap" data-open="true" aria-hidden="false">
+          <div class="src-clip">
+            <div class="src" id="claim-source">
+              <span class="src-where">From quantlay.world, the System page</span>
+              <p class="src-quote">“Five models, three DGX Spark nodes, one NATS JetStream bus.”</p>
+              <span class="src-meta">Saved 4 October 2026. Approved by Leo.</span>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wrap sources" aria-label="Where it reads from">
+      <p>It builds from the places your work already lives.</p>
+      <div class="logos">
+        <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="GitHub"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor"></path></svg>
+        <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="GitLab"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z" fill="currentColor"></path></svg>
+        <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="LinkedIn"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="currentColor"></path></svg>
+        <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="Dribbble"><path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z" fill="currentColor"></path></svg>
+        <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="Behance"><path d="M16.969 16.927a2.561 2.561 0 0 0 1.901.677 2.501 2.501 0 0 0 1.531-.475c.362-.235.636-.584.779-.99h2.585a5.091 5.091 0 0 1-1.9 2.896 5.292 5.292 0 0 1-3.091.88 5.839 5.839 0 0 1-2.284-.433 4.871 4.871 0 0 1-1.723-1.211 5.657 5.657 0 0 1-1.08-1.874 7.057 7.057 0 0 1-.383-2.393c-.005-.8.129-1.595.396-2.349a5.313 5.313 0 0 1 5.088-3.604 4.87 4.87 0 0 1 2.376.563c.661.362 1.231.87 1.668 1.485a6.2 6.2 0 0 1 .943 2.133c.194.821.263 1.666.205 2.508h-7.699c-.063.79.184 1.574.688 2.187ZM6.947 4.084a8.065 8.065 0 0 1 1.928.198 4.29 4.29 0 0 1 1.49.638c.418.303.748.711.958 1.182.241.579.357 1.203.341 1.83a3.506 3.506 0 0 1-.506 1.961 3.726 3.726 0 0 1-1.503 1.287 3.588 3.588 0 0 1 2.027 1.437c.464.747.697 1.615.67 2.494a4.593 4.593 0 0 1-.423 2.032 3.945 3.945 0 0 1-1.163 1.413 5.114 5.114 0 0 1-1.683.807 7.135 7.135 0 0 1-1.928.259H0V4.084h6.947Zm-.235 12.9c.308.004.616-.029.916-.099a2.18 2.18 0 0 0 .766-.332c.228-.158.411-.371.534-.619.142-.317.208-.663.191-1.009a2.08 2.08 0 0 0-.642-1.715 2.618 2.618 0 0 0-1.696-.505h-3.54v4.279h3.471Zm13.635-5.967a2.13 2.13 0 0 0-1.654-.619 2.336 2.336 0 0 0-1.163.259 2.474 2.474 0 0 0-.738.62 2.359 2.359 0 0 0-.396.792c-.074.239-.12.485-.137.734h4.769a3.239 3.239 0 0 0-.679-1.785l-.002-.001Zm-13.813-.648a2.254 2.254 0 0 0 1.423-.433c.399-.355.607-.88.56-1.413a1.916 1.916 0 0 0-.178-.891 1.298 1.298 0 0 0-.495-.533 1.851 1.851 0 0 0-.711-.274 3.966 3.966 0 0 0-.835-.073H3.241v3.631h3.293v-.014ZM21.62 5.122h-5.976v1.527h5.976V5.122Z" fill="currentColor"></path></svg>
+        <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="ORCID"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" fill="currentColor"></path></svg>
+      </div>
+    </section>
+
+    <section class="wrap section" id="example" aria-labelledby="see-title">
+      <div class="stack">
+        <h2 class="h2" id="see-title">Send this instead of a PDF.</h2>
+        <p class="lede">A page with your work running, the reasoning behind it, and the source under every claim.</p>
+      </div>
+      <div class="shots">
+        <img class="shot-desk" src="/live-resume/site-laptop.png" loading="lazy" decoding="async" alt="Leo Coleman's live résumé on a laptop: his name, the headline Applied AI. Delivered end to end, the Quantlay project card and a chat panel for questions." width="1440" height="900">
+        <img class="shot-phone" src="/live-resume/site-phone.png" loading="lazy" decoding="async" alt="The same page on a phone, with Work, Ask and Profile tabs at the bottom." width="390" height="844">
+      </div>
+    </section>
+
+    <section class="wrap section" id="how" aria-labelledby="how-title">
+      <h2 class="h2" id="how-title">Four steps from your work to a page.</h2>
+      <ol class="rail" style="list-style: none; padding: 0; margin-bottom: 0">
+        <li class="step"><h3>Connect</h3><p>Add your sites, repositories and files. It reads only what you choose.</p></li>
+        <li class="step"><h3>Review</h3><p>Every sentence arrives with its source. Approve it, fix it or cut it.</p></li>
+        <li class="step"><h3>Answer</h3><p>A short interview about your own work, answered in your own words.</p></li>
+        <li class="step"><h3>Publish</h3><p>Choose how long your page stays live and share the link. You pay at this step.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap section" aria-labelledby="depth-title">
+      <div class="depth">
+        <div class="stack">
+          <h2 class="h2" id="depth-title">It asks what only the builder would know.</h2>
+          <p class="lede">Anyone can generate an app now. The interview shows what it took to build yours and keep it running.</p>
+        </div>
+        <figure class="qa" style="margin: 0">
+          <p class="qa-q">Your services talk over NATS JetStream. Why that instead of Kafka, and what did it cost you?</p>
+          <p class="qa-a">Kafka was more than three nodes could carry next to five models. JetStream gave me persistence and replay in one binary. The cost was looser delivery guarantees, so every consumer had to be idempotent.</p>
+          <figcaption class="qa-who">Leo Coleman, on Quantlay</figcaption>
+        </figure>
+      </div>
+      <dl class="facets">
+        <div><dt>Runs</dt><dd>Your live work is checked, and so is who operates it.</dd></div>
+        <div><dt>Endures</dt><dd>How long it has been kept alive, read from its history.</dd></div>
+        <div><dt>Reasoned</dt><dd>Your answers to the interview, dated and unedited by us.</dd></div>
+        <div><dt>Confirmed</dt><dd>People you name vouch for specific claims.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap section" aria-labelledby="ask-title">
+      <h2 class="h2" id="ask-title">Visitors ask. It answers from what you approved.</h2>
+      <div class="bento">
+        <div class="cell-chat">
+          <p class="ask-q">A visitor asked: What runs on the three DGX Spark nodes?</p>
+          <p class="ask-a">Five models, served across a three-node cluster that Leo runs himself, with NATS JetStream carrying messages between the services.</p>
+          <div class="ask-src"><a href="#example">quantlay.world, System page</a><a href="#example">Leo's interview answer</a></div>
+        </div>
+        <div class="cell-panel">
+          <h3>When your page has no answer, it says so.</h3>
+          <p>The question goes to your inbox, with the visitor's email if they left one. Answer once and it can use that next time.</p>
+        </div>
+        <div class="cell-shot">
+          <img src="/live-resume/ask-phone.png" loading="lazy" decoding="async" alt="The Ask tab of Leo's live résumé on a phone: an agent that answers from his résumé and project write-ups, with suggested questions." width="390" height="630">
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pricing" aria-labelledby="price-title">
+      <div class="pricing">
+        <div class="stack">
+          <h2 class="h2" id="price-title">Pay once, for as long as your search takes.</h2>
+          <p class="lede">Building and previewing are free. Nothing renews, and your page stays up to read after the pass ends.</p>
+        </div>
+        <div>
+          <div class="passes">
+            <div class="pass"><span class="pass-name">30 days</span><span class="pass-price">$29</span><span class="pass-inc">One template, the question inbox and a PDF copy.</span><span class="pass-per">$29 a month</span></div>
+            <div class="pass pass-main"><span class="pass-name">90 days</span><span class="pass-price">$69</span><span class="pass-inc">Covers a typical search. Adds your own domain and refreshes when your work changes.</span><span class="pass-per">$23 a month</span></div>
+            <div class="pass"><span class="pass-name">180 days</span><span class="pass-price">$119</span><span class="pass-inc">Adds a second template for work that spans two kinds of proof.</span><span class="pass-per">$20 a month</span></div>
+          </div>
+          <div class="pricing-cta"><a class="btn btn-primary" href={START}>Build your site</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="faq-title">
+      <h2 class="h2" id="faq-title">Before you start</h2>
+      <div class="faq">
+        <details open=""><summary>Do I pay anything to try it?<svg class="faq-icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" fill="currentColor"></path></svg></summary><p>No. Connecting your work, reviewing claims and the interview are free. You pay when you publish.</p></details>
+        <details><summary>What happens when my pass ends?<svg class="faq-icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" fill="currentColor"></path></svg></summary><p>Your page stays up and you can export it. The question inbox and refreshes pause until you start another pass.</p></details>
+        <details><summary>Do you read my LinkedIn profile?<svg class="faq-icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" fill="currentColor"></path></svg></summary><p>Only if you sign in with LinkedIn or upload your data export. Profiles are never scraped.</p></details>
+        <details><summary>I built my projects with AI. Is that a problem?<svg class="faq-icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" fill="currentColor"></path></svg></summary><p>No. Your page can say so. What it shows is what you had to know to build and run the work, which is what a hiring manager wants to see.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap close" id="start" aria-labelledby="close-title">
+      <h2 class="h2" id="close-title">Start with the work you already have.</h2>
+      <p class="lede">Free until you publish.</p>
+      <a class="btn btn-primary" href={START}>Build your site</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+   <div class="foot-in">
+    <a class="mark" href="#top" style="font-size: 20px">Live Résumé</a>
+    <nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href={CONTACT}>Contact</a></nav>
+    <span>© 2026 Live Résumé</span>
+   </div>
+  </footer>

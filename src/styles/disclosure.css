@@ -1,0 +1,96 @@
+/* Progressive disclosure on the landing: the page stays short to scan and every detail stays one click away.
+   The section bar (components/landing/SectionBar.astro) sticks to the top and marks the section in view with an M3 tab
+   indicator; the audience chips under the cover send a recruiter and an engineer to their parts; and each harness note
+   and each part of the Evals is a fold (details.fold): its title and a one-line gist show, the body opens on a click, and a
+   link to anything inside a fold opens it (scripts/disclosure.ts). A closed fold's text is still found by the browser's
+   find in page, and printing opens every fold. Colours and type are the landing's own (styles/landing.css). */
+
+/* Skip link: off screen until it has focus. */
+.skip{position:absolute;left:16px;top:-64px;z-index:30;padding:10px 16px;border-radius:6px;background:#14201a;color:#f4f6f3;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25rem;text-decoration:none}
+.skip:focus{top:16px;outline:none;box-shadow:0 0 0 2px #f4f6f3,0 0 0 4px #1e6b3a}
+
+/* Anchors land below the bar. */
+main [id]{scroll-margin-top:72px}
+main:focus{outline:none}
+
+/* The section bar. */
+.secbar-sentinel{height:1px;margin-bottom:-1px}
+.secbar{position:sticky;top:0;z-index:15;background:#f4f6f3;transition:background-color 200ms ease,box-shadow 200ms ease}
+.secbar.is-stuck{background:#ffffff;box-shadow:0 1px 0 #d6ddd5}
+.secbar-in{display:flex;align-items:center;gap:16px;min-height:52px}
+.secbar-links{flex:1 1 auto;min-width:0;display:flex;gap:0;margin:0 0 0 -12px;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.secbar-links::-webkit-scrollbar{display:none}
+.secbar-links a{position:relative;display:inline-flex;align-items:center;min-height:52px;padding:0 12px;box-sizing:border-box;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25rem;color:#56635b;text-decoration:none;white-space:nowrap;transition:color 150ms ease}
+.secbar-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#1e6b3a;transform:scaleX(0);transition:transform 300ms cubic-bezier(0.2,0,0,1)}
+.secbar-links a[aria-current]{color:#14201a}
+.secbar-links a[aria-current]::after{transform:scaleX(1)}
+.secbar-links a:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #1e6b3a;border-radius:6px}
+/* The résumé menu and "Email Leo" are the header's; the bar shows its own only once the header has scrolled away. */
+.secbar-cta{display:none;align-items:center;gap:8px 20px;flex:none;visibility:hidden;opacity:0;transition:opacity 200ms ease,visibility 0s linear 200ms}
+.secbar.is-stuck .secbar-cta{visibility:visible;opacity:1;transition:opacity 200ms ease}
+.secbar-cta .btn{min-height:40px;padding:0 16px}
+@media (min-width:900px){.secbar-cta{display:flex}}
+
+/* Audience chips under the cover: M3 assist chips, 32px in a 44px touch target. */
+.jump{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 8px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#14201a}
+.jump a > span{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 10px;box-sizing:border-box;border:1px solid #d6ddd5;border-radius:8px;background:#ffffff;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25rem;transition:background-color 150ms ease,border-color 150ms ease}
+.jump a > span svg{flex:none;color:#1e6b3a}
+.jump a:focus-visible{box-shadow:none}
+.jump a:focus-visible > span{box-shadow:0 0 0 2px #f4f6f3,0 0 0 4px #1e6b3a}
+
+/* Folds. */
+.folds{margin-top:40px;border-bottom:1px solid #d6ddd5}
+.fold{border-top:1px solid #d6ddd5}
+.fold > summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 40px;column-gap:16px;align-items:start;padding:24px 0;cursor:pointer;border-radius:8px}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary:focus-visible{outline:none;box-shadow:0 0 0 2px #ffffff,0 0 0 4px #1e6b3a}
+.fold > summary > .h3{grid-column:1;grid-row:1;margin:0}
+.fold-gist{grid-column:1;grid-row:2;display:block;margin-top:6px;max-width:720px;font-size:1rem;line-height:1.625;color:#56635b}
+.fold-ic{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:#14201a;transition:background-color 150ms ease,transform 300ms cubic-bezier(0.2,0,0,1)}
+.fold[open] > summary .fold-ic{transform:rotate(180deg)}
+.fold-bd{padding:0 0 48px}
+.fold-bd > .nhead:first-child{justify-content:flex-end;margin-top:-8px}
+.fold-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:24px}
+/* The notes as an index: closed, each note is one ledger row, its gist held to two lines; on a wide screen its title sits
+   beside the gist, so the seven read as a contents list. Open, the gist shows whole and the note runs full width under its
+   row, so nothing moves sideways. */
+.folds-index .fold > summary{padding:20px 0}
+.folds-index .fold-gist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.folds-index .fold[open] .fold-gist{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}
+@media (min-width:1024px){
+  .folds-index .fold > summary{grid-template-columns:minmax(0,340px) minmax(0,1fr) 40px;column-gap:32px;align-items:baseline;padding:16px 0}
+  .folds-index .fold-gist{grid-column:2;grid-row:1;margin-top:0}
+  .folds-index .fold-ic{grid-column:3;grid-row:1;align-self:center}
+}
+.fold-all{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-right:-12px;border:0;border-radius:9999px;background:transparent;color:#1e6b3a;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25rem;cursor:pointer;transition:background-color 150ms ease}
+.fold-all:focus-visible{outline:none;box-shadow:0 0 0 2px #ffffff,0 0 0 4px #1e6b3a}
+
+/* Table view under a diagram: the note's own table, every row, behind a text button. */
+.tview{margin-top:12px}
+.tview > summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:9999px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.25rem;color:#1e6b3a;cursor:pointer;list-style:none;transition:background-color 150ms ease}
+.tview > summary::-webkit-details-marker{display:none}
+.tview > summary svg{transition:transform 200ms cubic-bezier(0.2,0,0,1)}
+.tview[open] > summary svg{transform:rotate(180deg)}
+.tview > summary:focus-visible{outline:none;box-shadow:0 0 0 2px #ffffff,0 0 0 4px #1e6b3a}
+.tview > .sheet{margin-top:8px}
+
+/* Opening and closing animate where the browser can size to auto; elsewhere they snap. */
+@supports (interpolate-size:allow-keywords){
+  .fold{interpolate-size:allow-keywords}
+  .fold::details-content{block-size:0;overflow-y:clip;transition:block-size 400ms cubic-bezier(0.2,0,0,1),content-visibility 400ms allow-discrete}
+  .fold[open]::details-content{block-size:auto}
+}
+@media (hover:hover) and (pointer:fine){
+  .secbar-links a:hover{color:#14201a}
+  .jump a:hover > span{background:#e1ece0;border-color:#e1ece0}
+  .fold > summary:hover .fold-ic{background:rgba(20,32,26,0.06)}
+  .fold-all:hover,.tview > summary:hover{background:rgba(30,107,58,0.08)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fold::details-content{transition:none !important}
+  .fold-ic,.secbar-links a::after,.tview > summary svg{transition:none}
+}
+@media print{
+  .secbar,.skip,.fold-all{display:none}
+}

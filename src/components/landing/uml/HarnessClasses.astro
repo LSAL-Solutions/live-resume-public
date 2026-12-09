@@ -1,0 +1,151 @@
+---
+// Note 2's class diagram. The top package holds the Deep Agents and LangChain classes that the harness extends, and the bottom package holds the
+// harness's own classes with their rules. Every extends edge and every rule is taken from the table in Notes.astro (Note 2, lines 80-128): the "Extends"
+// column gives the parent and "What it holds for every agent" gives the rule, cut to a few words. Classes that share a parent and a rule in one table row
+// share a box, and the edges into one parent merge into one trunk. AgentBuilder, its "adds these layers" line and the two notes come from the paragraph
+// before the table and the two tag groups after it. The markup is static; the look comes from styles/uml.css.
+---
+<figure class="uml att">
+<p class="foot uml-swipe">Swipe sideways for the whole diagram.</p>
+<div class="uml-scroll">
+<svg viewBox="0 0 1080 768" width="1080" height="768" role="img" aria-label="UML class diagram of the SDK that infra owns: every class the harness adds extends one of the SDK classes. The top package, Deep Agents and LangChain (the SDK), holds eight classes: CompositeBackend, BackendProtocol, BaseSandbox, HumanInTheLoopMiddleware, AgentMiddleware, ToolRetryMiddleware, AsyncSubAgentMiddleware and RubricMiddleware. The lower package, agent_harness (owned by infra), holds the harness classes, each with its rule. HarnessBackend extends CompositeBackend and checks every file operation once, then routes it by path. BoardBackend, VectorBackend, TensorBackend and AxisBackend extend BackendProtocol and add storage Deep Agents does not have. AgentSandbox and TeamSandbox extend BaseSandbox: commands run on sandbox pods with no egress. PolicyApprovalMiddleware extends HumanInTheLoopMiddleware: the Cedar policy decides every tool call. ChangeManagement, SwitchyardRoutingMiddleware, EndpointCircuitBreaker, TypedResponseMiddleware and PlatformCalls all extend AgentMiddleware, joined into one line. ReadToolRetry extends ToolRetryMiddleware. MemberWaits extends AsyncSubAgentMiddleware. TeamGrader extends RubricMiddleware. Classes with the same parent and the same rule share a box. AgentBuilder, a builder that always adds these layers and then calls create_deep_agent, depends on the harness package by a dashed line. Two notes sit beside it: infra and SecOps own the image, Cedar policy, MCP servers, secrets, sandbox pool, model routes and tool grants; a team supplies the agent record, prompt, skills, workflows, platform calls and team members." style="min-width:760px">
+<defs>
+  <marker id="hc-gen" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="u-hollow" d="M1 1 L13 7 L1 13 Z"/></marker>
+  <marker id="hc-dep" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="u-open" d="M1 1 L11 6 L1 11"/></marker>
+</defs>
+<rect class="u-pkg" x="8" y="32" width="1064" height="152"/>
+<rect class="u-pkgtab" x="416" y="8" width="248" height="24" rx="0"/>
+<text class="u-pkgt" x="540" y="24" text-anchor="middle">Deep Agents and LangChain (the SDK)</text>
+<rect class="u-pkg" x="8" y="224" width="1064" height="400"/>
+<rect class="u-pkgtab" x="432" y="200" width="216" height="24" rx="0"/>
+<text class="u-pkgt" x="540" y="216" text-anchor="middle">agent_harness (owned by infra)</text>
+<path class="u-edge" d="M168 240 V168" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M416 240 V168" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M664 240 V168" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M912 240 V168" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M56 380 H32 V112 H168 V88" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M292 504 V112 H416 V88" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M788 344 V112 H664 V88" marker-end="url(#hc-gen)"/>
+<path class="u-edge" d="M416 360 V344 H912 V360 M664 344 V360"/>
+<path class="u-edge" d="M1024 524 H1048 V112 H912 V88" marker-end="url(#hc-gen)"/>
+<rect class="u-ext" x="64" y="48" width="208" height="40" rx="6"/>
+<text class="u-name" x="168" y="73" text-anchor="middle">CompositeBackend</text>
+<rect class="u-ext" x="312" y="48" width="208" height="40" rx="6"/>
+<text class="u-name" x="416" y="73" text-anchor="middle">BackendProtocol</text>
+<rect class="u-ext" x="560" y="48" width="208" height="40" rx="6"/>
+<text class="u-name" x="664" y="73" text-anchor="middle">AgentMiddleware</text>
+<rect class="u-ext" x="808" y="48" width="208" height="40" rx="6"/>
+<text class="u-name" x="912" y="73" text-anchor="middle">BaseSandbox</text>
+<rect class="u-ext" x="64" y="128" width="208" height="40" rx="6"/>
+<text class="u-name" x="168" y="153" text-anchor="middle">HumanInTheLoopMiddleware</text>
+<rect class="u-ext" x="312" y="128" width="208" height="40" rx="6"/>
+<text class="u-name" x="416" y="153" text-anchor="middle">ToolRetryMiddleware</text>
+<rect class="u-ext" x="560" y="128" width="208" height="40" rx="6"/>
+<text class="u-name" x="664" y="153" text-anchor="middle">AsyncSubAgentMiddleware</text>
+<rect class="u-ext" x="808" y="128" width="208" height="40" rx="6"/>
+<text class="u-name" x="912" y="153" text-anchor="middle">RubricMiddleware</text>
+<rect class="u-own" x="56" y="240" width="224" height="88" rx="6"/>
+<text class="u-name" x="70" y="265">PolicyApprovalMiddleware</text>
+<line class="u-div" x1="57" y1="275" x2="279" y2="275"/>
+<text class="u-note" x="70" y="294">Cedar policy decides every tool</text>
+<text class="u-note" x="70" y="310">call: allow, deny, or ask a person</text>
+<rect class="u-own" x="304" y="240" width="224" height="88" rx="6"/>
+<text class="u-name" x="318" y="265">ReadToolRetry</text>
+<line class="u-div" x1="305" y1="275" x2="527" y2="275"/>
+<text class="u-note" x="318" y="294">Read-only tools retry; a</text>
+<text class="u-note" x="318" y="310">mutating tool never does</text>
+<rect class="u-own" x="552" y="240" width="224" height="88" rx="6"/>
+<text class="u-name" x="566" y="265">MemberWaits</text>
+<line class="u-div" x1="553" y1="275" x2="775" y2="275"/>
+<text class="u-note" x="566" y="294">Team members run as async</text>
+<text class="u-note" x="566" y="310">subagents with bounded waits</text>
+<rect class="u-own" x="800" y="240" width="224" height="88" rx="6"/>
+<text class="u-name" x="814" y="265">TeamGrader</text>
+<line class="u-div" x1="801" y1="275" x2="1023" y2="275"/>
+<text class="u-note" x="814" y="294">A workflow is graded against its</text>
+<text class="u-note" x="814" y="310">rubric</text>
+<rect class="u-own" x="56" y="360" width="224" height="120" rx="6"/>
+<text class="u-name" x="70" y="385">HarnessBackend</text>
+<line class="u-div" x1="57" y1="395" x2="279" y2="395"/>
+<text class="u-note" x="70" y="414">Every file operation is checked</text>
+<text class="u-note" x="70" y="430">once (absolute path, write and</text>
+<text class="u-note" x="70" y="446">delete rights, 128 KiB write cap),</text>
+<text class="u-note" x="70" y="462">then routed by path</text>
+<rect class="u-own" x="304" y="360" width="224" height="120" rx="6"/>
+<text class="u-name" x="318" y="385">ChangeManagement</text>
+<line class="u-div" x1="305" y1="395" x2="527" y2="395"/>
+<text class="u-note" x="318" y="414">A mutating tool runs only inside</text>
+<text class="u-note" x="318" y="430">a change a person approved,</text>
+<text class="u-note" x="318" y="446">and never retries</text>
+<rect class="u-own" x="552" y="360" width="224" height="120" rx="6"/>
+<text class="u-name" x="566" y="385">SwitchyardRoutingMiddleware</text>
+<text class="u-name" x="566" y="401">EndpointCircuitBreaker</text>
+<line class="u-div" x1="553" y1="411" x2="775" y2="411"/>
+<text class="u-note" x="566" y="430">Switchyard picks the model per</text>
+<text class="u-note" x="566" y="446">call; endpoints that keep failing</text>
+<text class="u-note" x="566" y="462">are skipped for five minutes</text>
+<rect class="u-own" x="800" y="360" width="224" height="120" rx="6"/>
+<text class="u-name" x="814" y="385">TypedResponseMiddleware</text>
+<text class="u-name" x="814" y="401">PlatformCalls</text>
+<line class="u-div" x1="801" y1="411" x2="1023" y2="411"/>
+<text class="u-note" x="814" y="430">JEV style: one token’s log</text>
+<text class="u-note" x="814" y="446">probabilities give a decision,</text>
+<text class="u-note" x="814" y="462">not generated text</text>
+<rect class="u-own" x="56" y="504" width="472" height="104" rx="6"/>
+<text class="u-name" x="70" y="529">BoardBackend</text>
+<text class="u-name" x="318" y="529">VectorBackend</text>
+<text class="u-name" x="70" y="545">TensorBackend</text>
+<text class="u-name" x="318" y="545">AxisBackend</text>
+<line class="u-div" x1="57" y1="555" x2="527" y2="555"/>
+<text class="u-note" x="70" y="574">Storage Deep Agents doesn’t have: the work board, pgvector search,</text>
+<text class="u-note" x="70" y="590">read-only tensors, Axis Learning’s household data</text>
+<rect class="u-own" x="552" y="504" width="472" height="104" rx="6"/>
+<text class="u-name" x="566" y="529">AgentSandbox</text>
+<text class="u-name" x="814" y="529">TeamSandbox</text>
+<line class="u-div" x1="553" y1="555" x2="1023" y2="555"/>
+<text class="u-note" x="566" y="574">Commands run on sandbox pods with no egress and an output budget,</text>
+<text class="u-note" x="566" y="590">and a command cut off mid-run is never run again</text>
+<rect class="u-key" x="8" y="648" width="328" height="112" rx="6"/>
+<text class="u-ster u-onv" x="22" y="668">«builder»</text>
+<text class="u-name u-on" x="22" y="685">AgentBuilder</text>
+<line class="u-divk" x1="8" y1="694" x2="336" y2="694"/>
+<text class="u-note u-onv" x="22" y="712">Always adds these layers, then calls</text>
+<text class="u-note u-onv" x="22" y="728">create_deep_agent. A tool no capability grants</text>
+<text class="u-note u-onv" x="22" y="744">fails the build.</text>
+<path class="u-dep" d="M168 648 V624" marker-end="url(#hc-dep)"/>
+<text class="u-lbl" x="180" y="639">adds these layers</text>
+<path class="u-ext" d="M360 648 H688 L704 664 V760 H360 Z"/>
+<path class="u-pkgtab" d="M688 648 V664 H704"/>
+<text class="u-name" x="376" y="676">Infra and SecOps own</text>
+<rect class="u-tag" x="376" y="688" width="70" height="24" rx="3"/>
+<text class="u-tagt" x="386" y="704">The image</text>
+<rect class="u-tag" x="454" y="688" width="79" height="24" rx="3"/>
+<text class="u-tagt" x="464" y="704">Cedar policy</text>
+<rect class="u-tag" x="541" y="688" width="80" height="24" rx="3"/>
+<text class="u-tagt" x="551" y="704">MCP servers</text>
+<rect class="u-tag" x="629" y="688" width="56" height="24" rx="3"/>
+<text class="u-tagt" x="639" y="704">Secrets</text>
+<rect class="u-tag" x="376" y="720" width="85" height="24" rx="3"/>
+<text class="u-tagt" x="386" y="736">Sandbox pool</text>
+<rect class="u-tag" x="469" y="720" width="82" height="24" rx="3"/>
+<text class="u-tagt" x="479" y="736">Model routes</text>
+<rect class="u-tag" x="559" y="720" width="73" height="24" rx="3"/>
+<text class="u-tagt" x="569" y="736">Tool grants</text>
+<path class="u-ext" d="M728 648 H1056 L1072 664 V760 H728 Z"/>
+<path class="u-pkgtab" d="M1056 648 V664 H1072"/>
+<text class="u-name" x="744" y="676">A team supplies</text>
+<rect class="u-tag" x="744" y="688" width="81" height="24" rx="3"/>
+<text class="u-tagt" x="754" y="704">Agent record</text>
+<rect class="u-tag" x="833" y="688" width="55" height="24" rx="3"/>
+<text class="u-tagt" x="843" y="704">Prompt</text>
+<rect class="u-tag" x="896" y="688" width="46" height="24" rx="3"/>
+<text class="u-tagt" x="906" y="704">Skills</text>
+<rect class="u-tag" x="950" y="688" width="70" height="24" rx="3"/>
+<text class="u-tagt" x="960" y="704">Workflows</text>
+<rect class="u-tag" x="744" y="720" width="84" height="24" rx="3"/>
+<text class="u-tagt" x="754" y="736">Platform calls</text>
+<rect class="u-tag" x="836" y="720" width="93" height="24" rx="3"/>
+<text class="u-tagt" x="846" y="736">Team members</text>
+</svg>
+</div>
+</figure>

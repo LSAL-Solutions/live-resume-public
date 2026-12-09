@@ -1,0 +1,24 @@
+---
+// One arm's lane in the time plot (styles/evals.css): its 95% interval as a thin line, its value as a dot (a circle for the
+// first arm, a diamond for the second) and the figure beside it, all at positions on the plot's shared axis, given here as
+// fractions of its width. The figure sits right of the interval, or left of it where the interval ends near the right edge.
+interface Props {
+  arm: "a" | "b";
+  name: string;
+  x: number;
+  lo: number | null;
+  hi: number | null;
+  figure: string;
+  tip?: string;
+}
+const { arm, name, x, lo, hi, figure, tip } = Astro.props;
+const at = (f: number) => `${(Math.max(0, Math.min(1, f)) * 100).toFixed(2)}%`;
+const left = Math.min(x, lo ?? x);
+const right = Math.max(x, hi ?? x);
+const flip = right > 0.8;
+---
+<div class={`ev-lane ev-${arm}`} title={tip}>
+{lo !== null && hi !== null && hi > lo ? <span class="wh" style={`left:${at(lo)};width:calc(${at(hi)} - ${at(lo)})`}></span> : null}
+<span class={`dot mk mk-${arm}`} style={`left:${at(x)}`} aria-hidden="true"></span>
+<span class="val" style={flip ? `right:calc(100% - ${at(left)} + 12px)` : `left:calc(${at(right)} + 12px)`}><span class="vh">{name}: </span>{figure}</span>
+</div>

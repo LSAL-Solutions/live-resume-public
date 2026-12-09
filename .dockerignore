@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.git
+.env
+.env.*
+!.env.example
+*.log
+# The design files (Claude Design export): the source of the port, not part of the image.
+specs

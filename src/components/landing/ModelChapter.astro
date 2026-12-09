@@ -1,0 +1,170 @@
+---
+// #model: the Quantlay model chapter, "From players to one game". New to this page (it has no frame in the design), so it is
+// built from the landing's own parts: the section head and "Ask about this" button of the other sections, the figure idiom of
+// Note 1 (white boxes on the page ground, a chevron between layers), the sheet, the buttons and the type tokens in
+// styles/landing.css. Its own rules are in styles/model-chapter.css; its behaviour is in scripts/model-chapter.ts.
+//
+// Six modules, top to bottom: the header; the switcher over four views of one system (every box is a button that opens its
+// detail in a strip under the diagram); the tagline; one results chart; four proof cards; the bridge, with its two
+// invitations. The model computes top to bottom, so the chapter assembles that way: the title's words rise, a view's tiers
+// and connectors enter in compute order (--i), the tagline lights word by word with the scroll, the bars grow from zero.
+//
+// The words are in src/data/quantlay-model/ (views, results, proof). Without script, every view and every detail shows, one
+// under the other, the switcher is left out, and nothing is hidden or muted: the parts that enter on sight carry only a
+// data-mdl-rv marker and an index, and the script arms them (scripts/model-chapter.ts).
+import { CHAPTER, askFor, barShare, detailOf, lossText, pairDetail, proof, readingOrder, results, stageOrder, views, wordsOf } from "../../lib/quantlay-model";
+import type { View } from "../../lib/quantlay-model";
+
+const tabId = (v: View) => `mdl-tab-${v.id}`;
+const nodeId = (v: View, id: string) => `mdl-n-${v.id}-${id}`;
+const detailId = (v: View, id: string) => `mdl-d-${v.id}-${id}`;
+// The title is drawn word by word (each word rises out of its own clipped line); the heading's name stays the whole title.
+const titleWords = wordsOf(CHAPTER.title);
+// Where each tier and connector falls in its view's compute order, once per view.
+const order = Object.fromEntries(views.map((v) => [v.id, stageOrder(v)]));
+---
+<section id="model" class="sec mdl" aria-labelledby="model-title">
+<div class="wrap">
+<noscript><style>.mdl-bar{display:none}.mdl-panel:not(.is-active){display:block}.mdl-detail{display:block}.mdl-hint{display:none}</style></noscript>
+<div class="mdl-head" data-mdl-rv="head">
+<p class="cap mdl-follow" style="--f:0">{CHAPTER.kicker}</p>
+<div class="nhead" style="margin-top:4px"><h2 id="model-title" class="h2 mdl-h2"><span class="mdl-sr">{CHAPTER.title}</span><span aria-hidden="true">{titleWords.map((word, i) => <><span class="mdl-w"><span class="mdl-wi" style={`--w:${i}`}>{word}</span></span>{i < titleWords.length - 1 ? " " : ""}</>)}</span></h2><button class="askthis mdl-follow" style="--f:1" type="button" data-ask="model">Ask about this</button></div>
+<p class="lede mdl-follow" style="margin:12px 0 0;max-width:640px;--f:2">{CHAPTER.dek}</p>
+</div>
+
+<div class="mdl-col">
+<div class="mdl-bar">
+<div class="mdl-tabs" role="tablist" aria-label="Views of the model" data-mdl-tabs>
+<span class="mdl-ind" aria-hidden="true"></span>
+{views.map((v, i) => <button id={tabId(v)} class="mdl-tab" type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls={v.id} tabindex={i === 0 ? 0 : -1} data-view={v.id}>{v.tab}</button>)}
+</div>
+<select class="mdl-select" aria-label="View of the model" data-mdl-select>
+{views.map((v, i) => <option value={v.id} selected={i === 0}>{v.tab}</option>)}
+</select>
+<span class="mdl-chip" data-mdl-status hidden></span>
+</div>
+
+{views.map((v, i) => (
+<div id={v.id} class={`mdl-panel${i === 0 ? " is-active" : ""}`} role="tabpanel" aria-labelledby={tabId(v)} data-view={v.id} data-status={v.status ?? undefined}>
+<p class="cap mdl-viewname">{v.tab}{v.status ? ` · ${v.status}` : ""}</p>
+<h3 class="mdl-title">{v.title}</h3>
+<p class="foot mdl-hint">{CHAPTER.hint}</p>
+<div class={`mdl-stage${v.tiers.some((t) => t.kind === "pairs") ? " is-pairs" : ""}`} data-mdl-rv="stage">
+{v.tiers.map((tier, ti) => {
+  const n = tier.nodes?.length ?? 0;
+  const cols = tier.cols ?? n;
+  const at = order[v.id][ti];
+  return (
+    <>
+      {tier.arrow ? (
+        <div class="mdl-arrow mdl-arrow-up" style={`--cols:${cols};--col:${tier.arrow.col};--next:${tier.arrow.col + 1};--i:${at.arrow}`} aria-hidden="true">
+          <svg class="mdl-up" width="20" height="30" viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 29V5" stroke-dasharray="3 4"></path><path d="M4 11L10 5L16 11"></path></svg>
+          <span class="mdl-up-label">{tier.arrow.label}</span>
+        </div>
+      ) : ti > 0 ? (
+        <div class="down mdl-arrow" style={`--i:${at.arrow}`} aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M15 6L9 12L15 18" pathLength="1"></path></svg></div>
+      ) : null}
+      {tier.kind === "pairs" ? (
+        <div class="mdl-block mdl-pairs" style={`--i:${at.block}`}>
+          <div class="mdl-cols" aria-hidden="true"><span>{v.columns?.[0]}</span><span></span><span>{v.columns?.[1]}</span></div>
+          {tier.pairs?.map((p) => (
+            <button id={nodeId(v, p.id)} class="mdl-node mdl-pair" type="button" aria-expanded="false" aria-controls={detailId(v, p.id)} data-node={p.id}>
+              <span class="mdl-side"><b>{p.left.name}</b><span>{p.left.members}</span></span>
+              <span class="mdl-vs" aria-hidden="true">↔</span>
+              <span class="mdl-side"><b>{p.right.name}</b><span>{p.right.members}</span></span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div class={`mdl-block${tier.group ? " is-group" : ""}`} style={`--i:${at.block}`} role={tier.group ? "group" : undefined} aria-label={tier.group}>
+          {tier.group && <p class="mdl-group-label" aria-hidden="true">{tier.group}</p>}
+          <div class={`mdl-tier${tier.layout === "center" ? " is-center" : ""}`} style={`--cols:${cols}`} data-cols={cols}>
+            {tier.nodes?.map((node) => (
+              <button id={nodeId(v, node.id)} class="mdl-node" type="button" aria-expanded="false" aria-controls={detailId(v, node.id)} data-node={node.id} data-state={node.state} data-accent={node.accent ? "" : undefined}>
+                <b>{node.name}</b>
+                {node.sub?.map((line) => <span>{line}</span>)}
+                {node.state === "in-progress" && <span class="mdl-sr"> (in progress)</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
+})}
+</div>
+<p class="mdl-sr">{readingOrder(v)}</p>
+<div class="mdl-details">
+{v.tiers.flatMap((tier) =>
+  tier.kind === "pairs"
+    ? (tier.pairs ?? []).map((p) => ({ id: p.id, ...pairDetail(v), ask: "How do the unit matchups work in the Quantlay model?" }))
+    : (tier.nodes ?? []).map((node) => ({ id: node.id, ...detailOf(v, node), ask: askFor(detailOf(v, node).title) })),
+).map((d) => (
+  <section id={detailId(v, d.id)} class="mdl-detail" role="region" aria-labelledby={`${detailId(v, d.id)}-h`} tabindex="-1" data-for={d.id}>
+    <div class="mdl-detail-head">
+      <h4 id={`${detailId(v, d.id)}-h`} class="mdl-detail-title">{d.title}</h4>
+      <button class="mdl-close" type="button" data-mdl-close aria-label={`Close the detail for ${d.title}`}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M18 6L6 18"></path></svg></button>
+    </div>
+    {d.body.map((line) => <p>{line}</p>)}
+    <button class="askthis" type="button" data-ask="model" data-ask-q={d.ask}>Ask about this</button>
+  </section>
+))}
+</div>
+{v.footnote && <p class="foot mdl-foot">{v.footnote}</p>}
+</div>
+))}
+</div>
+
+<div class="mdl-col mdl-tag">
+<p class="mdl-tagline" data-mdl-tagline>
+<span class="mdl-sr">{CHAPTER.tagline.join(" ")}</span>
+<span aria-hidden="true">{CHAPTER.tagline.map((line) => <span class="mdl-tline">{wordsOf(line).map((word, i, all) => <><span class="mdl-tw">{word}</span>{i < all.length - 1 ? " " : ""}</>)}</span>)}</span>
+</p>
+</div>
+
+<figure class="mdl-chart mdl-col" aria-labelledby="mdl-chart-title" data-mdl-rv="chart">
+<h3 id="mdl-chart-title" class="mdl-title">{results.title}</h3>
+<p class="foot mdl-sub">{results.subtitle}</p>
+<p class="foot mdl-sub">{results.caveat}</p>
+<ol class="mdl-rows">
+{results.rows.map((r, ri) => (
+  <li class="mdl-row" style={`--r:${ri}`} data-accent={r.accent ? "" : undefined}>
+    <span class="mdl-label">{r.model}</span>
+    <span class="mdl-track"><span class="mdl-fill" style={`--share:${barShare(r.loss).toFixed(2)}`} aria-hidden="true"></span><span class="mdl-val">{lossText(r.loss)}</span></span>
+  </li>
+))}
+</ol>
+<p class="mdl-take">{results.summary}</p>
+<figcaption class="foot">{results.source}</figcaption>
+</figure>
+
+<div class="mdl-col mdl-work">
+<h3 class="h3">What I built, and where to check it</h3>
+<ul class="mdl-proof" data-mdl-rv="cards">
+{proof.map((c, ci) => (
+  <li class="mdl-card" style={`--c:${ci}`}>
+    <b class="mdl-card-name">{c.name}</b>
+    <p class="mdl-card-claim">{c.claim}</p>
+    <p class="mdl-card-num"><b>{c.number}</b><span>{c.unit}</span></p>
+    <p class="mdl-card-check"><span class="cap">How to check</span><code>{c.check}</code></p>
+  </li>
+))}
+</ul>
+</div>
+
+<div class="mdl-col mdl-bridge">
+<p class="lede" style="margin:0;max-width:640px" data-mdl-rv="one">{CHAPTER.bridge}</p>
+<div class="mdl-actions" style="--d:1" data-mdl-rv="one">
+<button class="btn" type="button" data-ask="model" data-ask-q={CHAPTER.askQuestion}>Ask about this model</button>
+<button class="btn2" type="button" data-mdl-replay>{CHAPTER.replay.button}</button>
+</div>
+<figure class="mdl-clip" data-mdl-rv="one">
+<video controls muted playsinline preload="none" poster="/model/replay-poster.webp" width="1200" height="820" aria-label="A replay of one possession" data-mdl-clip>
+<source src="/model/replay.webm" type="video/webm" />
+<source src="/model/replay.mp4" type="video/mp4" />
+</video>
+<figcaption class="foot">{CHAPTER.replay.caption}</figcaption>
+</figure>
+</div>
+</div>
+</section>

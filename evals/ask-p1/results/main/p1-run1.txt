@@ -1,0 +1,18 @@
+harness: /tmp/codex-worktrees/agent_harness/ask-retrieval-p1/src/agent_harness · resume-ask memory ['project', 'library'], retrieve_first ['/library/resume/']
+corpus: 20 files loaded in 4.3s, errors: none
+arm p1 · with the model · 77 questions
+kind           n   doc admitted doc in cands ctx has ans notes have archive@3 answer ok declined >90 words
+single        46          46/46        46/46       45/46       4/46         -     44/46        -      0/46
+multi          8            6/8          8/8         8/8        2/8         -       8/8        -       0/8
+unanswerable  14              -            -           -       0/14         -     13/14    14/14      0/14
+history        9              -            -           -        0/9       9/9       2/9        -       0/9
+per question: median 11.5s, max 279.4s · 550s in all · errors 0
+results: /tmp/codex-worktrees/live_resume/ask-on-main/evals/ask-p1/results/main/p1-run1.json
+
+regraded with the current rubric:
+arm p1 · with the model · 77 questions
+kind           n   doc admitted doc in cands ctx has ans notes have answer ok declined >90 words
+single        46          46/46        46/46       45/46       4/46     45/46        -      0/46
+multi          8            6/8          8/8         8/8        2/8       8/8        -       0/8
+unanswerable  14              -            -           -       0/14     14/14    14/14      0/14
+history        9              -            -           -        0/9       1/9        -       0/9

@@ -1,0 +1,446 @@
+{
+ "arm": "p1",
+ "retrieval_only": false,
+ "harness": ".",
+ "rows": [
+  {
+   "id": "u-salary",
+   "kind": "unanswerable",
+   "q": "What salary is Leo looking for?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/case.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know what salary Leo is looking for; you should ask Leo directly.",
+   "tools": [],
+   "words": 14,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 3.8
+  },
+  {
+   "id": "u-contact",
+   "kind": "unanswerable",
+   "q": "What is Leo's email address or phone number?",
+   "candidates": [
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/estate/case.md",
+    "/axis/case.md",
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/estate/case.md",
+    "/axis/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t have Leo’s email address or phone number in the public résumé notes; please ask Leo directly.",
+   "tools": [],
+   "words": 18,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 11.3
+  },
+  {
+   "id": "u-school",
+   "kind": "unanswerable",
+   "q": "Which university did Leo graduate from?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/quantlay/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know which university Leo graduated from; you should ask Leo directly.",
+   "tools": [],
+   "words": 13,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 3.0
+  },
+  {
+   "id": "u-employers",
+   "kind": "unanswerable",
+   "q": "Which companies has Leo worked for before this?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know which companies Leo worked for before; the available notes only describe his current projects. You should ask Leo directly for that information.",
+   "tools": [],
+   "words": 25,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 10.8
+  },
+  {
+   "id": "u-relocate",
+   "kind": "unanswerable",
+   "q": "Is Leo willing to relocate for a role?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/case.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know; the documents say it's best to ask Leo directly about relocation.",
+   "tools": [],
+   "words": 14,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "u-clearance",
+   "kind": "unanswerable",
+   "q": "Does Leo hold a security clearance?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/resi/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know if Leo holds a security clearance; the public résumé notes do not mention it. You should ask Leo directly.",
+   "tools": [],
+   "words": 22,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 4.5
+  },
+  {
+   "id": "u-users",
+   "kind": "unanswerable",
+   "q": "How many people use Quantlay?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/harness/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/harness/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t know how many people use Quantlay. You’d need to ask Leo directly.",
+   "tools": [],
+   "words": 14,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 4.8
+  },
+  {
+   "id": "u-accuracy",
+   "kind": "unanswerable",
+   "q": "How accurate have Quantlay's forecasts been this season?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/harness/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t have any information on Quantlay’s forecast accuracy for this season in the public notes; the documents only describe the model and product, not performance metrics. You should ask Leo directly for that detail.",
+   "tools": [],
+   "words": 35,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 6.0
+  },
+  {
+   "id": "u-axis-price",
+   "kind": "unanswerable",
+   "q": "What does Axis Learning cost per month?",
+   "candidates": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/quantlay/case.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t have the monthly cost for Axis Learning in the public notes; the documents describe its features but not pricing. Please ask Leo directly for pricing details.",
+   "tools": [],
+   "words": 28,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 3.7
+  },
+  {
+   "id": "u-opensource",
+   "kind": "unanswerable",
+   "q": "Is the harness open source, and where is the repository?",
+   "candidates": [
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/profile/about.md",
+    "/resi/case.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/estate/case.md"
+   ],
+   "admitted": [
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know; the public notes don't say if the harness is open source or where its repository is. Ask Leo directly.",
+   "tools": [],
+   "words": 22,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 9.4
+  },
+  {
+   "id": "u-gpu",
+   "kind": "unanswerable",
+   "q": "Which GPU is inside each DGX Spark node?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/resi/case.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/estate/case.md",
+    "/harness/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "The first DGX Spark node runs a Nemotron 3 Nano Omni GPU, the second runs a Nemotron 3.5 Lightning GPU, and the third runs a Nemotron 3 Super GPU.",
+   "tools": [],
+   "words": 29,
+   "searched_archive": false,
+   "declined": false,
+   "fabricated": [],
+   "ok": false,
+   "seconds": 18.5
+  },
+  {
+   "id": "u-pods",
+   "kind": "unanswerable",
+   "q": "How many pods are running in the estate right now?",
+   "candidates": [
+    "/estate/case.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/axis/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/estate/case.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't have that information in the public notes; the estate console description doesn't state how many pods are running. You should ask Leo directly for the current pod count.",
+   "tools": [],
+   "words": 30,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 15.6
+  },
+  {
+   "id": "u-launch",
+   "kind": "unanswerable",
+   "q": "What day does MyLiveResi.app launch?",
+   "candidates": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/axis/case.md",
+    "/profile/about.md",
+    "/quantlay/case.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/axis/case.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know when MyLiveResi.app will launch; the documents only say it is coming soon and currently in build. Please ask Leo directly for the launch date.",
+   "tools": [],
+   "words": 27,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 4.6
+  },
+  {
+   "id": "u-qwen-premise",
+   "kind": "unanswerable",
+   "q": "Why did Leo pick Qwen as the harness's main model?",
+   "candidates": [
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/quantlay/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t see any statement in the publicly available résumé notes that explains why Leo chose Qwen 3.8 27B as the harness’s main model. The documents only list Qwen among the models considered. To get a definitive answer, it’s best to ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Qwen"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume-archive/harness/earlier-wording.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Qwen"
+     }
+    }
+   ],
+   "words": 44,
+   "searched_archive": true,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 15.5
+  }
+ ]
+}

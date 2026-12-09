@@ -1,0 +1,117 @@
+---
+// The Lab: one question, two models, side by side. Claude Haiku 5.5 (through Anthropic's API) and NVIDIA Nemotron 3 Super
+// (on Leo's own DGX Spark) answer through the same agent, with the same instructions, notes and tools; only the model
+// differs (agent-harness: the arms resume-ask-eval-haiku and resume-ask-eval-super share one record).
+//
+// The page is prerendered and in the landing's own design (styles/landing.css, with styles/lab.css for what a comparison
+// needs). The six recorded runs (src/data/lab-recorded.json, real runs with their original timings) load at once and need
+// no server; "Run it live" goes through /api/lab (lib/lab/lab.ts: Cloudflare Turnstile, limits, a daily Haiku budget, a
+// queue for Super). The script is scripts/lab.ts.
+import "../styles/landing.css";
+import "../styles/lab.css";
+import LabColumn from "../components/lab/LabColumn.astro";
+import recorded from "../data/lab-recorded.json";
+
+const questions = recorded.questions.map(({ id, question, tag }) => ({ id, question, tag }));
+const email = "lcoleman0422@yahoo.com";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Lab: two models, one agent — Leo Coleman</title>
+    <meta name="description" content="Ask one question of Claude Haiku 5.5 and NVIDIA Nemotron 3 Super at once, through the same agent. See the time, tokens, cost, the passages and the tool calls behind each answer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" />
+    <link rel="preload" href="/lab/recorded.json" as="fetch" crossorigin="anonymous" />
+  </head>
+  <body>
+    <div class="ser" style="background:#f4f6f3;color:#14201a;font-size:1rem;line-height:1.625;min-height:100vh">
+      <header class="wrap" style="padding-top:16px;padding-bottom:16px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px">
+          <div>
+            <a class="gro" href="/" style="color:#14201a;text-decoration:none;font-weight:700;font-size:1.125rem;line-height:1.333;letter-spacing:-0.01em">Leo Coleman</a>
+            <div style="font-size:0.9375rem;line-height:1.6;color:#56635b">Applied AI engineer, Holly Springs, NC</div>
+          </div>
+          <nav aria-label="Page" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 24px">
+            <a class="navlink" href="/">Back to the portfolio</a>
+            <a class="btn" href={`mailto:${email}`}>Email Leo</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="wrap" aria-labelledby="lab-title" style="padding-top:48px;padding-bottom:96px">
+        <h1 id="lab-title" class="head in">The Lab: one question, two models.</h1>
+        <p class="lede in in2" style="margin:24px 0 0;max-width:720px">Both answer through the same agent on my harness, with the same instructions, notes and tools. Only the model differs: Claude Haiku 5.5 through Anthropic’s API, and NVIDIA Nemotron 3 Super on a DGX Spark in my own rack. Pick a question to see a recorded run at once, or type your own and run it live.</p>
+
+        <section id="lab-ask" aria-labelledby="lab-ask-title" class="in in3" style="margin-top:48px">
+          <h2 id="lab-ask-title" class="h2">Ask both</h2>
+          <ul class="lab-q-list" data-questions>
+            {questions.map((q) => (
+              <li><button class="btn2 lab-q" type="button" data-q={q.id} aria-pressed="false"><span class="q">{q.question}</span><span class="tag">{q.tag}</span></button></li>
+            ))}
+          </ul>
+          <form class="lab-ask" data-form novalidate>
+            <div class="grow">
+              <label class="cap" for="lab-question">Or ask your own</label>
+              <input id="lab-question" class="lab-input" name="question" type="text" maxlength="500" autocomplete="off" spellcheck="true" placeholder="Something about Leo’s work, in 500 characters or fewer" />
+              <div class="foot lab-count" data-count aria-live="off">0 / 500</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;min-height:44px">
+              <button class="btn" type="submit" data-run>Run it live</button>
+              <button class="btn2" type="button" data-stop hidden>Stop</button>
+            </div>
+          </form>
+          <div id="lab-turnstile" data-turnstile></div>
+          <p class="foot lab-status" role="status" aria-live="polite" data-status></p>
+          <div class="lab-notices" data-notices></div>
+          <p class="foot" style="margin:8px 0 0;max-width:640px" data-budget></p>
+          <p class="foot" style="margin:8px 0 0;max-width:640px">Questions you run live are logged with the run, so I can evaluate the system. Please don’t type anything private.</p>
+          <p class="foot" style="margin:8px 0 0;max-width:640px">A live run takes a few seconds on Haiku. Super usually takes a minute or more, and says so while it waits.</p>
+          <noscript><p class="lab-notice" style="margin-top:16px">The Lab needs JavaScript. <a href="/">The portfolio</a> shows the same work without it.</p></noscript>
+        </section>
+
+        <section id="lab-results" aria-labelledby="lab-results-title" style="margin-top:48px" aria-live="off">
+          <h2 id="lab-results-title" class="h2">The answers</h2>
+          <p class="foot" style="margin:8px 0 0;max-width:640px" data-source></p>
+          <div class="lab-grid">
+            <LabColumn arm="haiku" title="Claude Haiku 5.5" sub="Anthropic’s API · agent resume-ask-eval-haiku" />
+            <LabColumn arm="super" title="NVIDIA Nemotron 3 Super" sub="Leo’s DGX Spark · agent resume-ask-eval-super · $0, local" />
+          </div>
+          <p class="foot" style="margin:16px 0 0;max-width:720px">Times are measured where the site’s server talks to the agent server: first token is the first token of any kind (the model’s reasoning counts), and a model can wait for its turn before it starts. Super’s recorded runs were captured while its GPU was also busy with other work, so several include a long wait for a slot, which the page shows on its own. Haiku’s cost is counted from the run’s own token usage at its price list: $0.10 in and $0.50 out per million tokens for prompts up to 100K tokens, cache reads a tenth of the input price, cache writes 1.25 times.</p>
+        </section>
+
+        <section id="lab-sparks" aria-labelledby="lab-sparks-title" style="margin-top:96px">
+          <h2 id="lab-sparks-title" class="h2">Sparks live</h2>
+          <p class="lede" style="margin:12px 0 0;max-width:720px">What Super’s GPU is doing right now, read from the Prometheus in my cluster: vLLM’s own metrics for the Super on spark3, and the node’s free memory. Refreshes every 30 seconds. The page only ever asks for this fixed list.</p>
+          <div class="lab-tiles" data-sparks aria-live="off"><p class="foot" data-sparks-status>Loading the numbers…</p></div>
+          <div class="sheet lab-card" style="margin-top:24px">
+            <h3 class="h3">What Super runs on</h3>
+            <dl class="lab-kv">
+              <dt>Model</dt><dd>NVIDIA Nemotron 3.5 Super VL, 120B total and 12B active parameters, in NVFP4</dd>
+              <dt>Engine</dt><dd>vLLM 0.31 on one DGX Spark (GB10), tensor-parallel size 1</dd>
+              <dt>Window</dt><dd>524,288 tokens, up to 10 requests at once</dd>
+              <dt>Memory</dt><dd>fp8 KV cache, 10 GiB, with prefix caching; the GPU shares unified memory with the CPU, and <code>nvidia-smi</code> does not report its use on this chip, so the page shows the node’s free memory</dd>
+              <dt>Speed</dt><dd>speculative decoding with the model’s own multi-token-prediction head, 5 draft tokens</dd>
+            </dl>
+            <p class="foot" style="margin:12px 0 0">As deployed on 8 December 2026.</p>
+          </div>
+        </section>
+
+        <section id="lab-retrieval" aria-labelledby="lab-retrieval-title" style="margin-top:96px">
+          <h2 id="lab-retrieval-title" class="h2">Retrieval lab</h2>
+          <div class="sheet lab-card" style="margin-top:24px">
+            <h3 class="h3">Three rankers, one question. Waiting for the study.</h3>
+            <p style="margin:8px 0 0">Cosine, a cross-encoder rerank and the Euler–Frenet kernel choosing the passages, side by side, with the passages each one picked and whether the right one was among them. It opens when the pre-registered study has its results, and it will show them even if they are negative. What is measured so far is in the evals.</p>
+            <div style="margin-top:16px"><a class="btn2" href="/#evals">See the evals</a></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      import "../scripts/lab";
+    </script>
+  </body>
+</html>

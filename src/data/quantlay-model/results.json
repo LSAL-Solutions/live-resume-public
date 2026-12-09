@@ -1,0 +1,17 @@
+{
+  "title": "The graph network had 7% lower error than Kumo-Tabular on 17 games held back from training",
+  "subtitle": "Average error score across 316 targets and horizons, lower is better",
+  "caveat": "The 17 games were left out of training and model selection, but were seen in an earlier run.",
+  "summary": "Passing information between matched units beats averaging player profiles, and adding Kumo features or raw measures to the graph does not help.",
+  "source": "physicsnemo_tensorstore_experiment.ipynb, sections 9 and 12 · test period, 17 games, 143,363 shared rows",
+  "games": 17,
+  "axisMax": 0.25,
+  "rows": [
+    { "key": "graph", "model": "Graph network, base profiles", "loss": 0.218029, "accent": true },
+    { "key": "graph-kumo", "model": "Graph network, plus Kumo features", "loss": 0.218851 },
+    { "key": "graph-raw", "model": "Graph network, plus 476 raw measures", "loss": 0.220186 },
+    { "key": "pool-raw", "model": "Profile averaging, plus raw measures", "loss": 0.223835 },
+    { "key": "pool", "model": "Profile averaging, base profiles", "loss": 0.224874 },
+    { "key": "kumo", "model": "Kumo-Tabular alone", "loss": 0.235367 }
+  ]
+}

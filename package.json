@@ -1,0 +1,35 @@
+{
+  "name": "live-resume",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leo Coleman's live résumé — a landing page that doubles as a working demo of the work it describes.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && node scripts/quantlay-model-note.mjs --check",
+    "test": "node --experimental-strip-types --test \"src/lib/*.test.ts\" \"src/lib/lab/*.test.ts\"",
+    "note:model": "node scripts/quantlay-model-note.mjs"
+  },
+  "dependencies": {
+    "@assistant-ui/react": "^0.15.25",
+    "@assistant-ui/react-langchain": "^0.0.35",
+    "@assistant-ui/react-langgraph": "^0.14.33",
+    "@astrojs/node": "^11.1.6",
+    "@astrojs/preact": "^6.0.5",
+    "@astrojs/react": "^7.0.1",
+    "@langchain/core": "^1.2.17",
+    "@langchain/langgraph-sdk": "^1.12.3",
+    "@langchain/react": "^1.2.3",
+    "astro": "^7.3.5",
+    "preact": "^10.29.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/node": "^22.20.5",
+    "typescript": "^6.0.3"
+  }
+}

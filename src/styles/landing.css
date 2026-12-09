@@ -1,0 +1,223 @@
+/* The landing's styles: Portfolio page-html/Main.dc.html, copied as it has them. First the design system's variables
+   (its data-dc-design-system-vars block), then the helmet's stylesheet. Nothing here is restyled, except the one breakpoint
+   marked below. */
+@layer{:root{--page:#f4f6f3;--sheet:#ffffff;--ink:#14201a;--slate:#56635b;--ledger:#1e6b3a;--on-ledger:#ffffff;--on-ink:#f4f6f3;--tint:#e1ece0;--rule:#d6ddd5;--link:#1e6b3a;--focus-ring:0 0 0 2px #f4f6f3, 0 0 0 4px #1e6b3a;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--radius-sm:3px;--radius-control:6px;--radius-panel:8px;--touch-target:44px;--table-row:40px;--font-grotesk:"Archivo", "Helvetica Neue", Arial, sans-serif;--font-serif:"Source Serif 4", Georgia, "Times New Roman", serif;--text-headline:700 44px/48px var(--font-grotesk);--text-figure:700 56px/56px var(--font-grotesk);--text-case-title:700 28px/34px var(--font-grotesk);--text-label:500 12px/16px var(--font-grotesk);--text-controls:500 13px/18px var(--font-grotesk);--text-lede:400 18px/28px var(--font-serif);--text-body:400 16px/26px var(--font-serif);--text-reference:italic 400 15px/24px var(--font-serif);--text-footnote:400 13px/20px var(--font-serif);}}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:#f4f6f3}
+::selection{background:#e1ece0;color:#14201a}
+sc-for,sc-if{display:contents}
+p{text-wrap:pretty}
+a{color:#1e6b3a;text-underline-offset:0.18em;text-decoration-thickness:from-font}
+code{font-family:inherit;font-weight:600}
+.gro{font-family:Archivo,'Helvetica Neue',Arial,sans-serif}
+.ser{font-family:'Source Serif 4',Georgia,'Times New Roman',serif}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
+.sec{padding-top:4rem;padding-bottom:4rem}
+.head{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:2.75rem;line-height:1.09;letter-spacing:-0.02em;color:#14201a;text-wrap:balance}
+.h2{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.75rem;line-height:1.214;letter-spacing:-0.01em;color:#14201a;text-wrap:balance}
+.h3{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.3;letter-spacing:-0.01em;color:#14201a;text-wrap:balance}
+.lede{font-size:1.125rem;line-height:1.556;color:#56635b}
+.foot{font-size:0.8125rem;line-height:1.54;color:#56635b}
+.cap{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;color:#56635b}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;box-sizing:border-box;border:0;background:#1e6b3a;color:#ffffff;border-radius:6px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;text-decoration:none;cursor:pointer;transition:transform 150ms var(--ease-out),filter 150ms ease}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid #d6ddd5;background:#ffffff;color:#14201a;border-radius:6px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;text-decoration:none;cursor:pointer;transition:transform 150ms var(--ease-out),background-color 150ms ease,border-color 150ms ease}
+.btn2[aria-pressed="true"]{background:#e1ece0;border-color:#e1ece0}
+.btn:not(:disabled):active,.btn2:not(:disabled):active{transform:scale(0.96)}
+.navlink{display:inline-flex;align-items:center;min-height:44px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;color:#14201a;text-decoration:none;transition:color 150ms ease}
+.ext{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;text-decoration:none;white-space:nowrap}
+.ph{color:#56635b;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385}
+.slot{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin-left:-8px;border-radius:3px}
+.att,.chk{transition:opacity 150ms ease,background-color 150ms ease}
+.vf .att{opacity:0.5}
+.vf .chk{background-color:#e1ece0}
+.sheet{background:#ffffff;border:1px solid #d6ddd5;border-radius:8px;overflow:hidden}
+.scroll{overflow-x:auto;scrollbar-color:#d6ddd5 transparent}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;padding:12px 16px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.75rem;line-height:1.333;letter-spacing:0.06em;text-transform:uppercase;color:#56635b;white-space:nowrap}
+.tbl td{padding:16px;vertical-align:top;border-top:1px solid #d6ddd5;font-size:1rem;line-height:1.625;color:#14201a}
+.tbl td.k{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700}
+.tbl td.f{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;white-space:nowrap}
+.tbl td.n{text-align:right;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;color:#1e6b3a;white-space:nowrap}
+.tbl td.w{white-space:nowrap;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;color:#56635b}
+.tbl td .sub{display:block;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:0.9375rem;line-height:1.6;color:#56635b}
+.tbl td .res{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;color:#1e6b3a}
+.ct td{padding-top:20px;padding-bottom:20px}
+.ct td.k{font-size:1.125rem;line-height:1.444;white-space:nowrap}
+.ct tr.hr td{background:#14201a;color:#f4f6f3;border-top-color:#14201a}
+.ct tr.hr a{color:#f4f6f3;text-decoration:underline}
+.ct td b{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700}
+.wire td.st{width:96px;white-space:nowrap;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.54;color:#56635b}
+.wire .who{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:0.875rem;line-height:1.43}
+.wire .msg{margin-top:2px;font-size:0.9375rem;line-height:1.6}
+.wire tr.done td{background:#e1ece0}
+.spread{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+.cover{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+.tag{background:#e1ece0;color:#14201a;border-radius:3px;padding:4px 10px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;white-space:nowrap}
+.layer{background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;padding:14px 16px}
+.layer b{display:block;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1rem;line-height:1.375}
+.layer span{display:block;margin-top:2px;font-size:0.9375rem;line-height:1.6}
+.down{display:flex;justify-content:center;padding:4px 0;color:#56635b}
+.pat{margin:40px 0 0;padding:0}
+.prow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 64px;padding:28px 0;border-top:1px solid #d6ddd5}
+.prow dt b{display:block;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.5rem;line-height:1.25;letter-spacing:-0.01em;text-wrap:balance}
+.prow dt span{display:block;margin-top:4px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.875rem;line-height:1.43;color:#56635b}
+.prow dd{margin:0;max-width:620px}
+.kv{margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.kv dt{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:0.9375rem;line-height:1.47}
+.kv dd{margin:2px 0 0;font-size:0.9375rem;line-height:1.6}
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 64px;margin:40px 0 0;padding:0}
+.how dt{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.3;letter-spacing:-0.01em}
+.how dd{margin:8px 0 0;max-width:520px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #f4f6f3,0 0 0 4px #1e6b3a}
+input::placeholder{color:#56635b}
+.ink a:focus-visible,.hr a:focus-visible{box-shadow:0 0 0 2px #14201a,0 0 0 4px #f4f6f3}
+.navbtn{border:0;background:transparent;padding:0;cursor:pointer}
+.nhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.askthis{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;box-sizing:border-box;border:1px solid #d6ddd5;border-radius:6px;background:transparent;color:#14201a;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;cursor:pointer;transition:transform 150ms var(--ease-out),border-color 150ms ease}
+.askthis:not(:disabled):active,.fab:not(:disabled):active{transform:scale(0.96)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 8px 0 20px;box-sizing:border-box;border:0;border-radius:999px;background:#14201a;color:#f4f6f3;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.9375rem;line-height:1.333;cursor:pointer;transition:transform 150ms var(--ease-out),opacity 150ms var(--ease-out)}
+.fab.is-hidden{opacity:0;transform:scale(0.96);pointer-events:none;visibility:hidden;transition:transform 150ms var(--ease-out),opacity 150ms var(--ease-out),visibility 0s linear 150ms}
+.fab .go{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:#f4f6f3;color:#14201a}
+.chat{position:fixed;z-index:20;left:8px;right:8px;bottom:8px;height:min(78vh,640px);display:flex;flex-direction:column;background:#ffffff;border:1px solid #d6ddd5;border-radius:8px;overflow:hidden;transform:translateY(calc(100% + 16px));visibility:hidden;transition:transform 250ms var(--ease-drawer),visibility 0s linear 250ms}
+.chat.is-open{transform:none;visibility:visible;transition:transform 400ms var(--ease-drawer),visibility 0s}
+.chat .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 4px 16px;background:#14201a;color:#f4f6f3}
+.chat .bd{flex:1 1 auto;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:16px;scrollbar-color:#d6ddd5 transparent}
+.chat .ft{border-top:1px solid #d6ddd5;padding:12px 16px 16px}
+.chat input{flex:1 1 auto;min-width:0;min-height:44px;padding:0 12px;box-sizing:border-box;border:1px solid #56635b;border-radius:6px;background:#ffffff;color:#14201a;font-family:'Source Serif 4',Georgia,serif;font-size:1rem;caret-color:#1e6b3a}
+.xbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:6px;background:transparent;color:#f4f6f3;cursor:pointer}
+.ctx{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:3px;background:#e1ece0;color:#14201a;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385}
+.sugg{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px}
+.sugg .btn2{text-align:left;padding:10px 14px}
+.qb{align-self:flex-end;max-width:85%;margin-top:16px;padding:8px 12px;border-radius:6px;background:#e1ece0;font-size:0.9375rem;line-height:1.6}
+@keyframes chatFade{from{opacity:0}to{opacity:1}}
+@keyframes chatIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (min-width:720px){.chat{left:auto;right:16px;top:16px;bottom:16px;width:380px;height:auto;transform:translateX(calc(100% + 24px))}.chat.is-open{transform:none}}
+@media (prefers-reduced-motion:reduce){.chat,.chat.is-open{transform:none}.chat{opacity:0;transition:opacity 200ms ease,visibility 0s linear 200ms}.chat.is-open{opacity:1;transition:opacity 200ms ease,visibility 0s}.fab,.fab.is-hidden{transform:none}}
+@media (min-width:1100px){.chat-open .shell{padding-right:412px}}
+@media (hover:hover) and (pointer:fine){
+.askthis:hover{border-color:#56635b}
+.xbtn:hover{background:rgba(244,246,243,0.12)}
+.fab:hover .go{background:#e1ece0}
+}
+.lc svg{display:block;width:100%;height:auto}
+.lc .ln{fill:none;stroke:#14201a;stroke-opacity:0.22;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:0}
+.lc .gate{stroke:#56635b;stroke-opacity:0.6;stroke-width:1.2;stroke-dasharray:3 6}
+.lc .zn{fill:#ffffff;stroke:#c3ccc2;stroke-width:1.5;stroke-dasharray:6 6}
+.lc .lnode{fill:#ffffff;stroke:#14201a;stroke-width:1.5}
+.lc .wl{fill:#e1ece0}
+.lc .wg{fill:#1e6b3a}
+.lc .nd{transform-box:fill-box;transform-origin:center}
+.lc .np,.lc .nt{fill:#ffffff;stroke:#14201a;stroke-opacity:0.7;stroke-width:1.2}
+.lc .nt,.lc .gt{opacity:0}
+.lc .gp,.lc .gt{fill:#1e6b3a}
+@keyframes lcDrawA{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lcDrawB{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes lcInA{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}
+@keyframes lcInB{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}
+@keyframes lcPulseA{0%{opacity:0;transform:scale(0.9)}8%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(0.96)}}
+@keyframes lcPulseB{0%{opacity:0;transform:scale(0.9)}8%{opacity:1;transform:none}80%{opacity:1;transform:none}100%{opacity:0;transform:scale(0.96)}}
+@keyframes lcFadeA{from{opacity:0}to{opacity:1}}
+@keyframes lcFadeB{from{opacity:0}to{opacity:1}}
+.lc.run-a .ln{animation:lcDrawA 1400ms var(--ease-io,cubic-bezier(0.77,0,0.175,1)) backwards}
+.lc.run-a .zn{animation:lcFadeA 400ms ease 1.4s backwards}
+.lc.run-a .np,.lc.run-a .gp{animation:lcInA 300ms var(--ease-out) backwards}
+.lc.run-a .nt{animation:lcPulseA 4200ms var(--ease-out) both}
+.lc.run-a .gt{animation:lcPulseA 2000ms var(--ease-out) both}
+.lc.run-b .ln{animation:lcDrawB 1400ms var(--ease-io,cubic-bezier(0.77,0,0.175,1)) backwards}
+.lc.run-b .zn{animation:lcFadeB 400ms ease 1.4s backwards}
+.lc.run-b .np,.lc.run-b .gp{animation:lcInB 300ms var(--ease-out) backwards}
+.lc.run-b .nt{animation:lcPulseB 4200ms var(--ease-out) both}
+.lc.run-b .gt{animation:lcPulseB 2000ms var(--ease-out) both}
+.lcl{display:grid;grid-template-columns:27.5% 22.5% 50%;margin-top:8px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;color:#56635b}
+.lcl span:nth-child(1){padding-left:24%}
+.lcl span:nth-child(2){text-align:center}
+.lcl span:nth-child(3){padding-left:6.7%}
+@media (prefers-reduced-motion:reduce){.lc .ln,.lc .zn,.lc .nd{animation:none !important}.lcreplay{display:none}}
+@keyframes enter{from{opacity:0;filter:blur(4px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@keyframes enterFade{from{opacity:0}to{opacity:1}}
+.in{animation:enterFade 300ms var(--ease-out) both}
+.in2{animation-delay:80ms}
+.in3{animation-delay:160ms}
+@media (prefers-reduced-motion:no-preference){
+.in{animation-name:enter}
+}
+@media (hover:hover) and (pointer:fine){
+a:hover{color:#14201a}
+.btn:hover{color:#ffffff;filter:brightness(0.92)}
+.btn2:hover{border-color:#56635b}
+.navlink:hover{color:#1e6b3a}
+.ext:hover{text-decoration:underline;color:#1e6b3a}
+.ct tr.hr a:hover,.ink a:hover{color:#e1ece0}
+}
+/* Not the design's: it stacks these tables into cards at 719px and below. With the longer copy in the builds and
+   Experience tables, four columns below 1024px left the text columns a few words wide, so they stack up to 1023px.
+   Everything else in this block is the design's. To go back to the design, change 1023px to 719px. */
+@media (max-width:1023px){
+.ct thead,.dt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ct,.ct tbody,.ct tr,.ct td,.dt,.dt tbody,.dt tr,.dt td{display:block;width:auto}
+.ct tr,.dt tr{border-top:1px solid #d6ddd5;padding:12px 0}
+.ct tr:first-child,.dt tr:first-child{border-top:0}
+.ct td,.dt td{border-top:0;padding:4px 16px}
+.ct tr.hr{background:#14201a;padding:16px 0}
+.ct td.k,.dt td.w{white-space:normal}
+.dt td::before{content:attr(data-label);display:block;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.75rem;line-height:1.333;letter-spacing:0.06em;text-transform:uppercase;color:#56635b}
+.dt td.k::before,.dt td.w::before{content:none}
+}
+@media (min-width:768px){
+.wrap{padding-left:40px;padding-right:40px}
+.sec{padding-top:6rem;padding-bottom:6rem}
+.how{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px}
+}
+@media (min-width:960px){
+.spread{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.spread.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.spread.rev > :first-child{order:2}
+.cover{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px}
+.prow{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+}
+@media (min-width:1200px){
+.head{font-size:4rem;line-height:1.0625}
+}
+/* Not the design's: in the Experience table, the longest "What I owned" took the row's width and squeezed Result to a word
+   a line; Result keeps about a quarter of the row. Only while it is a table (1024px and up). */
+@media (min-width:1024px){table.dt[aria-labelledby="exp-title"] td[data-label="Result"]{width:24%;min-width:220px}}
+/* Not the design's: on a phone the section heads wrap, leaving "Ask about this" as a small button alone under the heading;
+   below 720px it runs the full width instead. */
+@media (max-width:719px){.nhead .askthis{flex:1 1 100%;justify-content:center}}
+/* Not the design's: on a phone, the key tables in notes 3, 4 and 5 kept their first column wide and left the other text a
+   couple of words a line; below 720px they stack like the design's other tables, one card per row. */
+@media (max-width:719px){
+.kt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kt,.kt tbody,.kt tr,.kt td{display:block;width:auto}
+.kt tr{border-top:1px solid #d6ddd5;padding:12px 0}
+.kt tr:first-child{border-top:0}
+.kt td{border-top:0;padding:4px 16px}
+.kt td.k{min-width:0 !important}
+.kt td[data-label]::before{content:attr(data-label);display:block;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.75rem;line-height:1.333;letter-spacing:0.06em;text-transform:uppercase;color:#56635b}
+}
+/* Not the design's: on a phone, "Ask my agent" runs the width of the screen as a bar, label left and arrow right. A faint
+   light edge keeps it apart from the footer, which is the same ink, and the footer gets room to scroll clear of it. */
+@media (max-width:719px){
+.fab{left:16px;right:16px;justify-content:space-between;box-shadow:0 0 0 1px rgba(244,246,243,0.18)}
+footer.ink{padding-bottom:64px}
+}
+/* Not the design's: the page behind the open chat dims, a little less on a wide screen, where more of it shows (and a tap
+   or click on it closes the chat: scripts/landing.ts). */
+#top::after{content:"";position:fixed;inset:0;z-index:19;background:rgba(20,32,26,0.45);opacity:0;visibility:hidden;transition:opacity 250ms ease,visibility 0s linear 250ms}
+#top.chat-open::after{opacity:1;visibility:visible;transition:opacity 400ms ease,visibility 0s}
+@media (min-width:720px){#top::after{background:rgba(20,32,26,0.35)}}
+/* Not the design's: on a wide screen the design made room for the open chat by padding the page 412px, which squeezed
+   every table beside it. The chat floats over the page instead, as it already did below 1100px, with a shadow to lift it. */
+@media (min-width:1100px){.chat-open .shell{padding-right:0}}
+@media (min-width:720px){.chat{box-shadow:0 16px 40px rgba(20,32,26,0.18)}}
+/* Not the design's: the agent's answer under a question, and the link to its trace in Langfuse: under the answer, and the
+   latest pinned under the drawer's header so it stays in reach while the thread scrolls. */
+.chat .tr{margin:0;padding:0 16px;border-bottom:1px solid #d6ddd5;background:#f4f6f3}
+.ab{align-self:flex-start;max-width:92%;margin-top:8px;padding:8px 12px;border:1px solid #d6ddd5;border-radius:6px;background:#f4f6f3;font-size:0.9375rem;line-height:1.6;overflow-wrap:anywhere}
+.ab p{margin:0;white-space:pre-line}
+.ab p+p{margin-top:8px}
+.ab.wait{color:#56635b}
+.tl{align-self:flex-start;max-width:92%}
+.chat .btn:disabled{opacity:0.5;cursor:default}

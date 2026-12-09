@@ -1,0 +1,103 @@
+---
+// Note 3, "One request, end to end": the fan's question on Quantlay drawn as a UML sequence diagram. Every fact comes from
+// the Note 3 table in Notes.astro (the five rows and their task states: submitted, working, working, working, completed)
+// and from Note 1 for what the parts are (the server's event stream per run, the skill on the A2A card, the team) and
+// the /tensors/ mount (TensorStore, read-only). The law gate has no arrow in the table, so it is drawn as a constraint
+// note on its lifeline, not as a call. Assembled to show the shape, not a captured trace; the figure says so in its caption.
+// Static markup only: the classes come from styles/uml.css; marker ids start with "or-".
+---
+<figure class="uml att">
+<p style="margin:0 0 16px;font-style:italic;font-size:1.125rem;line-height:1.556">“What happens to Sunday’s game if the starting quarterback sits?”</p>
+<p class="foot uml-swipe">Swipe sideways for the whole diagram.</p>
+<div class="uml-scroll">
+<svg viewBox="0 0 1080 592" width="1080" height="592" role="img" aria-label="UML sequence diagram of one Quantlay request, with the A2A task states down the left edge. Quantlay, the outside caller, sends the fan’s question to the Agent Protocol server (1), which turns it into a run on a thread; the task is submitted. The server routes the run to the Ask Quantlay skill on the card (2), and the task is working; from here every step streams back to Quantlay as events. Ask Quantlay hands the question to the Research team (3), and the team reads the week’s tensors through a read-only view of the /tensors/ paths (3.1). The Law gate carries a constraint (4): only registered knobs change, and there is no price and no odds. The server then streams the answer to Quantlay (5), and the task is completed." style="min-width:760px">
+<defs><marker id="or-head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="u-head" d="M0 1 L10 5 L0 9 Z"/></marker><marker id="or-heada" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="u-heada" d="M0 1 L10 5 L0 9 Z"/></marker><marker id="or-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="u-open" d="M1 1 L9 5 L1 9"/></marker></defs>
+<!-- A2A task state rail -->
+<text class="u-pkgt" x="16" y="56">A2A TASK STATE</text>
+<path class="u-div" d="M24 136 V544"/>
+<path class="u-edge" d="M24 184 V508"/>
+<circle class="u-lolly" cx="24" cy="136" r="5"/>
+<circle class="u-lolly" cx="24" cy="184" r="5"/>
+<circle class="u-heada" cx="24" cy="544" r="5"/>
+<text class="u-attr" x="40" y="140">submitted</text>
+<text class="u-attr" x="40" y="188">working</text>
+<text class="u-path" x="40" y="548">completed</text>
+<!-- where the task state changes -->
+<path class="u-div" d="M8 148 H1072"/>
+<path class="u-div" d="M8 508 H1072"/>
+<!-- lifelines -->
+<line class="u-life" x1="200" y1="88" x2="200" y2="576"/>
+<line class="u-life" x1="360" y1="88" x2="360" y2="576"/>
+<line class="u-life" x1="520" y1="88" x2="520" y2="576"/>
+<line class="u-life" x1="680" y1="88" x2="680" y2="576"/>
+<line class="u-life" x1="840" y1="88" x2="840" y2="576"/>
+<line class="u-life" x1="1000" y1="88" x2="1000" y2="576"/>
+<!-- constraint note on the law gate -->
+<path class="u-ext" d="M928 400 H1060 L1072 412 V464 H928 Z"/>
+<path class="u-frame" d="M1060 400 V412 H1072"/>
+<text class="u-note" x="940" y="424">Only registered</text>
+<text class="u-note" x="940" y="440">knobs change.</text>
+<text class="u-note" x="940" y="456">No price, no odds.</text>
+<!-- activation bars -->
+<rect class="u-act" x="196" y="128" width="8" height="424"/>
+<rect class="u-act" x="356" y="128" width="8" height="424"/>
+<rect class="u-act" x="516" y="176" width="8" height="288"/>
+<rect class="u-act" x="676" y="272" width="8" height="192"/>
+<rect class="u-act" x="836" y="320" width="8" height="16"/>
+<!-- messages -->
+<path class="u-edge" d="M204 136 H356" marker-end="url(#or-head)"/>
+<path class="u-edge" d="M364 184 H516" marker-end="url(#or-head)"/>
+<path class="u-dep" d="M356 232 H204" marker-end="url(#or-open)"/>
+<path class="u-edge" d="M524 280 H676" marker-end="url(#or-head)"/>
+<path class="u-edge" d="M684 328 H836" marker-end="url(#or-head)"/>
+<path class="u-dep" d="M356 376 H204" marker-end="url(#or-open)"/>
+<path class="u-dep" d="M356 496 H204" marker-end="url(#or-open)"/>
+<path class="u-acc" d="M356 544 H204" marker-end="url(#or-heada)"/>
+<text class="u-lbl" x="234" y="114">The question becomes</text>
+<text class="u-lbl" x="234" y="128">a run on a thread</text>
+<rect class="u-tagro" x="212" y="110" width="16" height="16" rx="8"/>
+<text class="u-tagt" x="220" y="122" text-anchor="middle">1</text>
+<text class="u-lbl" x="406" y="162">Routed to the skill</text>
+<text class="u-lbl" x="406" y="176">on the card</text>
+<rect class="u-tagro" x="384" y="158" width="16" height="16" rx="8"/>
+<text class="u-tagt" x="392" y="170" text-anchor="middle">2</text>
+<text class="u-lbl" x="230" y="224">events, step by step</text>
+<text class="u-lbl" x="588" y="272">Research</text>
+<rect class="u-tagro" x="566" y="261" width="16" height="16" rx="8"/>
+<text class="u-tagt" x="574" y="273" text-anchor="middle">3</text>
+<text class="u-lbl" x="732" y="306">Reads the week’s</text>
+<text class="u-lbl" x="732" y="320">tensors</text>
+<rect class="u-tagro" x="702" y="302" width="24" height="16" rx="8"/>
+<text class="u-tagt" x="714" y="314" text-anchor="middle">3.1</text>
+<text class="u-lbl" x="266" y="368">event</text>
+<text class="u-lbl" x="266" y="488">event</text>
+<text class="u-lbl" x="236" y="522">The answer, streamed</text>
+<text class="u-lbl" x="236" y="536">to the fan</text>
+<rect class="u-tag" x="214" y="518" width="16" height="16" rx="8"/>
+<text class="u-tagt" x="222" y="530" text-anchor="middle">5</text>
+<rect class="u-tagro" x="904" y="400" width="16" height="16" rx="8"/>
+<text class="u-tagt" x="912" y="412" text-anchor="middle">4</text>
+<!-- lifeline heads -->
+<rect class="u-ext" x="136" y="16" width="128" height="72" rx="6"/>
+<text class="u-ster" x="200" y="40" text-anchor="middle">«platform»</text>
+<text class="u-name" x="200" y="60" text-anchor="middle">Quantlay</text>
+<rect class="u-own" x="296" y="16" width="128" height="72" rx="6"/>
+<text class="u-ster" x="360" y="40" text-anchor="middle">«harness»</text>
+<text class="u-name" x="360" y="60" text-anchor="middle">Agent Protocol</text>
+<text class="u-name" x="360" y="76" text-anchor="middle">server</text>
+<rect class="u-own" x="456" y="16" width="128" height="72" rx="6"/>
+<text class="u-ster" x="520" y="40" text-anchor="middle">«skill on the card»</text>
+<text class="u-name" x="520" y="60" text-anchor="middle">Ask Quantlay</text>
+<rect class="u-own" x="616" y="16" width="128" height="72" rx="6"/>
+<text class="u-ster" x="680" y="40" text-anchor="middle">«team»</text>
+<text class="u-name" x="680" y="60" text-anchor="middle">Research team</text>
+<rect class="u-own" x="776" y="16" width="128" height="72" rx="6"/>
+<text class="u-ster" x="840" y="40" text-anchor="middle">«read-only view»</text>
+<text class="u-name" x="840" y="60" text-anchor="middle">/tensors/</text>
+<rect class="u-own" x="936" y="16" width="128" height="72" rx="6"/>
+<text class="u-ster" x="1000" y="40" text-anchor="middle">«gate»</text>
+<text class="u-name" x="1000" y="60" text-anchor="middle">Law gate</text>
+</svg>
+</div>
+<figcaption class="foot">Assembled from the parts above to show the shape; not a captured trace. Task states are A2A’s.</figcaption>
+</figure>

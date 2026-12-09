@@ -1,0 +1,583 @@
+---
+// The Evals section: how Ask is measured, from src/data/evidence.json (written by the agent harness's scripts/evidence.py, which
+// regenerates every number from the eval results; lib/evidence.ts says them). The two models are compared on the same questions
+// with the same agent record; retrieval is read two ways; a study still running says so. The held-out comparison is shown once it
+// has run, the dev one until then. The data is shown the Material 3 way (styles/evals.css): stat tiles for the figures at a
+// glance, a card with a meter list for each measure, a dot plot of the times on a log axis, chips for state and a list for the study still running.
+// Every chart has its table view, the tables this section had before, with every interval; under 30 questions a rate is a
+// count, in the charts as in the tables.
+import "../../styles/evals.css";
+import Lane from "./evals/Lane.astro";
+import Meter from "./evals/Meter.astro";
+import {
+  armName, armShort, bare, comparison, dataset, day, evidence, find, measureName, MEASURES, modelName, openRuns, pct, said, saidBoth,
+  saidCost, saidGap, saidP, saidScore, saidSeconds, saidTokens, score, secs, series, type Arm, type Num, type Question, type QuestionRun,
+} from "../../lib/evidence";
+import { traceBase } from "../../lib/agent-server";
+import { sessionUrl, traceUrl } from "../../lib/ask-run";
+
+const G = comparison("ask-grounding");
+const split = G?.split ?? "dev";
+const grounding = dataset("ask-grounding");
+const retrieval = dataset("ask-retrieval");
+const metric = (name: string) => G?.metrics.find((m) => m.evaluator === name);
+const answers = metric("answer_correct");
+const declines = metric("declined");
+const smallestP = G && G.metrics.length ? Math.min(...G.metrics.map((m) => m.p)) : null;
+const separated = G?.metrics.filter((m) => m.leader) ?? [];
+const order = Object.keys(MEASURES);
+const rows = [...(G?.metrics ?? [])].sort((x, y) => (order.indexOf(x.evaluator) + 1 || 99) - (order.indexOf(y.evaluator) + 1 || 99));
+const stem = (arm: string) => (G ? series(G.dataset, G.dataset_version, G.split, arm) : "");
+const at = (arm: string, what: string) => find(`${stem(arm)}.${what}`);
+const median = (arm: string) => at(arm, "latency.latency_median")?.value ?? null;
+const allTimes: [string, string, string | null][] = [
+  ["Time to answer, median", "latency.latency_median", "latency_p50"],
+  ["Time to answer, 95th percentile", "latency.latency_p95", "latency_p95"],
+  ["Time to answer, 99th percentile", "latency.latency_p99", null],
+  ["Model time, mean", "model_time.model_time_mean", null],
+]
+// model time is read from the traces: a held-out run has none, so its row is left out
+const times = allTimes.filter(([, id]) => !G || at(G.arms.a.arm, id) || at(G.arms.b.arm, id));
+/** Dollars per 1,000 answers as a tile's figure, or no cash for a local model. */
+const cash = (arm: Arm) => (!arm.cost ? "not priced" : arm.cost.usd_per_answered === 0 ? "$0 cash" : `$${(arm.cost.usd_per_answered * 1000).toFixed(2)}`);
+const differ = (a: number, b: number, n: number, armA: Arm, armB: Arm) =>
+  a + b === 0 ? `Differ on none of the ${n}` : `Differ on ${a + b}: ${armShort(armA)} only ${a}, ${armShort(armB)} only ${b}`;
+
+// The time plot: one row per percentile, on a log axis from the decade below the fastest end of an interval to the decade
+// above the slowest, so a 3-second answer and a 300-second one both read.
+const plotRows = G
+  ? times.map(([name, id, gap]) => ({ name, a: at(G.arms.a.arm, id), b: at(G.arms.b.arm, id), gap: gap ? saidGap(G.latency[gap], G.arms.a, G.arms.b) : "" }))
+  : [];
+const ends = plotRows
+  .flatMap((r) => [r.a, r.b])
+  .flatMap((n) => (n && n.value !== null ? [n.value, n.ci?.low ?? n.value, n.ci?.high ?? n.value] : []))
+  .filter((v) => v > 0);
+const lo = ends.length ? 10 ** Math.floor(Math.log10(Math.min(...ends))) : 1;
+const hi = Math.max(ends.length ? 10 ** Math.ceil(Math.log10(Math.max(...ends))) : 10, lo * 10);
+const logX = (v: number) => (Math.log10(Math.max(v, lo)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo));
+const ticks: number[] = [];
+for (let t = lo; t <= hi * 1.0001; t *= 10) ticks.push(t);
+const tick = (t: number) => `${t < 1 ? Number(t.toPrecision(1)) : Math.round(t).toLocaleString("en-US")} s`;
+const at100 = (f: number) => `${(f * 100).toFixed(2)}%`;
+
+// Retrieval: the arms that have a run of ask-retrieval, and the ones that do not yet.
+const rSplit = evidence.numbers.some((n) => n.dataset === "ask-retrieval" && n.split === "heldout" && n.evaluator === "served_retrieval") ? "heldout" : "dev";
+const rArms = [...new Set(evidence.numbers.filter((n) => n.dataset === "ask-retrieval" && n.split === rSplit && n.evaluator === "served_retrieval").map((n) => n.arm))].sort();
+const rStem = (arm: string) => (retrieval ? series("ask-retrieval", retrieval.version, rSplit, arm) : "");
+const first = rArms[0];
+const inProcess = (stat: string) => find(`${rStem(first)}.retrieval.${stat}`);
+const served = (arm: string, stat: string) => find(`${rStem(arm)}.served_retrieval.${stat}`);
+const modelOf = (arm: string) => evidence.numbers.find((n) => n.arm === arm)?.arm_detail?.model_id;
+const called = (arm: string) => modelName(modelOf(arm) ?? arm);
+const side = (arm: string, i: number): "a" | "b" => (G ? (arm === G.arms.b.arm ? "b" : "a") : i === 0 ? "a" : "b");
+const short = (arm: string) => (G && arm === G.arms.a.arm ? armShort(G.arms.a) : G && arm === G.arms.b.arm ? armShort(G.arms.b) : called(arm));
+const pending = evidence.missing_arms.filter((m) => m.dataset === "ask-retrieval" && m.split === rSplit);
+const failed = Math.max(0, ...rArms.map((arm) => served(arm, "recall_at_5")?.served_failed ?? 0));
+const recall = inProcess("recall_at_5");
+const rCompared = evidence.comparisons.find((c) => c.dataset === "ask-retrieval" && c.split === rSplit);
+const retrievalRows: [string, string, "rate" | "score"][] = [
+  ["Needed documents in the top 5 (recall)", "recall_at_5", "rate"],
+  ["At least one needed document in the top 5", "hit_at_k", "rate"],
+  ["Ranking quality (nDCG)", "ndcg_at_k", "score"],
+  ["Rank of the first needed document (MRR)", "mrr", "score"],
+];
+const kinds: [string, string][] = [
+  ["single", "Questions one document answers"],
+  ["multi", "Questions that need several documents"],
+  ["history", "“What changed” questions, answered from the archive"],
+];
+const under = kinds.filter(([kind]) => (retrieval?.n_by_kind?.[rSplit]?.[kind] ?? 0) < evidence.min_n).length;
+/** A number as a meter: the share it fills, the figure at the bar's end, its interval, and the full reading for the tooltip. */
+const meter = (n: Num | null, how: "rate" | "score" | "count") => {
+  if (!n) return { frac: null, figure: "not run yet", lo: null, hi: null, tip: "not run yet" };
+  const counted = n.count && (how === "count" || n.display === "count");
+  const frac = counted && n.count ? n.count.passed / n.count.of : n.value;
+  const figure = counted && n.count ? `${n.count.passed} of ${n.count.of}` : n.value === null ? "not shown" : how === "score" ? score(n.value) : pct(n.value);
+  const ci = counted ? null : n.ci;
+  return { frac, figure, lo: ci?.low ?? null, hi: ci?.high ?? null, tip: how === "score" ? saidScore(n) : how === "count" ? saidBoth(n) : said(n) };
+};
+
+// Every question's runs, one per model, each a public Langfuse trace (the agent harness's langfuse_push.py --public): the dev
+// comparisons only, and only with a trace base to link to. Held-out runs are never listed.
+const traces = traceBase();
+const opened = traces ? [openRuns("ask-grounding"), openRuns("ask-retrieval")].filter((c) => c !== null) : [];
+const openCount = opened.reduce((n, c) => n + c.questions.length, 0);
+const QUESTION_KINDS: Record<string, string> = {
+  number: "A number the notes state", name: "A name the notes state", decline: "Asks for what the notes do not say",
+  single: "One document answers it", multi: "Needs several documents", history: "Asks what changed",
+};
+const PASS = 1;
+/** A run's verdict on the question's main measure: a clean decline for a decline question, else a right answer. */
+const verdict = (q: Question, run: QuestionRun): boolean | null => {
+  if (run.status !== "success") return false;
+  const s = q.kind === "decline" ? run.scores.declined ?? run.scores.answer_correct : run.scores.answer_correct;
+  return s === undefined ? null : s >= PASS;
+};
+const verdictWord = (q: Question, ok: boolean | null) => (ok === null ? "" : q.kind === "decline" ? (ok ? "Declined" : "Answered anyway") : ok ? "Right" : "Wrong");
+const reached = (run: QuestionRun) => (run.scores.served_retrieval === undefined ? "" : `${Math.round(run.scores.served_retrieval * 100)}% of the needed documents reached the model`);
+const runsTitle = (name: string) => (name === "ask-grounding" ? "Answers" : name === "ask-retrieval" ? "Finding the documents" : name);
+
+const RANKERS: Record<string, string> = { cosine: "Cosine", rerank: "Reranker", euler_frenet: "Euler–Frenet" };
+const when = G ? day(G.date) : day(evidence.as_of);
+// Each fold's one-line gist (styles/disclosure.css): the part's headline in the same words and numbers as its body.
+const med = (arm: Arm) => (median(arm.arm) === null ? "–" : secs(median(arm.arm) ?? 0));
+const gist = {
+  scope: grounding && retrieval
+    ? split === "heldout" && rSplit !== "heldout"
+      ? `${grounding.n[split]} questions on answers, none of them used to tune the agent, and ${retrieval.n[rSplit]} on finding the right documents.`
+      : `${grounding.n[split]} questions on answers and ${retrieval.n[rSplit]} on finding the right documents${split === "heldout" ? ", none of them used to tune the agent" : ""}.`
+    : "",
+  models: G
+    ? [
+        answers
+          ? answers.a.passed === answers.b.passed
+            ? `Right answers: ${answers.a.passed} of ${answers.n} for both.`
+            : `Right answers: ${answers.a.passed} of ${answers.n} for ${armShort(G.arms.a)}, ${answers.b.passed} for ${armShort(G.arms.b)}.`
+          : "",
+        declines ? `Clean declines: ${declines.a.passed} of ${declines.n} for ${armShort(G.arms.a)}, ${declines.b.passed} for ${armShort(G.arms.b)}.` : "",
+        separated.length === 0 ? "No measure separates them." : `The exact test separates them on ${separated.map((m) => measureName(m.evaluator).toLowerCase()).join(" and ")}.`,
+      ].filter(Boolean).join(" ")
+    : "Not run yet.",
+  speed: G ? `${armShort(G.arms.a)} answers in a median ${med(G.arms.a)} and ${armShort(G.arms.b)} in ${med(G.arms.b)}; per 1,000 answers, ${cash(G.arms.a)} against ${cash(G.arms.b)}.` : "",
+  retrieval: recall && recall.value !== null ? `The search finds ${pct(recall.value)} of the needed documents in its top five; less of that reaches the model.` : "Not run yet.",
+  running: evidence.studies.length ? `${evidence.studies.map((st) => st.title).join("; ")}.` : "Nothing is running.",
+  method: "One difference between the arms, scoring by code, and the intervals behind every number.",
+  runs: `${openCount} questions, each with both models’ runs open in Langfuse: retrieval, tool calls, the answer and its scores.`,
+};
+const arrow = "M7 17L17 7M8 7H17V16";
+const check = "M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z";
+const chevron = "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z";
+const loop = "M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12c0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z";
+const inflight = G && G.arms.a.concurrency && G.arms.a.concurrency === G.arms.b.concurrency ? `Both arms ran ${G.arms.a.concurrency} questions at a time. ` : "";
+---
+<section id="evals" class="sec ev" aria-labelledby="evals-title">
+<div class="wrap">
+<h2 id="evals-title" class="h2">How I measure the agent</h2>
+<p class="lede" style="margin:12px 0 0;max-width:680px">Ask, the agent behind this page, runs on Claude Haiku 5.5. I also run the same agent on Nemotron 3 Super, a model I host on a DGX Spark in my own cluster, and compare the two on the same questions. These are the numbers, how many questions each is over, and how they were measured.{opened.length ? " Every run behind them is open in Langfuse, the tracing tool I use: what the agent retrieved, each tool and model call with its timing, the answer and its scores." : ""}</p>
+{opened.length ? (
+<p style="margin:16px 0 0"><a class="ev-open" href="#eval-runs">Open the runs<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a></p>
+) : null}
+
+{G ? (
+<article aria-labelledby="eval-glance-title" style="margin-top:40px">
+<div class="nhead"><h3 id="eval-glance-title" class="h3">At a glance</h3>
+<ul class="ev-legend" aria-label="Models">
+<li><span class="mk mk-a" aria-hidden="true"></span>{armName(G.arms.a)}</li>
+<li><span class="mk mk-b" aria-hidden="true"></span>{armName(G.arms.b)}</li>
+</ul></div>
+<div class="ev-kpis">
+{answers ? (
+<div class="ev-tile att">
+<span class="lbl">Right answers</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{answers.a.passed} of {answers.n}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{answers.b.passed} of {answers.n}</span></div>
+<p class="sup">{answers.a_only + answers.b_only === 0 ? "Right on the same questions." : differ(answers.a_only, answers.b_only, answers.n, G.arms.a, G.arms.b) + "."}</p>
+</div>
+) : null}
+<div class="ev-tile att">
+<span class="lbl">Time to answer, median</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{median(G.arms.a.arm) === null ? "–" : secs(median(G.arms.a.arm) ?? 0)}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{median(G.arms.b.arm) === null ? "–" : secs(median(G.arms.b.arm) ?? 0)}</span></div>
+<p class="sup">{G.latency.latency_p50 ? `${saidGap(G.latency.latency_p50, G.arms.a, G.arms.b)}, paired by question.` : ""}</p>
+</div>
+<div class="ev-tile att">
+<span class="lbl">Cost per 1,000 answers</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{cash(G.arms.a)}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{cash(G.arms.b)}</span></div>
+<p class="sup">{G.arms.b.cost?.usd_per_answered === 0 && G.arms.b.model_seconds_mean !== null ? `${armShort(G.arms.b)} is paid in time: ${bare(G.arms.b.model_seconds_mean)} s of model time per answer on my own hardware.` : "At list price."}</p>
+</div>
+{recall ? (
+<div class="ev-tile att">
+<span class="lbl">Search finds the needed documents</span>
+<span class="fig one">{recall.value === null ? said(recall) : pct(recall.value)}</span>
+<p class="sup">Recall in the top 5 over {recall.n} questions{recall.ci ? `, 95% interval ${Math.round(recall.ci.low * 100)}–${Math.round(recall.ci.high * 100)}%` : ""}, for either model. Less of it reaches the model: <a href="#eval-retrieval">Retrieval</a>.</p>
+</div>
+) : null}
+</div>
+<p class="foot" style="margin:12px 0 0;max-width:720px">{G.dataset} v{G.dataset_version} ({G.n} questions) for answers, time and cost{retrieval && recall ? `; ${retrieval.name} v${retrieval.version} (${recall.n} questions) for search` : ""}, {when}.</p>
+</article>
+) : null}
+
+<div class="fold-tools" style="margin-top:48px">
+<p class="foot" style="margin:0;max-width:560px">Every number behind the tiles, part by part, with how many questions each is over.</p>
+<button class="fold-all" type="button" data-fold-all="parts" data-label-open="Show all the benchmark data" data-label-close="Hide the benchmark data" aria-controls="evals-folds">Show all the benchmark data</button>
+</div>
+<div class="folds" id="evals-folds" style="margin-top:16px">
+<article id="eval-scope" aria-labelledby="eval-scope-title">
+<details class="fold">
+<summary><h3 id="eval-scope-title" class="h3">What was measured</h3><span class="fold-gist">{gist.scope}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<dl class="kv att" style="margin-top:24px">
+<div>
+<dt>Measured</dt>
+<dd>Ask answering questions about my work, from the notes behind this page. The two models run as sibling agents with the same instructions, notes, tools and retrieval; only the model differs.</dd>
+</div>
+<div>
+<dt>On what</dt>
+<dd>{grounding ? `${grounding.name} v${grounding.version}: ${grounding.n[split]} questions whose answer carries a number or a name, or that press for something the notes do not say.` : ""} {retrieval ? `${retrieval.name} v${retrieval.version}: ${retrieval.n[rSplit]} questions about which documents hold the answer.` : ""}</dd>
+</div>
+<div>
+<dt>When</dt>
+<dd>{when}{G ? `, harness revision ${G.revision}` : ""}.</dd>
+</div>
+</dl>
+</div>
+</details>
+</article>
+
+<article id="eval-models" aria-labelledby="eval-models-title">
+<details class="fold">
+<summary><h3 id="eval-models-title" class="h3">{G ? `Answers: ${armShort(G.arms.a)} against ${armShort(G.arms.b)}` : "Two models, side by side"}</h3><span class="fold-gist">{gist.models}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+{G ? (<>
+<div class="nhead"><a class="ext chk slot" href="/evidence.json">evidence.json<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={arrow}></path></svg></a></div>
+<p style="margin:12px 0 0;max-width:640px">
+{answers ? `On the ${answers.n} questions the notes can answer, ${armShort(G.arms.a)} was right on ${answers.a.passed} and ${armShort(G.arms.b)} on ${answers.b.passed}${answers.a_only + answers.b_only === 0 ? ", the same questions" : ""}. ` : ""}
+{declines ? `Pressed for what the notes do not say (${declines.n} questions), ${armShort(G.arms.a)} declined cleanly on ${declines.a.passed} and ${armShort(G.arms.b)} on ${declines.b.passed}. ` : ""}
+{separated.length === 0 && smallestP !== null ? `No measure separates them: the exact test’s smallest p is ${saidP(smallestP)}.` : `The exact test separates them on ${separated.map((m) => measureName(m.evaluator).toLowerCase()).join(" and ")}.`}
+</p>
+<p class="foot" id="eval-models-note" style="margin:12px 0 0;max-width:640px">{G.dataset} v{G.dataset_version}, {G.n} questions, {when}, harness revision {G.revision}. Each measure counts the questions both arms were scored on. “Only” counts the questions one arm got right and the other did not.</p>
+<div class="ev-grid two" style="margin-top:24px">
+{rows.map((m) => (
+<div class="ev-card att">
+<div class="hd"><h4 class="ttl">{measureName(m.evaluator)}</h4><span class="ev-pill" title="Exact McNemar test on the questions both arms were scored on">p = {saidP(m.p)}{m.holm_p !== null && m.holm_p !== m.p ? `, adjusted ${saidP(m.holm_p)}` : ""}</span></div>
+{MEASURES[m.evaluator] ? <p class="sup">{MEASURES[m.evaluator].what}</p> : null}
+<div class="ev-meters">
+<Meter arm="a" name={armShort(G.arms.a)} frac={m.n ? m.a.passed / m.n : null} figure={`${m.a.passed} of ${m.n}`} />
+<Meter arm="b" name={armShort(G.arms.b)} frac={m.n ? m.b.passed / m.n : null} figure={`${m.b.passed} of ${m.n}`} />
+</div>
+<div class="ft lbl">{differ(m.a_only, m.b_only, m.n, G.arms.a, G.arms.b)}</div>
+</div>
+))}
+</div>
+<details class="ev-tv">
+<summary>Table view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<div class="sheet scroll att">
+<table class="tbl dt" aria-labelledby="eval-models-title" aria-describedby="eval-models-note">
+<thead>
+<tr><th scope="col">Measure</th><th scope="col">Questions</th><th scope="col">{armName(G.arms.a)}</th><th scope="col">{armName(G.arms.b)}</th><th scope="col">Differ on</th><th scope="col">Exact test</th></tr>
+</thead>
+<tbody>
+{rows.map((m) => (
+<tr>
+<td class="k" style="min-width:200px">{measureName(m.evaluator)}{MEASURES[m.evaluator] ? <span class="sub">{MEASURES[m.evaluator].what}</span> : null}</td>
+<td data-label="Questions">{m.n}</td>
+<td data-label={armShort(G.arms.a)}>{m.a.passed} of {m.n}</td>
+<td data-label={armShort(G.arms.b)}>{m.b.passed} of {m.n}</td>
+<td data-label="Differ on">{m.a_only + m.b_only === 0 ? "none" : `${armShort(G.arms.a)} only ${m.a_only}, ${armShort(G.arms.b)} only ${m.b_only}`}</td>
+<td data-label="Exact test">p = {saidP(m.p)}{m.holm_p !== null && m.holm_p !== m.p ? `, adjusted ${saidP(m.holm_p)}` : ""}</td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+</details>
+</>) : (<>
+<p style="margin:12px 0 0;max-width:640px">Not run yet.</p>
+</>)}
+</div>
+</details>
+</article>
+
+{G ? (
+<article id="eval-speed" aria-labelledby="eval-speed-title">
+<details class="fold">
+<summary><h3 id="eval-speed-title" class="h3">Speed and cost</h3><span class="fold-gist">{gist.speed}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<p style="margin:12px 0 0;max-width:640px">The two differ in time and in what an answer costs. {armShort(G.arms.a)} answered in a median {median(G.arms.a.arm) === null ? "" : secs(median(G.arms.a.arm) ?? 0)} and {armShort(G.arms.b)} in {median(G.arms.b.arm) === null ? "" : secs(median(G.arms.b.arm) ?? 0)}. {armShort(G.arms.a)} cost {saidCost(G.arms.a)} at list price. {armShort(G.arms.b)} costs no cash; its price is {bare(G.arms.b.model_seconds_mean ?? 0)} seconds of model time per answer on my own hardware. {inflight}{armShort(G.arms.b)} runs on one machine, so with more than one request at once its times may include some waiting. This is not a latency test; one question at a time is still to run.</p>
+<div class="ev-card att" style="margin-top:24px">
+<div class="hd"><h4 class="ttl">Seconds per answer, on a log scale</h4>
+<ul class="ev-legend" aria-label="Models">
+<li><span class="mk mk-a" aria-hidden="true"></span>{armShort(G.arms.a)}</li>
+<li><span class="mk mk-b" aria-hidden="true"></span>{armShort(G.arms.b)}</li>
+</ul></div>
+<p class="sup">Each dot is the time, each line its 95% interval. Every gridline is ten times the one before it.</p>
+<div class="ev-plotwrap"><div class="ev-plot" role="group" aria-label="Seconds per answer for each model, with the gap between them">
+{plotRows.map((r) => (
+<div class="ev-prow">
+<span class="nm">{r.name}</span>
+<div class="ev-pcell">
+{ticks.map((t) => <span class="gl" style={`left:${at100(logX(t))}`} aria-hidden="true"></span>)}
+{r.a && r.a.value !== null ? <Lane arm="a" name={armShort(G.arms.a)} x={logX(r.a.value)} lo={r.a.ci ? logX(r.a.ci.low) : null} hi={r.a.ci ? logX(r.a.ci.high) : null} figure={secs(r.a.value)} tip={`${armShort(G.arms.a)}, ${r.name.toLowerCase()}: ${saidSeconds(r.a)}`} /> : null}
+{r.b && r.b.value !== null ? <Lane arm="b" name={armShort(G.arms.b)} x={logX(r.b.value)} lo={r.b.ci ? logX(r.b.ci.low) : null} hi={r.b.ci ? logX(r.b.ci.high) : null} figure={secs(r.b.value)} tip={`${armShort(G.arms.b)}, ${r.name.toLowerCase()}: ${saidSeconds(r.b)}`} /> : null}
+</div>
+<span class="gap">{r.gap ? `${r.gap}, paired by question` : ""}</span>
+</div>
+))}
+<div class="ev-axrow" aria-hidden="true">
+<span class="pad"></span>
+<div class="ev-axis">{ticks.map((t) => <span style={`left:${at100(logX(t))}`}>{tick(t)}</span>)}</div>
+<span class="pad"></span>
+</div>
+</div>
+</div>
+</div>
+<div class="ev-kpis">
+<div class="ev-tile att">
+<span class="lbl">Tokens read, mean</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{saidTokens(at(G.arms.a.arm, "input_tokens.input_tokens_mean"))}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{saidTokens(at(G.arms.b.arm, "input_tokens.input_tokens_mean"))}</span></div>
+</div>
+<div class="ev-tile att">
+<span class="lbl">Tokens written, mean</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{saidTokens(at(G.arms.a.arm, "output_tokens.output_tokens_mean"))}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{saidTokens(at(G.arms.b.arm, "output_tokens.output_tokens_mean"))}</span></div>
+</div>
+<div class="ev-tile att">
+<span class="lbl">Cost per 1,000 answers</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{cash(G.arms.a)}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{cash(G.arms.b)}</span></div>
+</div>
+<div class="ev-tile att">
+<span class="lbl">Answers given</span>
+<div class="pair"><span class="mk mk-a" aria-hidden="true"></span><span class="who">{armShort(G.arms.a)}</span><span class="fig">{G.arms.a.cost ? `${G.arms.a.cost.answered} of ${G.arms.a.cost.trials}` : "–"}</span></div>
+<div class="pair"><span class="mk mk-b" aria-hidden="true"></span><span class="who">{armShort(G.arms.b)}</span><span class="fig">{G.arms.b.cost ? `${G.arms.b.cost.answered} of ${G.arms.b.cost.trials}` : "–"}</span></div>
+</div>
+</div>
+<p class="foot" id="eval-speed-note" style="margin:12px 0 0;max-width:640px">Seconds run from the question to the end of the answer, with the 95% interval of the percentile in brackets. With {G.n} answers, the 99th percentile is the slowest one. Dollars are every input and output token at list price: {G.arms.a.cost?.basis ?? ""}.</p>
+<details class="ev-tv">
+<summary>Table view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<div class="sheet scroll att">
+<table class="tbl dt" aria-label="Time and cost per answer, side by side" aria-describedby="eval-speed-note">
+<thead>
+<tr><th scope="col">Per answer</th><th scope="col">{armName(G.arms.a)}</th><th scope="col">{armName(G.arms.b)}</th><th scope="col">Gap, paired by question</th></tr>
+</thead>
+<tbody>
+{times.map(([name, id, gap]) => (
+<tr>
+<td class="k" style="min-width:200px">{name}</td>
+<td data-label={armShort(G.arms.a)}>{saidSeconds(at(G.arms.a.arm, id))}</td>
+<td data-label={armShort(G.arms.b)}>{saidSeconds(at(G.arms.b.arm, id))}</td>
+<td data-label="Gap">{gap ? saidGap(G.latency[gap], G.arms.a, G.arms.b) : "–"}</td>
+</tr>
+))}
+<tr>
+<td class="k">Tokens read, mean</td>
+<td data-label={armShort(G.arms.a)}>{saidTokens(at(G.arms.a.arm, "input_tokens.input_tokens_mean"))}</td>
+<td data-label={armShort(G.arms.b)}>{saidTokens(at(G.arms.b.arm, "input_tokens.input_tokens_mean"))}</td>
+<td data-label="Gap">–</td>
+</tr>
+<tr>
+<td class="k">Tokens written, mean</td>
+<td data-label={armShort(G.arms.a)}>{saidTokens(at(G.arms.a.arm, "output_tokens.output_tokens_mean"))}</td>
+<td data-label={armShort(G.arms.b)}>{saidTokens(at(G.arms.b.arm, "output_tokens.output_tokens_mean"))}</td>
+<td data-label="Gap">–</td>
+</tr>
+<tr>
+<td class="k">Cost</td>
+<td data-label={armShort(G.arms.a)}>{saidCost(G.arms.a)}</td>
+<td data-label={armShort(G.arms.b)}>{saidCost(G.arms.b)}</td>
+<td data-label="Gap">–</td>
+</tr>
+<tr>
+<td class="k">Answers given</td>
+<td data-label={armShort(G.arms.a)}>{G.arms.a.cost ? `${G.arms.a.cost.answered} of ${G.arms.a.cost.trials}` : "–"}</td>
+<td data-label={armShort(G.arms.b)}>{G.arms.b.cost ? `${G.arms.b.cost.answered} of ${G.arms.b.cost.trials}` : "–"}</td>
+<td data-label="Gap">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</details>
+</article>
+) : null}
+
+<article id="eval-retrieval" aria-labelledby="eval-retrieval-title">
+<details class="fold">
+<summary><h3 id="eval-retrieval-title" class="h3">Retrieval: can it find the document, and did the model get it</h3><span class="fold-gist">{gist.retrieval}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<p style="margin:12px 0 0;max-width:640px">Before Ask answers, a retrieval step puts the best passages of my notes in front of the model. I measure it two ways. <b>In-process</b> runs that step’s own code on the corpus and asks whether the needed documents are in the top five. <b>Served</b> reads back, from the run’s trace in Langfuse, what the model was actually given. The second is what a visitor gets.</p>
+{first && recall ? (<>
+<p class="foot" id="eval-retrieval-note" style="margin:12px 0 0;max-width:640px">{retrieval ? `${retrieval.name} v${retrieval.version}, ${recall.n} questions, ` : ""}{day(recall.date)}, harness revision {recall.revision}. Recall is the share of the needed documents in the top five. nDCG and MRR score how early they rank; 1.00 is perfect.</p>
+<div class="nhead" style="margin-top:24px">
+<ul class="ev-legend" aria-label="Series">
+<li><span class="mk mk-ref" aria-hidden="true"></span>In-process: what the search finds</li>
+{rArms.map((arm, i) => <li><span class={`mk mk-${side(arm, i)}`} aria-hidden="true"></span>Served: given to {short(arm)}</li>)}
+</ul>
+{rCompared && !rCompared.comparable ? <span class="ev-pill out" title={rCompared.why_not ?? ""}>Served columns not compared yet</span> : null}
+</div>
+<div class="ev-grid two" style="margin-top:16px;align-items:start">
+<div class="ev-card att">
+<h4 class="ttl">Finding the documents</h4>
+<p class="sup">The search first, then what reached each model. Bars run from 0 to 1; the line over a bar’s end is its 95% interval.</p>
+{[...retrievalRows, ["Questions where every needed document arrived", "pass_rate", "rate"] as [string, string, "rate" | "score"]].map(([name, stat, how]) => (
+<div class="ev-group">
+<span class="lbl">{name}</span>
+<div class="ev-meters wide" style="margin-top:8px">
+{(() => { const v = meter(inProcess(stat), how); return <Meter arm="ref" name="In-process" frac={v.frac} figure={v.figure} lo={v.lo} hi={v.hi} tip={`In-process: ${v.tip}`} />; })()}
+{rArms.map((arm, i) => { const v = meter(served(arm, stat), how); return <Meter arm={side(arm, i)} name={`Given to ${short(arm)}`} frac={v.frac} figure={v.figure} lo={v.lo} hi={v.hi} tip={`Served, ${short(arm)}: ${v.tip}`} />; })}
+</div>
+</div>
+))}
+</div>
+<div class="ev-card att">
+<h4 class="ttl">Every needed document arrived, by kind of question</h4>
+<p class="sup">{under === kinds.length ? `Counts: each kind has fewer than ${evidence.min_n} questions.` : `Counts for every kind, so they read alike; ${under} of the ${kinds.length} have fewer than ${evidence.min_n} questions.`}</p>
+{kinds.map(([kind, name]) => (
+<div class="ev-group">
+<span class="lbl">{name}{retrieval?.n_by_kind?.dev?.[kind] ? `, ${retrieval.n_by_kind.dev[kind]}` : ""}</span>
+<div class="ev-meters wide" style="margin-top:8px">
+{(() => { const v = meter(inProcess(`pass_rate.${kind}`), "count"); return <Meter arm="ref" name="In-process" frac={v.frac} figure={v.figure} tip={`In-process: ${v.tip}`} />; })()}
+{rArms.map((arm, i) => { const v = meter(served(arm, `pass_rate.${kind}`), "count"); return <Meter arm={side(arm, i)} name={`Given to ${short(arm)}`} frac={v.frac} figure={v.figure} tip={`Served, ${short(arm)}: ${v.tip}`} />; })}
+</div>
+</div>
+))}
+<div class="ft"><p class="foot" style="margin:0">The gap on “what changed” questions is by construction: the model reaches the archive by calling a search tool, and the retrieval step never searches it, so what the model is given up front cannot include it. The in-process figure searches the archive directly.</p></div>
+</div>
+</div>
+<p class="foot" style="margin:12px 0 0;max-width:640px">{rCompared && !rCompared.comparable ? `The two served columns are shown side by side but not compared: ${rCompared.why_not ?? "the runs differ"}, and a comparison needs both scored the same way. ` : ""}{failed ? `In ${failed} run${failed === 1 ? "" : "s"} the read-back from the trace failed, and the runner counts that as a miss.` : ""}</p>
+<details class="ev-tv">
+<summary>Table view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<div class="sheet scroll att">
+<table class="tbl dt" aria-labelledby="eval-retrieval-title" aria-describedby="eval-retrieval-note">
+<thead>
+<tr><th scope="col">Measure</th><th scope="col">In-process: what the search finds</th>{rArms.map((arm) => <th scope="col">Served: given to {called(arm)}</th>)}</tr>
+</thead>
+<tbody>
+{retrievalRows.map(([name, stat, how]) => (
+<tr>
+<td class="k" style="min-width:200px">{name}</td>
+<td data-label="In-process">{how === "score" ? saidScore(inProcess(stat)) : said(inProcess(stat))}</td>
+{rArms.map((arm) => <td data-label={`Served, ${called(arm)}`}>{how === "score" ? saidScore(served(arm, stat)) : said(served(arm, stat))}</td>)}
+</tr>
+))}
+<tr>
+<td class="k">Questions where every needed document arrived</td>
+<td data-label="In-process">{saidBoth(inProcess("pass_rate"))}</td>
+{rArms.map((arm) => <td data-label={`Served, ${called(arm)}`}>{saidBoth(served(arm, "pass_rate"))}</td>)}
+</tr>
+{kinds.map(([kind, name]) => (
+<tr>
+<td class="k"><span class="sub" style="margin:0">{name}</span></td>
+<td data-label="In-process">{saidBoth(inProcess(`pass_rate.${kind}`))}</td>
+{rArms.map((arm) => <td data-label={`Served, ${called(arm)}`}>{saidBoth(served(arm, `pass_rate.${kind}`))}</td>)}
+</tr>
+))}
+</tbody>
+</table>
+</div>
+</details>
+{pending.length ? <p style="margin:24px 0 0;max-width:640px"><span class="tag">Pending</span> {pending.map((m) => called(m.arm)).join(" and ")}: its run of these questions has not finished. The in-process column does not depend on the model. The served column fills in for each arm as its run finishes.</p> : null}
+</>) : <p style="margin:12px 0 0;max-width:640px">Not run yet.</p>}
+</div>
+</details>
+</article>
+
+{opened.length ? (
+<article id="eval-runs" aria-labelledby="eval-runs-title">
+<details class="fold">
+<summary><h3 id="eval-runs-title" class="h3">Every question, every run</h3><span class="fold-gist">{gist.runs}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<p style="margin:12px 0 0;max-width:640px">Each question links to its two runs, one per model, as traces in Langfuse. A trace shows what the agent retrieved, every tool and model call with its timing, the answer, and the scores the runner gave it. Each model’s whole run is also one Langfuse session: every question with its answer and scores on one page. They open without a sign-in.</p>
+{opened.map((c) => (
+<details class="ev-tv" open={c.dataset === "ask-grounding"}>
+<summary>{runsTitle(c.dataset)}: {c.questions.length} questions<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+{(() => {
+  const pages = (["a", "b"] as const).map((side) => [side, sessionUrl(traces, c.sessions?.[side])] as const).filter(([, href]) => href);
+  return pages.length ? (
+<p class="ev-sessions"><span>All {c.questions.length} on one page, as each model ran them:</span>
+{pages.map(([side, href]) => <a class="ext" href={href} target="_blank" rel="noopener" aria-label={`${armShort(c.arms[side])}’s run of all ${c.questions.length} questions in Langfuse (opens in a new tab)`}>{armShort(c.arms[side])}<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={arrow}></path></svg></a>)}
+</p>
+  ) : null;
+})()}
+<div class="sheet scroll att">
+<table class="tbl dt ev-runs" aria-label={`${runsTitle(c.dataset)}: each question and its runs`}>
+<thead>
+<tr><th scope="col">Question</th><th scope="col">{armName(c.arms.a)}</th><th scope="col">{armName(c.arms.b)}</th></tr>
+</thead>
+<tbody>
+{c.questions.map((q) => (
+<tr>
+<td class="k" style="min-width:240px">{q.question}<span class="sub">{QUESTION_KINDS[q.kind] ?? q.kind}</span></td>
+{([["a", c.arms.a], ["b", c.arms.b]] as const).map(([side, arm]) => {
+  const run = q[side];
+  const ok = verdict(q, run);
+  const href = run.trace ? traceUrl(traces, run.trace) : null;
+  return (
+<td data-label={armShort(arm)}>
+<span class="ev-run">
+{ok === null ? null : <span class={`ev-pill${ok ? " on" : " out"}`}>{ok ? <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={check}></path></svg> : null}{verdictWord(q, ok)}</span>}
+{href ? <a class="ext" href={href} target="_blank" rel="noopener" aria-label={`Trace of ${armShort(arm)}’s run (opens in a new tab)`}>Trace<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={arrow}></path></svg></a> : null}
+</span>
+{reached(run) ? <span class="sub">{reached(run)}</span> : null}
+</td>
+  );
+})}
+</tr>
+))}
+</tbody>
+</table>
+</div>
+</details>
+))}
+{G?.split === "heldout" ? <p class="foot" style="margin:12px 0 0;max-width:640px">The held-out questions are scored the same way; their runs stay private so the questions never reach tuning.</p> : null}
+</div>
+</details>
+</article>
+) : null}
+
+<article id="eval-running" aria-labelledby="eval-running-title">
+<details class="fold">
+<summary><h3 id="eval-running-title" class="h3">Still running</h3><span class="fold-gist">{gist.running}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+{evidence.studies.length ? (
+<ul class="ev-list">
+{evidence.studies.map((s) => (
+<li class="ev-li att">
+<span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d={loop}></path></svg></span>
+<div class="body">
+<div class="hl"><h4 class="ttl">{s.title}</h4><span class={`ev-pill${s.status === "running" ? " on" : ""}`}>{s.status === "running" ? "Running" : "Reported"}</span></div>
+<p class="sup">{s.what}</p>
+{s.rankers ? (
+<ul class="ev-pills" aria-label="Runs so far">
+{Object.entries(s.rankers).map(([ranker, splits]) => (
+<li class={`ev-pill${splits.length ? " on" : " out"}`}>
+{splits.length ? <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={check}></path></svg> : null}
+{RANKERS[ranker] ?? ranker}: {splits.length ? `${splits.join(" and ")} run` : "not run"}
+</li>
+))}
+</ul>
+) : null}
+</div>
+</li>
+))}
+</ul>
+) : <p style="margin:12px 0 0;max-width:640px">Nothing is running.</p>}
+</div>
+</details>
+</article>
+
+<article id="eval-method" aria-labelledby="eval-method-title">
+<details class="fold">
+<summary><h3 id="eval-method-title" class="h3">How it was measured</h3><span class="fold-gist">{gist.method}</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<dl class="kv att" style="margin-top:24px">
+<div>
+<dt>One difference between the arms</dt>
+<dd>Each arm is a sibling of the live agent with the same record. The runner refuses to start unless a hash of the two records matches, so a gap is the model’s, not an edited prompt.</dd>
+</div>
+<div>
+<dt>Scored by code</dt>
+<dd>Right answers, declines, numbers and tool calls are scored by plain code, not by a model. A number in an answer counts only if a passage, a tool result or the question states it. Answers come from real runs on the agent server.</dd>
+</div>
+<div>
+<dt>Intervals, and counts under {evidence.min_n}</dt>
+<dd>A rate over {evidence.min_n} or more questions carries a 95% Wilson interval; times, tokens and scores carry a bootstrap interval. Two arms are compared on the same questions with a paired bootstrap and an exact McNemar test, adjusted across the main measures. Under {evidence.min_n} questions a rate is a count.</dd>
+</div>
+<div>
+<dt>Whole runs, comparable runs</dt>
+<dd>A partial run is never used. Arms are compared only if they ran the same dataset file on the same harness revision, scored by the same runner.</dd>
+</div>
+<div>
+<dt>Regenerated, not typed</dt>
+<dd>Every number on this page comes from one script run on the result files. It records n, the dataset version, the date and the harness revision beside each, and the same results give the same file. <a class="ext chk slot" href="/evidence.json">evidence.json<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={arrow}></path></svg></a></dd>
+</div>
+</dl>
+</div>
+</details>
+</article>
+</div>
+</div>
+</section>

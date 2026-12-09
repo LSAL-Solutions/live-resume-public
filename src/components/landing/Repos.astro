@@ -1,0 +1,38 @@
+---
+// #repos: the repositories behind the platforms, each linked to GitHub (owner 2026-12-08: "List with GitHub links"). They are
+// private under LSAL-Solutions, so the lede says access is on request. Ask's projects' docs library is built from these
+// repositories' README files and docs folders (corpus-sources.yaml). Axis Learning's repository name carries a child's name,
+// which the page never shows, so its row has no link.
+const ORG = "https://github.com/LSAL-Solutions";
+const REPOS: { name: string; repo: string | null; what: string }[] = [
+  { name: "Agent harness", repo: "agent-harness", what: "The harness: every agent a versioned record in a registry, built into a LangGraph graph with Deep Agents, with policy on every tool call. The evals and their datasets are here too." },
+  { name: "Agent Protocol server", repo: "agent-protocol", what: "The server in front of the harness: threads, runs and A2A over the Agent Protocol spec, with platform keys and traces in Langfuse." },
+  { name: "Cluster", repo: "quantlay-infra", what: "The three DGX Sparks as GitOps: Flux, the platform services (Langfuse, the data lake, the model servers) and every app’s deployment." },
+  { name: "Quantlay", repo: "quantlay", what: "Quantlay’s app, in Flutter and Material 3, on the web and in an iOS app." },
+  { name: "This page", repo: "live-resume", what: "The live résumé: Astro, the Ask chat, and the ingest that builds Ask’s library from the notes and these repositories’ docs." },
+  { name: "Estate console", repo: "estate-dashboard", what: "The platform engineer’s view of the estate, in Flutter web. It reads from your tools and writes only through pull requests." },
+  { name: "Axis Learning", repo: null, what: "The study guide app, in Flutter: one code base for the web, phone, tablet and Mac." },
+];
+const arrow = "M7 17L17 7M8 7H17V16";
+---
+<section id="repos" class="sec" aria-labelledby="repos-title">
+<div class="wrap">
+<h2 id="repos-title" class="h2">Repositories</h2>
+<p class="lede" style="margin:16px 0 0;max-width:680px">The code behind these platforms is on GitHub under LSAL-Solutions. The repositories are private: <a href="mailto:lcoleman0422@yahoo.com">email me</a> for access. Ask reads every one’s README files and docs, so you can also ask it about them.</p>
+<div class="sheet scroll" style="margin-top:32px">
+<table class="tbl ct" aria-labelledby="repos-title">
+<thead>
+<tr><th scope="col">Repository</th><th scope="col">What it is</th></tr>
+</thead>
+<tbody>
+{REPOS.map((r) => (
+<tr>
+<td class="k">{r.name}{r.repo ? <a class="ext" href={`${ORG}/${r.repo}`} rel="noopener" aria-label={`${r.name} on GitHub (private)`} style="display:flex">{r.repo}<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={arrow}></path></svg></a> : null}</td>
+<td><span class="att">{r.what}</span></td>
+</tr>
+))}
+</tbody>
+</table>
+</div>
+</div>
+</section>

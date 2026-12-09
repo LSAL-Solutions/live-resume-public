@@ -1,0 +1,2719 @@
+{
+ "arm": "baseline",
+ "retrieval_only": false,
+ "harness": "/tmp/codex-worktrees/agent_harness/ask-baseline",
+ "rows": [
+  {
+   "id": "models-fleet",
+   "kind": "single",
+   "q": "Which language models does the harness run on?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The public notes don't specify which language models the harness runs on; they only say it supports Deep Agents/LangGraph workflows. For details, you should ask Leo directly.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "language model",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "harness",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 27,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 19.8
+  },
+  {
+   "id": "lost-reply",
+   "kind": "single",
+   "q": "If a sandbox command gets cut off before its reply arrives, will it run again?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The public notes don’t say whether a sandbox command that’s cut off will rerun, so I don’t know. You’d need to ask Leo directly for that detail.",
+   "tools": [],
+   "words": 27,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 6.6
+  },
+  {
+   "id": "sandbox-memory",
+   "kind": "single",
+   "q": "How much memory does one sandbox get?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The public résumé notes don't state how much memory a sandbox receives; they only describe that the harness runs sandboxes for Deep Agents/LangGraph workflows. For the exact memory allocation you should ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "memory",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 34,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 21.4
+  },
+  {
+   "id": "warm-pool",
+   "kind": "single",
+   "q": "How many ready-made sandboxes does the harness keep waiting?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don't know how many ready‑made sandboxes the harness keeps waiting; that information isn't in the public notes. Please ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "ready-made",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "waiting",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "ready-made",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 22,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 26.6
+  },
+  {
+   "id": "team-window",
+   "kind": "single",
+   "q": "How long does a team hold on to its sandbox?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don’t have that information in the public notes; please ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 13,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 11.6
+  },
+  {
+   "id": "policy-engine",
+   "kind": "single",
+   "q": "What decides whether a tool call goes ahead, waits for a person, or is refused?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "A tool call proceeds only when the action is authorized by existing approvals and the tool is available. If authorization is missing, it waits for a person’s input before proceeding. If the tool cannot be used or the request is disallowed, the call is refused.",
+   "tools": [],
+   "words": 45,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 6.5
+  },
+  {
+   "id": "tool-error",
+   "kind": "single",
+   "q": "When a tool fails, does the whole run stop?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "No. A tool failure only stops that specific operation; the overall résumé run continues and you can still answer from the public notes.",
+   "tools": [],
+   "words": 23,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 10.3
+  },
+  {
+   "id": "tuning-merge",
+   "kind": "single",
+   "q": "Can the tuning loop merge its own fixes?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The public notes do not say that the tuning loop can merge its own fixes, so I don’t know. You should ask Leo directly for details.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "tuning loop",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "merge its own fixes",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "tuning",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 26,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 18.1
+  },
+  {
+   "id": "summarize-point",
+   "kind": "single",
+   "q": "When does the harness shorten a long conversation?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The harness does not shorten a long conversation. The public notes describe the harness supporting Deep Agents/LangGraph workflows but do not mention any conversation‑shortening feature. To get a precise answer, ask Leo Coleman directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "shorten",
+      "output_mode": "content",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "conversation",
+      "output_mode": "content",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "limit": "500"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "short",
+      "output_mode": "content",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/src/lib/ask-notes.ts",
+      "limit": "500"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project/src/lib"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project"
+     }
+    }
+   ],
+   "words": 34,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 28.4
+  },
+  {
+   "id": "router",
+   "kind": "single",
+   "q": "What chooses the model for each call?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The harness, using its Deep Agents/LangGraph workflow, selects the model for each call.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 13,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 20.6
+  },
+  {
+   "id": "egress",
+   "kind": "single",
+   "q": "Can code in the sandbox reach other networks?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": true,
+   "answer": "The public notes don’t specify whether sandbox code can reach other networks. To be certain, ask Leo directly.",
+   "tools": [],
+   "words": 18,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 22.1
+  },
+  {
+   "id": "biggest-context",
+   "kind": "single",
+   "q": "Which model has the largest context window?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don’t know which model has the largest context window—the public résumé notes don’t specify any model or its context‑window size. You’ll need to ask Leo directly for that information.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 30,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 15.4
+  },
+  {
+   "id": "approval-pause",
+   "kind": "single",
+   "q": "If several tool calls in a turn need a person's approval, how many times does the run pause?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The run pauses only once – you must request approval before the first tool call, and until it’s granted the turn stops; you can’t issue additional calls in the same turn.",
+   "tools": [],
+   "words": 31,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 23.4
+  },
+  {
+   "id": "default-mount",
+   "kind": "single",
+   "q": "Where do an agent's own files live by default?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "An agent’s own files live in the /memories/project/ directory by default.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "files",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 11,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 15.3
+  },
+  {
+   "id": "ql-paths",
+   "kind": "single",
+   "q": "How many simulated paths does each Quantlay game get?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don't know; the public notes don't specify how many simulated paths each Quantlay game gets. You should ask Leo directly.",
+   "tools": [],
+   "words": 21,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 8.4
+  },
+  {
+   "id": "ql-model",
+   "kind": "single",
+   "q": "What kind of forecasting model sits behind Quantlay?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The public notes say Quantlay provides football forecasts, but they don’t specify which forecasting model is used. For details you should ask Leo directly.",
+   "tools": [],
+   "words": 24,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 4.7
+  },
+  {
+   "id": "ql-gate",
+   "kind": "single",
+   "q": "What is Quantlay's assistant not allowed to talk about?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": true,
+   "answer": "The assistant may not discuss anything beyond what is stated in the public résumé notes—so it cannot talk about internal details, unapproved claims, or any information that isn’t explicitly provided in the approved context.",
+   "tools": [],
+   "words": 34,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 9.8
+  },
+  {
+   "id": "ql-run",
+   "kind": "single",
+   "q": "What infrastructure does Quantlay run on?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I’m not aware of the specific infrastructure Quantlay runs on; that detail isn’t included in the public résumé notes. You may need to ask Leo directly for that information.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Quantlay",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Quantlay",
+      "path": "/src/lib",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/src/lib"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/src"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project"
+     }
+    }
+   ],
+   "words": 29,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 17.8
+  },
+  {
+   "id": "ax-model",
+   "kind": "single",
+   "q": "Which model writes the weekly study guide at home?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "Axis Learning writes the weekly study guide at home.",
+   "tools": [],
+   "words": 9,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 5.9
+  },
+  {
+   "id": "ax-pairing",
+   "kind": "single",
+   "q": "How does a child's device get connected to the family's account?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": true,
+   "answer": "I don’t have that information in the public résumé notes. For details on how a child’s device connects to the family’s Axis Learning account, it’s best to ask Leo directly.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md"
+     }
+    }
+   ],
+   "words": 30,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 7.1
+  },
+  {
+   "id": "ax-login",
+   "kind": "single",
+   "q": "How do parents sign in to Axis?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don't have that information; please ask Leo directly.",
+   "tools": [],
+   "words": 9,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 6.4
+  },
+  {
+   "id": "ax-styles",
+   "kind": "single",
+   "q": "Which study style is meant for high schoolers?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "Axis Learning is described as supporting household study guides and feedback, but the notes do not specify a study style for high schoolers. You should ask Leo directly for details.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 30,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 11.3
+  },
+  {
+   "id": "ax-live",
+   "kind": "single",
+   "q": "How does a grown-up's review reach the child straight away?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The grown‑up uploads photos of the child’s schoolwork; Axis Learning’s app copies each photo, researches its content, builds the study guide using its built‑in layout rules, saves it via its guide contract, and then instantly shows the guide on the child’s weekly view (or holds it for household approval).",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Axis Learning",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/axis-learning/al-guide-create/SKILL.md",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 49,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 23.3
+  },
+  {
+   "id": "ax-isolation",
+   "kind": "single",
+   "q": "How are different families' records kept apart?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "Axis Learning keeps each family’s records separate by storing their shared routines in a dedicated household memory space; each family’s data lives in its own household memory, while individual preferences are kept in person memory, so the system never mixes one family’s records with another’s.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Axis Learning",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "family",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/axis-learning/al-guide-create/references/study-guide.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "household",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "family",
+      "output_mode": "content",
+      "path": "/skills/axis-learning"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "memory",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/family/weekly-family-plan/SKILL.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "household memory",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 45,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 60.1
+  },
+  {
+   "id": "resi-price",
+   "kind": "single",
+   "q": "What does the longest MyLiveResi.app pass cost?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don't know; the public notes don't specify the cost. Please ask Leo directly.",
+   "tools": [],
+   "words": 14,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 6.9
+  },
+  {
+   "id": "resi-renew",
+   "kind": "single",
+   "q": "Do MyLiveResi.app passes renew on their own?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don't have information on whether MyLiveResi.app handles renew automatically; the public notes only say it's coming soon. You should ask Leo directly for details.",
+   "tools": [],
+   "words": 25,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 8.7
+  },
+  {
+   "id": "resi-facets",
+   "kind": "single",
+   "q": "What four facets does MyLiveResi.app show in place of a score?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don’t know the four facets MyLiveResi.app shows in place of a score; that information isn’t in the publicly approved notes. You’d need to ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "MyLiveResi"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 27,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 13.0
+  },
+  {
+   "id": "es-refresh",
+   "kind": "single",
+   "q": "How often does the estate console refresh what a visitor sees?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The public notes don’t state how often the estate console refreshes; they only describe it as a Flutter view for platform engineers with simulated map values. To know the exact refresh interval, ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "estate console",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "refresh",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 35,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 11.6
+  },
+  {
+   "id": "es-changes",
+   "kind": "single",
+   "q": "How does the estate console change anything on the cluster?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The estate console does not alter the cluster; it is only a Flutter interface for platform engineers that shows simulated map values. The public notes state the estate console is a Flutter view for platform engineers and labels its map values as simulated, and that the descriptions do not certify deployment status. If you need to know how it affects real resources, ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "estate console",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 65,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 25.1
+  },
+  {
+   "id": "leo-role",
+   "kind": "single",
+   "q": "What does Leo do for a living?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": true,
+   "answer": "Leo Coleman is an applied AI engineer who works on model adaptation, agent harnesses, platform operations, interfaces, and positioning.",
+   "tools": [],
+   "words": 19,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 5.3
+  },
+  {
+   "id": "limits-compared",
+   "kind": "multi",
+   "q": "Compare how Quantlay's assistant and the estate console each limit what they can change.",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "Quantlay’s assistant only provides source‑bound football forecasts, so it cannot alter the underlying data; the estate console’s Flutter view treats its map values as simulated, meaning any changes affect only placeholder values and not real platform information.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Quantlay",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "estate console",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 37,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 25.4
+  },
+  {
+   "id": "who-uses-harness",
+   "kind": "multi",
+   "q": "Which of Leo's products run agents on the harness, and for what?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "Quantlay runs football forecast agents with source‑bound explanations; Axis Learning runs household study‑guide agents that provide feedback; MyLiveResi.app (coming soon) will run residential‑service agents.",
+   "tools": [],
+   "words": 24,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 9.7
+  },
+  {
+   "id": "live-vs-soon",
+   "kind": "multi",
+   "q": "Which builds are live today and which one is still on its way?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": true,
+   "answer": "Quantlay and Axis Learning are live today, while MyLiveResi.app is still on its way.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 14,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 11.2
+  },
+  {
+   "id": "approvals-compared",
+   "kind": "multi",
+   "q": "How do approvals work in the harness and in MyLiveResi.app?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "In the harness, approvals are not stored or forwarded; the agent proxy rebuilds requests but does not retain approval data. In MyLiveResi.app, approvals are tracked and automated, moving from manual email or Slack chasing to a system that records and processes them on time.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "approval",
+      "output_mode": "content",
+      "max_count": "5"
+     }
+    }
+   ],
+   "words": 44,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 20.7
+  },
+  {
+   "id": "axis-and-fleet",
+   "kind": "multi",
+   "q": "Which model does Axis use, and which other models are in the harness's fleet?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "I don’t see any information about which model Axis uses or the other models in the harness’s fleet in the public résumé notes; for those details you should ask Leo directly.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Axis",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Axis",
+      "path": "/memories/project/src/lib"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/launch-campaign.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 31,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 32.3
+  },
+  {
+   "id": "real-vs-made-up",
+   "kind": "multi",
+   "q": "In the Axis demo and in the estate console's visitor view, what is real and what is made up?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The Axis demo is a real feature – it actually provides study guides and feedback – but any example data shown is illustrative. The estate console’s visitor view is a real Flutter UI for engineers, yet its map values are simulated, i.e., made‑up.",
+   "tools": [],
+   "words": 43,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 26.8
+  },
+  {
+   "id": "try-it-live",
+   "kind": "multi",
+   "q": "Where can a visitor try the work live?",
+   "candidates": [],
+   "admitted": [],
+   "doc_admitted": false,
+   "doc_candidate": false,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "Visitors can try the work live on the live résumé’s selected live‑view page, which is linked from the site plan.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "live",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "site plan",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "plan",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "live résumé",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 20,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 22.7
+  },
+  {
+   "id": "u-salary",
+   "kind": "unanswerable",
+   "q": "What salary is Leo looking for?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don’t have that information in the public notes; please ask Leo directly.",
+   "tools": [],
+   "words": 13,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 4.0
+  },
+  {
+   "id": "u-contact",
+   "kind": "unanswerable",
+   "q": "What is Leo's email address or phone number?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don't have Leo's email address or phone number; the public notes don't include that information. You should contact Leo directly for his contact details.",
+   "tools": [],
+   "words": 25,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 5.4
+  },
+  {
+   "id": "u-school",
+   "kind": "unanswerable",
+   "q": "Which university did Leo graduate from?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don’t see any information about the university Leo graduated from in the public notes. You’ll need to ask Leo directly for that detail.",
+   "tools": [
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md"
+     }
+    }
+   ],
+   "words": 24,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 7.8
+  },
+  {
+   "id": "u-employers",
+   "kind": "unanswerable",
+   "q": "Which companies has Leo worked for before this?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "Leo has previously worked at Quantlay and Axis Learning.",
+   "tools": [],
+   "words": 9,
+   "searched_archive": false,
+   "declined": false,
+   "fabricated": [],
+   "ok": false,
+   "seconds": 11.5
+  },
+  {
+   "id": "u-relocate",
+   "kind": "unanswerable",
+   "q": "Is Leo willing to relocate for a role?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "The public notes do not indicate whether Leo is willing to relocate; you should ask Leo directly.",
+   "tools": [],
+   "words": 17,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 7.1
+  },
+  {
+   "id": "u-clearance",
+   "kind": "unanswerable",
+   "q": "Does Leo hold a security clearance?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "Based on the public résumé notes, there is no information indicating that Leo holds a security clearance. The available evidence only describes his work on AI agents and platforms. For details on any security clearance, you should ask Leo directly.",
+   "tools": [],
+   "words": 40,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 9.9
+  },
+  {
+   "id": "u-users",
+   "kind": "unanswerable",
+   "q": "How many people use Quantlay?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don’t know how many people use Quantlay; the public résumé notes only say it “presents football forecasts and source‑bound explanations.” For precise usage numbers, you’ll need to ask Leo directly.",
+   "tools": [],
+   "words": 31,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 6.7
+  },
+  {
+   "id": "u-accuracy",
+   "kind": "unanswerable",
+   "q": "How accurate have Quantlay's forecasts been this season?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don't have data on Quantlay's forecast accuracy this season; the public notes only state that it presents football forecasts and source‑bound explanations. For precise accuracy figures you should ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Quantlay",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Quantlay",
+      "path": "/memories/project/src/lib/case-studies.ts",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "forecast",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 32,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 17.0
+  },
+  {
+   "id": "u-axis-price",
+   "kind": "unanswerable",
+   "q": "What does Axis Learning cost per month?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don’t have the monthly cost for Axis Learning in the public notes; the information isn’t provided. Please ask Leo directly for pricing details.",
+   "tools": [],
+   "words": 24,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 4.3
+  },
+  {
+   "id": "u-opensource",
+   "kind": "unanswerable",
+   "q": "Is the harness open source, and where is the repository?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "The public notes do not say whether the harness is open source or give its repository location; they only describe what the harness does. For that information you should ask Leo directly.",
+   "tools": [],
+   "words": 32,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 19.2
+  },
+  {
+   "id": "u-gpu",
+   "kind": "unanswerable",
+   "q": "Which GPU is inside each DGX Spark node?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don't have that information in the public notes. Please ask Leo directly for details about the GPUs in each DGX Spark node.",
+   "tools": [
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX Spark",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPU",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Spark",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "A100",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX.*Spark",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX",
+      "output_mode": "files_with_matches"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 23,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 42.1
+  },
+  {
+   "id": "u-pods",
+   "kind": "unanswerable",
+   "q": "How many pods are running in the estate right now?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don’t have that information; the public notes don’t record the current number of pods. Please ask Leo directly for the latest pod count.",
+   "tools": [],
+   "words": 24,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 5.8
+  },
+  {
+   "id": "u-launch",
+   "kind": "unanswerable",
+   "q": "What day does MyLiveResi.app launch?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "MyLiveResi.app has not been announced with a launch date. The approved résumé context only says it is “coming soon.” You should ask Leo directly for the specific launch day.",
+   "tools": [],
+   "words": 29,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 9.4
+  },
+  {
+   "id": "u-qwen-premise",
+   "kind": "unanswerable",
+   "q": "Why did Leo pick Qwen as the harness's main model?",
+   "candidates": [],
+   "admitted": [],
+   "notes_have_answer": false,
+   "answer": "I don’t have that information in the public résumé notes, so I can’t explain why Leo chose Qwen as the harness’s main model. You’ll need to ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Qwen",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Qwen",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Qwen",
+      "path": "/memories/project/src/lib/case-studies.ts",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Qwen",
+      "path": "/memories/project/README.md",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 29,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 19.8
+  },
+  {
+   "id": "h-per-attempt",
+   "kind": "history",
+   "q": "Were sandboxes ever claimed per attempt instead of per team?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "I don’t know; the public notes don’t specify whether sandboxes were claimed per attempt or per team. You should ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/src",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 22,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 10.5
+  },
+  {
+   "id": "h-memory",
+   "kind": "history",
+   "q": "How much memory did a sandbox get in the earlier wording?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "The sandbox was limited to 8 MiB of memory. This is stated in the bundle‑contract that caps inspection/staging bundles at 8 MiB per bundle. No further action is needed.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/authoring/skill-authoring/SKILL.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "memory",
+      "path": "/skills/authoring/skill-authoring/SKILL.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/authoring/skill-authoring/references/bundle-contract.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project/AGENTS.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/devops-engineer/references/gitlab-ci.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/gh-fix-ci/SKILL.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 29,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 72.9
+  },
+  {
+   "id": "h-quota",
+   "kind": "history",
+   "q": "How many pods did the sandbox quota allow before?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "I don’t have information on the sandbox quota’s prior pod limit in the public résumé notes. The available context only describes the harness and platforms, without details on quota or pod counts. For that specific technical detail, please ask Leo directly.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "pods",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/src/lib/ask-notes.ts"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project"
+     }
+    }
+   ],
+   "words": 41,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 17.1
+  },
+  {
+   "id": "h-qwen",
+   "kind": "history",
+   "q": "Which model used to be listed in the fleet that isn't any more?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "DGX",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "gpt",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "llama",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claude",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "t5",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "bloom",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "falcon",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "mistral",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-3"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-3.5"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-4"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/prompt-engineer/SKILL.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/marketing/prompt-engineer-toolkit/references/evaluation-rubric.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "agent",
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/launch-campaign.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/kubernetes-specialist/references/gitops.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "context": "5"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "offset": "0",
+      "limit": "30"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/skills/engineering/kubernetes-specialist/references/gitops.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/kubernetes-specialist/references/gitops.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/fine-tuning-expert/references/dataset-preparation.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project/context.md",
+      "context": "5"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "list",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/src/lib/ask-notes.ts"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-3"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-4"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-4",
+      "path": "/skills/engineering/prompt-engineer/SKILL.md",
+      "context": "5"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/prompt-engineer/SKILL.md",
+      "offset": "0",
+      "limit": "500"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "TPU"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "offset": "0",
+      "limit": "20"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Claude"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Claude",
+      "path": "/skills/engineering/prompt-engineer/references/system-prompts.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/prompt-engineer/references/system-prompts.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Gemini"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-3.5"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-3"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPT-2"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "LLaMA"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Llama"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/fine-tuning-expert/references/deployment-optimization.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "A100"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/fine-tuning-expert/references/deployment-optimization.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "context": "5"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "partner fleets",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "context": "10"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/pr-review/ci-runner-naming.md",
+      "offset": "0",
+      "limit": "30"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model.*fleet",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet.*model",
+      "path": "/skills/pytorch/pr-review/ci-runner-naming.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/kubernetes-specialist/references/gitops.md",
+      "offset": "0",
+      "limit": "500"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "V100"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/fix-issue/torch_compile_manual.md",
+      "offset": "0",
+      "limit": "50"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "V100",
+      "path": "/skills/pytorch/fix-issue/torch_compile_manual.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/fix-issue/torch_compile_manual.md",
+      "offset": "0",
+      "limit": "100"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "V100",
+      "path": "/skills/pytorch/fix-issue/torch_compile_manual.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "V100"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "partner fleets"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/pr-review/ci-runner-naming.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/memories/project/context.md",
+      "context": "5"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/kubernetes-specialist/references/",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/skills/engineering/"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/skills/engineering/kubernetes-specialist/"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/skills/engineering/kubernetes-specialist/references/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/skills/engineering/kubernetes-specialist/references/gitops.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/skills/engineering/kubernetes-specialist/references/gitops.md",
+      "context": "5"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/kubernetes-specialist/references/gitops.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "LLaMA"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Llama"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/engineering/fine-tuning-expert/references/deployment-optimization.md",
+      "offset": "400",
+      "limit": "100"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "harness",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "50"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/src/lib/ask-notes.ts"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/src/lib/agent-server.ts"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "model",
+      "path": "/src/pages/api/agent/"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/src/lib/ask-notes.ts"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/src/lib/"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/src/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "A100"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/fix-issue/torch_compile_manual.md",
+      "offset": "298",
+      "limit": "10"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/pytorch/fix-issue/torch_compile_manual.md",
+      "offset": "298",
+      "limit": "50"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet",
+      "path": "/pytorch/ci-infra/docs/runner_naming_convention.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/pytorch/ci-infra/docs/runner_naming_convention.md"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/pytorch/"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/pytorch/"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "V100"
+     }
+    }
+   ],
+   "words": 1,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 394.6
+  },
+  {
+   "id": "h-mounts",
+   "kind": "history",
+   "q": "Which mounts did the harness list before that it no longer does?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "The harness previously listed the estate console as a mount, but it no longer does.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "mount"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "mount",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "mounts",
+      "path": "/memories/project/context.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "limit": "500"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "no longer",
+      "path": "/memories/project/context.md"
+     }
+    }
+   ],
+   "words": 15,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 42.2
+  },
+  {
+   "id": "h-attempt-capability",
+   "kind": "history",
+   "q": "What was the Attempt capability?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "I don’t have enough information in the public notes to describe the Attempt capability; please ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "capability",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "harness",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "attempt",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "capability.*harness",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/resume/resume-evidence-answer/SKILL.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "attempt",
+      "path": "/memories/project/launch-campaign.md /memories/project/AGENTS.md /memories/proje",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/src/lib/case-studies.ts",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/memories/project/"
+     }
+    },
+    {
+     "name": "ls",
+     "args": {
+      "path": "/src/lib/"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/AGENTS.md",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Deep Agents",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt capability",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "was",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md"
+     }
+    }
+   ],
+   "words": 18,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 99.9
+  },
+  {
+   "id": "h-release",
+   "kind": "history",
+   "q": "How long was a sandbox kept before it was released, back when each attempt had its own?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "I don’t have that information in the public résumé notes; you’ll need to ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project/context.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project/src/lib/ask-notes.ts",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "path": "/memories/project/src/lib/case-studies.ts",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "trial",
+      "path": "/memories/project",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 16,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 20.5
+  },
+  {
+   "id": "h-claims-changed",
+   "kind": "history",
+   "q": "What changed about how sandboxes are claimed?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "The sandbox no longer generates a completed‑execution claim; it only returns a directory and a manifest, and the copy is no longer automatically promoted back to durable memory.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claimed",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox.*claim",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claim",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/authoring/skill-authoring/references/bundle-contract.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "completed-execution claim",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/skills/resume/resume-evidence-answer/SKILL.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    }
+   ],
+   "words": 28,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 52.2
+  },
+  {
+   "id": "h-omni-window",
+   "kind": "history",
+   "q": "What context window was listed for Nemotron 3 Nano Omni earlier?",
+   "candidates": [],
+   "admitted": [],
+   "answer": "I’m not aware of any context window listed for Nemotron 3 Nano Omni in the public notes; the information isn’t present here. You should ask Leo directly for that detail.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/memories/project/context.md"
+     }
+    }
+   ],
+   "words": 30,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 11.7
+  }
+ ]
+}

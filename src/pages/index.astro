@@ -1,0 +1,69 @@
+---
+// The landing: Portfolio page-html/Main.dc.html, "Leo Coleman, technical portfolio". Its markup, copy, styles and
+// behaviour are the design's; the design runs on a React runtime, here it is plain Astro (components/landing/),
+// styles/landing.css is the design's stylesheet, and scripts/landing.ts is its logic class (the verify toggle, the Ask my
+// agent drawer, the cases figure's replay).
+//
+// One app, two sites. On myliveresi.com the root is the product's own landing (pages/live-resume.astro); on every other
+// host, lcoleman.myliveresi.com included, it is this page. So it renders per request instead of ahead of time: the server
+// hands out a prerendered file before any code could choose. Its content is the same for everyone.
+import { isProductHost } from "../lib/hosts";
+import "../styles/landing.css";
+import "../styles/model-chapter.css";
+import "../styles/disclosure.css";
+import "../styles/uml.css";
+import Cases from "../components/landing/Cases.astro";
+import Chat from "../components/landing/Chat.astro";
+import Contact from "../components/landing/Contact.astro";
+import Cover from "../components/landing/Cover.astro";
+import Evals from "../components/landing/Evals.astro";
+import Repos from "../components/landing/Repos.astro";
+import Experience from "../components/landing/Experience.astro";
+import Footer from "../components/landing/Footer.astro";
+import Header from "../components/landing/Header.astro";
+import HowIWork from "../components/landing/HowIWork.astro";
+import ModelChapter from "../components/landing/ModelChapter.astro";
+import SectionBar from "../components/landing/SectionBar.astro";
+import Notes from "../components/landing/Notes.astro";
+
+export const prerender = false;
+if (isProductHost(Astro.request.headers.get("host"))) return Astro.rewrite("/live-resume");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leo Coleman, technical portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" />
+  </head>
+  <body>
+    <div id="top" class="ser" style="background:#f4f6f3;color:#14201a;font-size:1rem;line-height:1.625">
+      <div class="shell">
+        <a class="skip" href="#main">Skip to content</a>
+        <Header />
+        <SectionBar />
+        <main id="main" tabindex="-1">
+          <Cover />
+          <Experience />
+          <Cases />
+          <Notes />
+          <Evals />
+          <Repos />
+          <ModelChapter />
+          <HowIWork />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+      <Chat />
+    </div>
+    <script>
+      import "../scripts/landing";
+      import "../scripts/model-chapter";
+      import "../scripts/disclosure";
+    </script>
+  </body>
+</html>

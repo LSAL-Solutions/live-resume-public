@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "id": "game-simulator",
+      "name": "Game simulator",
+      "claim": "One model per outcome family on the same simulated games",
+      "number": "8,192",
+      "unit": "games per matchup",
+      "check": "src/hypervolume/population.py"
+    },
+    {
+      "id": "player-niches",
+      "name": "Player niches",
+      "claim": "Players add into units; units multiply into teams",
+      "number": "3",
+      "unit": "data sources: PFF, Next Gen Stats, FTN",
+      "check": "src/hypervolume/player_niche_hypervolume.py"
+    },
+    {
+      "id": "graph-network",
+      "name": "Graph network",
+      "claim": "PhysicsNeMo graph over players, unit matchups and coaches",
+      "number": "7%",
+      "unit": "lower error than Kumo-Tabular",
+      "check": "physicsnemo_tensorstore_experiment.ipynb, section 9"
+    },
+    {
+      "id": "forecast-contract",
+      "name": "Forecast contract",
+      "claim": "Every engine fills one contract for each game",
+      "number": "2",
+      "unit": "engines today",
+      "check": "src/engines/contract.py"
+    }
+  ],
+  "readOn": "The quantmodel repository: main at commit 6d53a99, and the branch codex/tensorlens-db-transport-authority at commit 8d6985c, both read on December 8, 2026.",
+  "sources": [
+    {
+      "fact": "One model per outcome family; 8,192 simulated games; player ties 0.48, 0.25, 0.22",
+      "where": "src/hypervolume/population.py and src/hypervolume/README.md"
+    },
+    {
+      "fact": "Player niches from PFF, Next Gen Stats and FTN; the add and multiply rule",
+      "where": "src/hypervolume/player_niche_hypervolume.py"
+    },
+    {
+      "fact": "One forecast contract, swappable engines",
+      "where": "src/engines/contract.py"
+    },
+    {
+      "fact": "Live reruns of 2,048 or 8,192 with the same random draws",
+      "where": "docs/LIVE_CONTRACT.md in the quantlay-agent repository"
+    },
+    {
+      "fact": "The graph network against Kumo-Tabular and against averaging, on 17 games held back from training",
+      "where": "notebooks/physicsnemo_tensorstore_experiment.ipynb, sections 9 and 12"
+    },
+    {
+      "fact": "The unit matchups, live loop and outcomes views",
+      "where": "screenshots in experiments/physicsnemo_tensorstore/ on the branch"
+    },
+    {
+      "fact": "The rules of the model that runs during a game",
+      "where": "src/__v2/tensorlens_ml/prefix_source.py and train_prefix.py on the branch"
+    },
+    {
+      "fact": "The possession replay",
+      "where": "notebooks/play_tensor_observatory.ipynb, section 12"
+    }
+  ]
+}

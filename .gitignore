@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+# The design export's chat uploads and thumbnail stay with the export, outside the repo.
+specs/uploads/
+specs/.thumbnail
+# The repositories' docs, synced by ci/sync_docs.py for the corpus image; generated, never committed.
+docs-corpus/

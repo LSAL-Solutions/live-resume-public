@@ -1,0 +1,12 @@
+harness: /tmp/codex-worktrees/agent_harness/ask-retrieval-p1/src/agent_harness · resume-ask memory ['project', 'library'], retrieve_first ['/library/resume/']
+corpus: 19 files loaded in 1.8s, errors: none
+arm p1 · with the model · 14 questions
+kind           n   doc admitted doc in cands ctx has ans notes have answer ok declined >90 words
+unanswerable  14              -            -           -       0/14     14/14    14/14      0/14
+per question: median 6.0s, max 55.9s · 69s in all · errors 0
+results: /tmp/codex-worktrees/live_resume/ask-on-main/evals/ask-p1/results/main/p1-noarchive-unans-3.json
+
+regraded with the current rubric:
+arm p1 · with the model · 14 questions
+kind           n   doc admitted doc in cands ctx has ans notes have answer ok declined >90 words
+unanswerable  14              -            -           -       0/14     14/14    14/14      0/14

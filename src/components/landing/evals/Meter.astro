@@ -1,0 +1,25 @@
+---
+// One row of a meter list (styles/evals.css): whose bar it is, the share of the track it fills, the figure at its end and,
+// where the number has one, its 95% interval drawn over the bar's end. The name and the figure are text in the page's ink,
+// so a screen reader reads the row as "Haiku 5.5, 12 of 16"; the bar carries the colour and is hidden from it. The interval
+// is also in the row's tooltip and in the table view beside the chart.
+interface Props {
+  arm: "a" | "b" | "ref";
+  name: string;
+  frac: number | null;
+  figure: string;
+  lo?: number | null;
+  hi?: number | null;
+  tip?: string;
+}
+const { arm, name, frac, figure, lo = null, hi = null, tip } = Astro.props;
+const at = (x: number) => `${(Math.max(0, Math.min(1, x)) * 100).toFixed(2)}%`;
+---
+<div class={`ev-meter ev-${arm}`} title={tip}>
+<span class="who"><span class={`mk mk-${arm}`} aria-hidden="true"></span>{name}</span>
+<span class="bar" aria-hidden="true">
+<span class="trk">{frac !== null && frac > 0 ? <span class="fil" style={`width:${at(frac)}`}></span> : null}</span>
+{lo !== null && hi !== null && hi > lo ? <span class="ci" style={`left:${at(lo)};width:calc(${at(hi)} - ${at(lo)})`}></span> : null}
+</span>
+<span class="fig">{figure}</span>
+</div>

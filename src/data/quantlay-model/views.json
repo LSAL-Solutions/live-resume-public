@@ -1,0 +1,413 @@
+{
+  "views": [
+    {
+      "id": "model-map",
+      "tab": "Model map",
+      "status": null,
+      "title": "Every forecast reads the same 8,192 simulated games",
+      "tiers": [
+        {
+          "id": "data",
+          "nodes": [
+            {
+              "id": "data",
+              "name": "Data",
+              "sub": [
+                "nflverse plays, PFF, Next Gen Stats, FTN, rosters and injuries"
+              ],
+              "state": "built",
+              "detail": [
+                "nflverse plays, PFF Premium, Next Gen Stats, FTN, rosters and injuries, pulled on a schedule timed to when each source updates. A game that has kicked off is never rewritten."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "niches",
+          "group": "Niches, read as of kickoff",
+          "nodes": [
+            {
+              "id": "player-niches",
+              "name": "Player niches",
+              "sub": [
+                "Players add into units",
+                "Units multiply into teams"
+              ],
+              "state": "built",
+              "detail": [
+                "Each player is a distribution over his unit’s measures, built from PFF, Next Gen Stats and FTN numbers for each game and weighted by usage. Players add into units; units multiply into teams."
+              ]
+            },
+            {
+              "id": "staff-context",
+              "name": "Staff and context",
+              "sub": [
+                "Coaches, play callers, crews",
+                "Trenches and game script"
+              ],
+              "state": "built",
+              "detail": [
+                "Head coach and play caller tendencies, penalties and officiating crews, the trenches, and game script."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "outcomes",
+          "group": "Outcome models, one per family",
+          "nodes": [
+            {
+              "id": "drive-scoring",
+              "name": "Drive scoring",
+              "sub": [
+                "Scores and kicks"
+              ],
+              "state": "built",
+              "detailTitle": "Outcome models",
+              "detail": [
+                "One model per outcome family: drive scoring, player volume and yards, touchdown order, sacks and interceptions."
+              ]
+            },
+            {
+              "id": "volume-yards",
+              "name": "Volume and yards",
+              "sub": [
+                "Each player’s yards"
+              ],
+              "state": "built",
+              "detailTitle": "Outcome models",
+              "detail": [
+                "One model per outcome family: drive scoring, player volume and yards, touchdown order, sacks and interceptions."
+              ]
+            },
+            {
+              "id": "touchdown-order",
+              "name": "Touchdown order",
+              "sub": [
+                "First and last scorer"
+              ],
+              "state": "built",
+              "detailTitle": "Outcome models",
+              "detail": [
+                "One model per outcome family: drive scoring, player volume and yards, touchdown order, sacks and interceptions."
+              ]
+            },
+            {
+              "id": "sacks-ints",
+              "name": "Sacks and INTs",
+              "sub": [
+                "QBs and defenders"
+              ],
+              "state": "built",
+              "detailTitle": "Outcome models",
+              "detail": [
+                "One model per outcome family: drive scoring, player volume and yards, touchdown order, sacks and interceptions."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "population",
+          "layout": "center",
+          "nodes": [
+            {
+              "id": "population",
+              "name": "One population",
+              "sub": [
+                "8,192 simulated games per matchup"
+              ],
+              "state": "built",
+              "accent": true,
+              "detail": [
+                "8,192 simulated games per matchup. Every forecast reads the same games, so a player’s stats and his team’s score never disagree.",
+                "Player ties: each player’s yards are tied to his team’s points in the same simulated game, using 2023–24 rank correlations: passers 0.48, rushers 0.25, receivers 0.22."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "outputs",
+          "nodes": [
+            {
+              "id": "forecasts",
+              "name": "Forecasts",
+              "sub": [
+                "Players, teams and the game"
+              ],
+              "state": "built",
+              "detail": [
+                "One forecast document per game, with a row for each player, team and the game itself, for every target and horizon."
+              ]
+            },
+            {
+              "id": "live-reruns",
+              "name": "Live reruns",
+              "sub": [
+                "From the current game state"
+              ],
+              "state": "built",
+              "detail": [
+                "2,048 or 8,192 reruns from the current game state, with the same random draws each time, so only the game state changes the answer."
+              ]
+            },
+            {
+              "id": "settlement-check",
+              "name": "Settlement check",
+              "sub": [
+                "Sims against real finals"
+              ],
+              "state": "built",
+              "detail": [
+                "Once a game is final, the stats the model forecast are set beside what actually happened, quarter by quarter and player by player."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "engines",
+          "cols": 3,
+          "arrow": {
+            "dir": "up",
+            "dashed": true,
+            "label": "same forecast contract",
+            "col": 1
+          },
+          "nodes": [
+            {
+              "id": "tensorlens",
+              "name": "TensorLens graph network",
+              "sub": [
+                "Swaps in for this model"
+              ],
+              "state": "built",
+              "detailTitle": "Other engines",
+              "detail": [
+                "The TensorLens graph network fills the same forecast contract for each game as this model, so either can be swapped in without changing the site’s backend. The trajectory simulator that works play by play is a separate research model."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-matchups",
+      "tab": "Unit matchups",
+      "status": "Measured",
+      "title": "Information passes between each matched pair",
+      "columns": [
+        "Offense",
+        "Defense"
+      ],
+      "tiers": [
+        {
+          "id": "pairs",
+          "kind": "pairs",
+          "pairs": [
+            {
+              "id": "own-vs-opposing",
+              "left": {
+                "name": "Own offense",
+                "members": "Players, OC"
+              },
+              "right": {
+                "name": "Opposing defense",
+                "members": "Players, DC"
+              }
+            },
+            {
+              "id": "protection-vs-rush",
+              "left": {
+                "name": "Protection",
+                "members": "OL, TE, RB"
+              },
+              "right": {
+                "name": "Pass rush",
+                "members": "DL, LB, DB"
+              }
+            },
+            {
+              "id": "receiving-vs-coverage",
+              "left": {
+                "name": "Receiving",
+                "members": "WR, TE, RB"
+              },
+              "right": {
+                "name": "Coverage",
+                "members": "DB, LB"
+              }
+            },
+            {
+              "id": "rushing-vs-run-defense",
+              "left": {
+                "name": "Rushing",
+                "members": "RB, QB, run blockers"
+              },
+              "right": {
+                "name": "Run defense",
+                "members": "DL, LB, DB"
+              }
+            }
+          ]
+        }
+      ],
+      "footnote": "One player can count in several units.",
+      "detailTitle": "Matched pairs",
+      "detail": [
+        "Information passes between each matched pair. On 17 games held back from training, this lowered error 3% against averaging player profiles.",
+        "Those games were left out of training and model selection, but they had been looked at in an earlier run. The notebook’s own words: “a predictive comparison, not evidence of player chemistry.”"
+      ]
+    },
+    {
+      "id": "live-loop",
+      "tab": "Live loop",
+      "status": "In progress",
+      "title": "Trained as a separate candidate on completed plays only",
+      "tiers": [
+        {
+          "id": "inputs",
+          "nodes": [
+            {
+              "id": "observed-event",
+              "name": "Observed event",
+              "state": "in-progress"
+            },
+            {
+              "id": "saved-state",
+              "name": "Saved state",
+              "state": "in-progress"
+            }
+          ]
+        },
+        {
+          "id": "update",
+          "nodes": [
+            {
+              "id": "state-update",
+              "name": "State update",
+              "state": "in-progress"
+            }
+          ]
+        },
+        {
+          "id": "updated",
+          "nodes": [
+            {
+              "id": "updated-state",
+              "name": "Updated state",
+              "sub": [
+                "Players, units, drive, period, half and game"
+              ],
+              "state": "in-progress"
+            }
+          ]
+        },
+        {
+          "id": "encoder",
+          "nodes": [
+            {
+              "id": "graph-encoder",
+              "name": "Graph encoder",
+              "state": "in-progress"
+            }
+          ]
+        },
+        {
+          "id": "forecast",
+          "nodes": [
+            {
+              "id": "next-forecast",
+              "name": "Next forecast",
+              "state": "in-progress"
+            }
+          ]
+        },
+        {
+          "id": "save",
+          "nodes": [
+            {
+              "id": "state-saved",
+              "name": "State saved",
+              "sub": [
+                "For the next event"
+              ],
+              "state": "in-progress"
+            }
+          ]
+        }
+      ],
+      "footnote": "The saved state feeds the next event.",
+      "detailTitle": "Live loop",
+      "detail": [
+        "Trained as a separate candidate on completed plays only. Final scores, season totals and EPA never enter. Not in production; no published results yet."
+      ]
+    },
+    {
+      "id": "outcomes",
+      "tab": "Outcomes",
+      "status": "Partly in progress",
+      "title": "From representations to totals",
+      "tiers": [
+        {
+          "id": "representations",
+          "nodes": [
+            {
+              "id": "player-unit-reps",
+              "name": "Player and unit representations",
+              "state": "built"
+            },
+            {
+              "id": "matchup-game-reps",
+              "name": "Matchup and game representations",
+              "state": "built"
+            }
+          ]
+        },
+        {
+          "id": "decoder",
+          "nodes": [
+            {
+              "id": "joint-decoder",
+              "name": "Joint decoder",
+              "sub": [
+                "Gives the remaining stats"
+              ],
+              "state": "in-progress"
+            }
+          ]
+        },
+        {
+          "id": "stats",
+          "nodes": [
+            {
+              "id": "remaining-stats",
+              "name": "Remaining stats",
+              "state": "built"
+            },
+            {
+              "id": "recorded-stats",
+              "name": "Stats recorded so far",
+              "state": "built"
+            }
+          ]
+        },
+        {
+          "id": "totals",
+          "nodes": [
+            {
+              "id": "totals",
+              "name": "Final and period totals",
+              "sub": [
+                "Players, teams and the game"
+              ],
+              "state": "in-progress"
+            }
+          ]
+        }
+      ],
+      "detailTitle": "Outcomes",
+      "detail": [
+        "Forecasts for each target are trained and tested. Joint distributions and calibration are not established yet."
+      ]
+    }
+  ]
+}

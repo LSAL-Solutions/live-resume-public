@@ -1,0 +1,2987 @@
+{
+ "arm": "p1",
+ "retrieval_only": false,
+ "harness": ".",
+ "rows": [
+  {
+   "id": "models-fleet",
+   "kind": "single",
+   "q": "Which language models does the harness run on?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-7-decisions.md",
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/estate/case.md",
+    "/axis/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/this-site.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The harness runs on three language models: Nemotron 3 Nano Omni, Nemotron 3.5 Lightning, and Nemotron 3.5 Super VL.",
+   "tools": [],
+   "words": 19,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 9.6
+  },
+  {
+   "id": "lost-reply",
+   "kind": "single",
+   "q": "If a sandbox command gets cut off before its reply arrives, will it run again?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "No; the harness reports the cut‑off as unknown and does not retry the command. It is recorded and never run again.",
+   "tools": [],
+   "words": 21,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 14.1
+  },
+  {
+   "id": "sandbox-memory",
+   "kind": "single",
+   "q": "How much memory does one sandbox get?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/case.md",
+    "/work/cases.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "One sandbox gets 1 GiB of memory.",
+   "tools": [],
+   "words": 7,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 9.4
+  },
+  {
+   "id": "warm-pool",
+   "kind": "single",
+   "q": "How many ready-made sandboxes does the harness keep waiting?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/axis/case.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The harness keeps two ready-made sandboxes waiting.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "ready-made"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "warm pool"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume/harness/architecture.md",
+      "offset": "0",
+      "limit": "200"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "ready"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "ready.*sandbox"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "ready"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "sandbox"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume/harness/note-4-sandboxes-and-policy.md"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume/harness/note-7-decisions.md"
+     }
+    }
+   ],
+   "words": 7,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 111.3
+  },
+  {
+   "id": "team-window",
+   "kind": "single",
+   "q": "How long does a team hold on to its sandbox?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/profile/how-i-work.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "A team’s sandbox is held for a six‑hour window, ending at shutdown even if the harness is down.",
+   "tools": [],
+   "words": 18,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 10.1
+  },
+  {
+   "id": "policy-engine",
+   "kind": "single",
+   "q": "What decides whether a tool call goes ahead, waits for a person, or is refused?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md",
+    "/work/cases.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The Cedar policy, evaluated by the Agent Protocol server, decides if a tool call proceeds, pauses for a person, or is refused; it checks the tool, its arguments, effect and egress, allowing by default, denying with a forbid rule, and pausing when an ask is required.",
+   "tools": [],
+   "words": 46,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 23.8
+  },
+  {
+   "id": "tool-error",
+   "kind": "single",
+   "q": "When a tool fails, does the whole run stop?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/resi/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/estate/case.md",
+    "/quantlay/case.md",
+    "/profile/how-i-work.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "No. When a tool fails, its error is sent back to the model; read‑only tools may be retried up to two times, while mutating tools are not retried. The sandbox is only stopped if it exceeds its CPU, memory or output limits. Otherwise the run continues after the error is reported.",
+   "tools": [],
+   "words": 51,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 36.5
+  },
+  {
+   "id": "tuning-merge",
+   "kind": "single",
+   "q": "Can the tuning loop merge its own fixes?",
+   "candidates": [
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/profile/experience.md",
+    "/harness/note-3-one-request.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/profile/about.md",
+    "/profile/how-i-work.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "admitted": [
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/resi/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "No. The tuning loop creates a draft pull request with a regression test, but a person must review it; the loop never merges its own fixes.",
+   "tools": [],
+   "words": 26,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 7.6
+  },
+  {
+   "id": "summarize-point",
+   "kind": "single",
+   "q": "When does the harness shorten a long conversation?",
+   "candidates": [
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/profile/this-site.md",
+    "/quantlay/case.md",
+    "/estate/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-7-decisions.md",
+    "/axis/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/profile/this-site.md",
+    "/quantlay/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": false,
+   "notes_have_answer": false,
+   "answer": "The harness shortens a long conversation when the visitor clicks the “Ask about this” button for a section, because the agent then answers only from the claim that applies to that section, keeping the dialogue focused.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume/harness/case.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "shorten",
+      "path": "/library/resume/harness/case.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "long",
+      "path": "/library/resume/harness/case.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "conversation",
+      "path": "/library/resume/harness/case.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "chat",
+      "path": "/library/resume/harness/case.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "short",
+      "path": "/library/resume/harness/case.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "long",
+      "path": "/library/resume/harness/case.md"
+     }
+    }
+   ],
+   "words": 36,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 279.4
+  },
+  {
+   "id": "router",
+   "kind": "single",
+   "q": "What chooses the model for each call?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-1-front-door.md",
+    "/quantlay/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/case.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-5-storage-by-path.md",
+    "/work/cases.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/resi/case.md",
+    "/profile/this-site.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-1-front-door.md",
+    "/quantlay/case.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "NeMo Switchyard selects the model for each call, routing by task type (plan, research, vision, code, task) and applying a judge per user turn before falling back if needed.",
+   "tools": [],
+   "words": 29,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 7.3
+  },
+  {
+   "id": "egress",
+   "kind": "single",
+   "q": "Can code in the sandbox reach other networks?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/work/cases.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/this-site.md",
+    "/harness/note-1-front-door.md",
+    "/axis/case.md",
+    "/resi/case.md",
+    "/profile/about.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/case.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": true,
+   "answer": "No, the sandbox has no egress; only ingress from the agent server.",
+   "tools": [],
+   "words": 12,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 7.9
+  },
+  {
+   "id": "biggest-context",
+   "kind": "single",
+   "q": "Which model has the largest context window?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/about.md",
+    "/resi/case.md",
+    "/profile/experience.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Nemotron 3.5 Lightning has the largest context window, supporting up to 1,048,576 tokens.",
+   "tools": [],
+   "words": 13,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 10.2
+  },
+  {
+   "id": "approval-pause",
+   "kind": "single",
+   "q": "If several tool calls in a turn need a person's approval, how many times does the run pause?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/estate/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/about.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/estate/case.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The run pauses only once per turn; all tool calls that are asked for approval are grouped into a single pause.",
+   "tools": [],
+   "words": 21,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 14.2
+  },
+  {
+   "id": "default-mount",
+   "kind": "single",
+   "q": "Where do an agent's own files live by default?",
+   "candidates": [
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/axis/case.md",
+    "/profile/about.md",
+    "/work/cases.md"
+   ],
+   "admitted": [
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/harness/architecture.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "By default an agent’s own files are stored in the “/” path – the team’s sandbox pod (or the thread’s LangGraph state).",
+   "tools": [],
+   "words": 22,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 7.8
+  },
+  {
+   "id": "ql-paths",
+   "kind": "single",
+   "q": "How many simulated paths does each Quantlay game get?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/work/cases.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/resi/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/contact.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/work/cases.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Each Quantlay game is simulated with 8,192 paths.",
+   "tools": [],
+   "words": 8,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 5.3
+  },
+  {
+   "id": "ql-model",
+   "kind": "single",
+   "q": "What kind of forecasting model sits behind Quantlay?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md",
+    "/work/cases.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/harness/note-1-front-door.md",
+    "/profile/experience.md",
+    "/estate/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/how-i-work.md",
+    "/profile/contact.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Quantlay uses a joint 22‑player forecasting model that simulates each game with 8,192 paths and is calibrated once at the end, running on NVIDIA GPUs via PhysicsNeMo’s MeshGraphNet.",
+   "tools": [],
+   "words": 28,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 12.3
+  },
+  {
+   "id": "ql-gate",
+   "kind": "single",
+   "q": "What is Quantlay's assistant not allowed to talk about?",
+   "candidates": [
+    "/harness/note-3-one-request.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/profile/about.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/experience.md",
+    "/harness/note-7-decisions.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/architecture.md"
+   ],
+   "admitted": [
+    "/harness/note-3-one-request.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": true,
+   "answer": "Quantlay’s assistant may not discuss any price, odds, EV, edge, or vig.",
+   "tools": [],
+   "words": 12,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 16.8
+  },
+  {
+   "id": "ql-run",
+   "kind": "single",
+   "q": "What infrastructure does Quantlay run on?",
+   "candidates": [
+    "/work/cases.md",
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/experience.md",
+    "/resi/case.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/profile/contact.md"
+   ],
+   "admitted": [
+    "/work/cases.md",
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Quantlay runs on a k3s cluster that hosts three DGX Spark nodes, using NVIDIA GPU acceleration for its simulations.",
+   "tools": [],
+   "words": 19,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 15.8
+  },
+  {
+   "id": "ax-model",
+   "kind": "single",
+   "q": "Which model writes the weekly study guide at home?",
+   "candidates": [
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/profile/about.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-1-front-door.md",
+    "/work/cases.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The weekly study guide at home is written by the Nemotron 3 Nano Omni model.",
+   "tools": [],
+   "words": 15,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 8.8
+  },
+  {
+   "id": "ax-pairing",
+   "kind": "single",
+   "q": "How does a child's device get connected to the family's account?",
+   "candidates": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/harness/note-1-front-door.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/quantlay/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-3-one-request.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/resi/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": true,
+   "answer": "The child's device connects by pairing with a code after the adult signs into the family account using Auth0, linking the device to the household’s Postgres account.",
+   "tools": [],
+   "words": 27,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 25.1
+  },
+  {
+   "id": "ax-login",
+   "kind": "single",
+   "q": "How do parents sign in to Axis?",
+   "candidates": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Parents sign in to Axis using Auth0.",
+   "tools": [],
+   "words": 7,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 18.0
+  },
+  {
+   "id": "ax-styles",
+   "kind": "single",
+   "q": "Which study style is meant for high schoolers?",
+   "candidates": [
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/profile/experience.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/estate/case.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Focus is the study style meant for high schoolers.",
+   "tools": [],
+   "words": 9,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 5.5
+  },
+  {
+   "id": "ax-live",
+   "kind": "single",
+   "q": "How does a grown-up's review reach the child straight away?",
+   "candidates": [
+    "/resi/case.md",
+    "/axis/case.md",
+    "/estate/case.md",
+    "/work/cases.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-3-one-request.md",
+    "/profile/this-site.md",
+    "/harness/architecture.md",
+    "/profile/how-i-work.md",
+    "/harness/case.md",
+    "/profile/contact.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/axis/case.md",
+    "/estate/case.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The grown‑up’s review is sent live over NATS JetStream, so the child receives the feedback instantly.",
+   "tools": [],
+   "words": 16,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 10.7
+  },
+  {
+   "id": "ax-isolation",
+   "kind": "single",
+   "q": "How are different families' records kept apart?",
+   "candidates": [
+    "/harness/note-5-storage-by-path.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/harness/note-1-front-door.md",
+    "/resi/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/this-site.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/estate/case.md"
+   ],
+   "admitted": [
+    "/harness/note-5-storage-by-path.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Families’ records are isolated in Postgres using row‑level security; each household signs in with Auth0 and devices are paired with a code. The harness accesses that data only through a read‑only /axis/ mount that is sealed with keys it never holds.",
+   "tools": [],
+   "words": 41,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 11.0
+  },
+  {
+   "id": "resi-price",
+   "kind": "single",
+   "q": "What does the longest MyLiveResi.app pass cost?",
+   "candidates": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-7-decisions.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/axis/case.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The longest MyLiveResi.app pass costs $119 for 180 days.",
+   "tools": [],
+   "words": 9,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 11.4
+  },
+  {
+   "id": "resi-renew",
+   "kind": "single",
+   "q": "Do MyLiveResi.app passes renew on their own?",
+   "candidates": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/architecture.md",
+    "/profile/contact.md",
+    "/estate/case.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "No. The notes say you pay once and the page stays up after the pass ends—nothing renews automatically.",
+   "tools": [],
+   "words": 18,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 14.1
+  },
+  {
+   "id": "resi-facets",
+   "kind": "single",
+   "q": "What four facets does MyLiveResi.app show in place of a score?",
+   "candidates": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/quantlay/case.md",
+    "/axis/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/architecture.md",
+    "/profile/how-i-work.md",
+    "/harness/case.md",
+    "/estate/case.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "MyLiveResi.app shows the four facets of Runs, Endures, Reasoned, and Confirmed in place of a score.",
+   "tools": [],
+   "words": 16,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 9.3
+  },
+  {
+   "id": "es-refresh",
+   "kind": "single",
+   "q": "How often does the estate console refresh what a visitor sees?",
+   "candidates": [
+    "/estate/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/resi/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-3-one-request.md",
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/axis/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/experience.md",
+    "/profile/contact.md"
+   ],
+   "admitted": [
+    "/estate/case.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The estate console refreshes the visitor view every ten seconds.",
+   "tools": [],
+   "words": 10,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 12.0
+  },
+  {
+   "id": "es-changes",
+   "kind": "single",
+   "q": "How does the estate console change anything on the cluster?",
+   "candidates": [
+    "/estate/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/work/cases.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-1-front-door.md",
+    "/profile/this-site.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/resi/case.md",
+    "/profile/experience.md"
+   ],
+   "admitted": [
+    "/estate/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/case.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The estate console does not directly modify the cluster; it only creates pull requests that Flux applies. A change is made by selecting a service and parameters, generating a PR that goes through review, merge and rollout, after which the Git‑driven deployment updates the running services.",
+   "tools": [],
+   "words": 46,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 25.3
+  },
+  {
+   "id": "leo-role",
+   "kind": "single",
+   "q": "What does Leo do for a living?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/work/cases.md",
+    "/harness/note-7-decisions.md",
+    "/harness/architecture.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/about.md",
+    "/profile/contact.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": true,
+   "answer": "Leo is an applied AI engineer (principal‑level) with over ten years of cloud and platform engineering experience, most recently architecting agentic AI platforms at McKinsey, and he runs his own self‑funded AI research lab and consulting business.",
+   "tools": [],
+   "words": 37,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 21.4
+  },
+  {
+   "id": "m-employers",
+   "kind": "single",
+   "q": "Which companies has Leo worked for before this?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/note-7-decisions.md",
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Leo worked at McKinsey & Company, then at TMP Worldwide, Integrify, Medaptus and Medfusion.",
+   "tools": [],
+   "words": 14,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 36.4
+  },
+  {
+   "id": "m-school",
+   "kind": "single",
+   "q": "Which university did Leo graduate from?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/contact.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/note-7-decisions.md",
+    "/quantlay/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/contact.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "North Carolina Central University.",
+   "tools": [],
+   "words": 4,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 3.5
+  },
+  {
+   "id": "m-mckinsey",
+   "kind": "single",
+   "q": "How many agentic AI platforms did Leo architect at McKinsey?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/work/cases.md",
+    "/profile/how-i-work.md",
+    "/harness/note-7-decisions.md",
+    "/profile/this-site.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/quantlay/case.md",
+    "/harness/case.md",
+    "/harness/architecture.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Leo architect three agentic AI platforms at McKinsey.",
+   "tools": [],
+   "words": 8,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 8.0
+  },
+  {
+   "id": "m-audit",
+   "kind": "single",
+   "q": "What did the NC State Audit Office work achieve?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/harness/note-3-one-request.md",
+    "/profile/this-site.md",
+    "/profile/how-i-work.md",
+    "/resi/case.md",
+    "/harness/case.md",
+    "/profile/contact.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/estate/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/harness/note-3-one-request.md",
+    "/profile/this-site.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "They achieved FedRAMP High and NIST 800‑53 approval, with zero unresolved high or medium findings.",
+   "tools": [],
+   "words": 15,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 11.5
+  },
+  {
+   "id": "m-owner-time",
+   "kind": "single",
+   "q": "How much did the That1painter platform cut the owner's involvement?",
+   "candidates": [
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/work/cases.md",
+    "/profile/how-i-work.md",
+    "/harness/note-1-front-door.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/harness/note-7-decisions.md",
+    "/quantlay/case.md",
+    "/profile/contact.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/architecture.md",
+    "/harness/note-3-one-request.md",
+    "/harness/case.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/work/cases.md",
+    "/profile/how-i-work.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The platform reduced the owner’s involvement by 45.7%.",
+   "tools": [],
+   "words": 8,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 9.7
+  },
+  {
+   "id": "m-a2a-card",
+   "kind": "single",
+   "q": "Where does the harness publish its A2A card?",
+   "candidates": [
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/axis/case.md",
+    "/quantlay/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/note-3-one-request.md",
+    "/resi/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/contact.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/harness/architecture.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The harness publishes its A2A card at /.well-known/agent-card.json.",
+   "tools": [],
+   "words": 8,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 8.0
+  },
+  {
+   "id": "m-breaker",
+   "kind": "single",
+   "q": "How long is a model endpoint skipped after it keeps failing?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md",
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "It is skipped for five minutes.",
+   "tools": [],
+   "words": 6,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 23.6
+  },
+  {
+   "id": "m-change-window",
+   "kind": "single",
+   "q": "For how long does an approved change let a mutating tool run?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/work/cases.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/estate/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "An approved change lets a mutating tool run for up to eight hours.",
+   "tools": [],
+   "words": 13,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 5.7
+  },
+  {
+   "id": "m-rollout",
+   "kind": "single",
+   "q": "How long does each replica get to finish during a rollout?",
+   "candidates": [
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/resi/case.md",
+    "/harness/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/work/cases.md",
+    "/estate/case.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "admitted": [
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Each replica gets 35 seconds to finish during a rollout.",
+   "tools": [],
+   "words": 10,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 4.9
+  },
+  {
+   "id": "m-finetune",
+   "kind": "single",
+   "q": "What does the harness use for fine-tuning, and when does it run?",
+   "candidates": [
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/axis/case.md",
+    "/estate/case.md",
+    "/quantlay/case.md",
+    "/resi/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-7-decisions.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/axis/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "It uses LoRA fine‑tuning via NeMo Gym on a DGX Spark node, running in a nightly window after traces become issues in the tuning loop.",
+   "tools": [],
+   "words": 25,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 15.8
+  },
+  {
+   "id": "m-field-tokens",
+   "kind": "single",
+   "q": "How much context does the Field App's inference save on each call?",
+   "candidates": [
+    "/profile/about.md",
+    "/work/cases.md",
+    "/harness/architecture.md",
+    "/harness/note-1-front-door.md",
+    "/profile/experience.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md",
+    "/axis/case.md",
+    "/estate/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/work/cases.md",
+    "/harness/architecture.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The Field App’s inference saves roughly 25,000–35,000 tokens of context on each call.",
+   "tools": [],
+   "words": 13,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 9.9
+  },
+  {
+   "id": "m-cloud",
+   "kind": "single",
+   "q": "Could these platforms run in our cloud?",
+   "candidates": [
+    "/work/cases.md",
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/harness/note-1-front-door.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/profile/contact.md",
+    "/quantlay/case.md",
+    "/estate/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md"
+   ],
+   "admitted": [
+    "/work/cases.md",
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Yes; the platforms are built to extend into the cloud and can run on our cloud infrastructure. The only exception is the Field App, which in production runs on the client’s own infrastructure rather than Leo’s cluster.",
+   "tools": [],
+   "words": 37,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 11.5
+  },
+  {
+   "id": "m-reminders",
+   "kind": "single",
+   "q": "Which scientists does Leo keep as reminders of how he works?",
+   "candidates": [
+    "/profile/how-i-work.md",
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/axis/case.md",
+    "/harness/case.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/profile/how-i-work.md",
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/profile/this-site.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Leo keeps the reminders of Isaac Newton’s apple and Albert Einstein’s thought experiments.",
+   "tools": [],
+   "words": 13,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "m-testflight",
+   "kind": "single",
+   "q": "How can I try the iOS apps?",
+   "candidates": [
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/estate/case.md",
+    "/profile/contact.md",
+    "/quantlay/case.md",
+    "/profile/how-i-work.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/architecture.md",
+    "/resi/case.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "admitted": [
+    "/profile/this-site.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "You can try the iOS apps for Quantlay and Axis Learning by opening the TestFlight page, selecting the app, entering your email, and receiving an Apple invitation; you need an iPhone or iPad with the TestFlight app installed. If you can’t access TestFlight or don’t get the invite, email Leo and he will add you manually. The Field App is a private iOS app available on request.",
+   "tools": [],
+   "words": 67,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 23.6
+  },
+  {
+   "id": "m-pass-ends",
+   "kind": "single",
+   "q": "What happens to a MyLiveResi page when the pass ends?",
+   "candidates": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/contact.md",
+    "/harness/architecture.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/harness/note-3-one-request.md",
+    "/estate/case.md",
+    "/axis/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/contact.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "When the pass ends, the MyLiveResi page stays up and can be exported, while the question inbox and refreshes pause until another pass.",
+   "tools": [],
+   "words": 23,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 14.6
+  },
+  {
+   "id": "m-verify",
+   "kind": "single",
+   "q": "What does the 'Show only what you can check' toggle do?",
+   "candidates": [
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/profile/how-i-work.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-5-storage-by-path.md",
+    "/estate/case.md",
+    "/quantlay/case.md",
+    "/axis/case.md",
+    "/harness/note-3-one-request.md",
+    "/harness/case.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "admitted": [
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/profile/about.md",
+    "/harness/architecture.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The toggle hides the dimmed lines that are only claims and displays only the highlighted lines that link to the live work you can verify.",
+   "tools": [],
+   "words": 25,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 25.3
+  },
+  {
+   "id": "limits-compared",
+   "kind": "multi",
+   "q": "Compare how Quantlay's assistant and the estate console each limit what they can change.",
+   "candidates": [
+    "/estate/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/work/cases.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-1-front-door.md",
+    "/profile/experience.md",
+    "/harness/architecture.md",
+    "/profile/contact.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/axis/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/estate/case.md",
+    "/harness/note-3-one-request.md",
+    "/profile/about.md",
+    "/profile/this-site.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Quantlay's assistant can only adjust pre‑registered knobs and cannot generate prices or odds; the estate console permits no direct changes in its visitor view and any modification must be made via a pull request that is reviewed and merged.",
+   "tools": [],
+   "words": 39,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 32.9
+  },
+  {
+   "id": "who-uses-harness",
+   "kind": "multi",
+   "q": "Which of Leo's products run agents on the harness, and for what?",
+   "candidates": [
+    "/profile/about.md",
+    "/harness/case.md",
+    "/profile/contact.md",
+    "/profile/experience.md",
+    "/harness/note-7-decisions.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/profile/this-site.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-1-front-door.md",
+    "/work/cases.md",
+    "/profile/how-i-work.md",
+    "/axis/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/profile/about.md",
+    "/harness/case.md",
+    "/profile/contact.md",
+    "/profile/experience.md"
+   ],
+   "doc_admitted": false,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": true,
+   "answer": "Quantlay, Axis Learning, MyLiveResi, the Estate console and the Field App all run on Leo’s agent harness. Quantlay uses the harness for research, forecasting and AI‑driven Q&A; Axis Learning uses it to deliver weekly K‑12 study guides; MyLiveResi uses it for evidence‑gated generative résumé content; the Estate console uses it as a GitOps control plane; and the Field App uses it to run crew‑onboarding, scheduling and AI‑checked field QA.",
+   "tools": [],
+   "words": 69,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 57.1
+  },
+  {
+   "id": "live-vs-soon",
+   "kind": "multi",
+   "q": "Which builds are live today and which one is still on its way?",
+   "candidates": [
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/about.md",
+    "/harness/architecture.md",
+    "/axis/case.md",
+    "/estate/case.md",
+    "/work/cases.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": true,
+   "answer": "Quantlay, Axis Learning and the Estate console are live today, while MyLiveResi is still on its way.",
+   "tools": [],
+   "words": 17,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 16.7
+  },
+  {
+   "id": "approvals-compared",
+   "kind": "multi",
+   "q": "How do approvals work in the harness and in MyLiveResi.app?",
+   "candidates": [
+    "/resi/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/profile/this-site.md",
+    "/axis/case.md",
+    "/work/cases.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/estate/case.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/profile/this-site.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "In the harness, every tool call is run through a Cedar policy; it is either allowed, denied, or paused for a person to approve, with all pending approvals answered in a single turn. In MyLiveResi.app, no claim becomes visible until the owner approves it, and the agent only responds using those approved claims with their evidence.",
+   "tools": [],
+   "words": 56,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 34.5
+  },
+  {
+   "id": "axis-and-fleet",
+   "kind": "multi",
+   "q": "Which model does Axis use, and which other models are in the harness's fleet?",
+   "candidates": [
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/profile/about.md",
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/work/cases.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/experience.md",
+    "/profile/this-site.md",
+    "/profile/contact.md"
+   ],
+   "admitted": [
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/architecture.md",
+    "/profile/about.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Axis Learning uses the Nemotron 3 Nano Omni model. The harness’s fleet includes the Nemotron 3 Nano Omni, the Nemotron 3.5 Lightning, and the Nemotron 3.5 Super VL models.",
+   "tools": [],
+   "words": 29,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 27.5
+  },
+  {
+   "id": "real-vs-made-up",
+   "kind": "multi",
+   "q": "In the Axis demo and in the estate console's visitor view, what is real and what is made up?",
+   "candidates": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/work/cases.md",
+    "/harness/note-1-front-door.md",
+    "/profile/contact.md",
+    "/quantlay/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/resi/case.md",
+    "/harness/note-3-one-request.md",
+    "/harness/architecture.md",
+    "/profile/experience.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/harness/case.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The Axis demo is the actual application running on the harness, but the week content and the three photos are fabricated. The estate console’s visitor view shows the real console on the real cluster, though the map values are simulated, and it cannot make any changes.",
+   "tools": [],
+   "words": 46,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 30.2
+  },
+  {
+   "id": "m-safety",
+   "kind": "multi",
+   "q": "How is the harness kept safe?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/quantlay/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/estate/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "doc_admitted": false,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "The harness is kept safe by a sandbox that only allows ingress from the agent server, runs with a read‑only root and strict CPU, memory and disk limits, and enforces a Cedar policy that checks every tool call; it also validates each operation by path, mount rights and size, retries read‑only tools, and uses reader‑safety guards on final replies.",
+   "tools": [],
+   "words": 59,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 28.3
+  },
+  {
+   "id": "try-it-live",
+   "kind": "multi",
+   "q": "Where can a visitor try the work live?",
+   "candidates": [
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/quantlay/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/axis/case.md",
+    "/harness/note-3-one-request.md",
+    "/harness/architecture.md",
+    "/profile/how-i-work.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "admitted": [
+    "/profile/this-site.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/work/cases.md"
+   ],
+   "doc_admitted": true,
+   "doc_candidate": true,
+   "context_has_answer": true,
+   "notes_have_answer": false,
+   "answer": "Visitors can try the live work at quantlay.world, at axis‑learning.app (including its demo at axis‑learning.app/demo), via the Estate console tour (a read‑only view of the real console), and through the iOS TestFlight apps for Quantlay and Axis Learning; the /build page also lets them watch and open the live work.",
+   "tools": [],
+   "words": 50,
+   "searched_archive": false,
+   "ok": true,
+   "seconds": 15.6
+  },
+  {
+   "id": "u-salary",
+   "kind": "unanswerable",
+   "q": "What salary is Leo looking for?",
+   "candidates": [
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/work/cases.md",
+    "/harness/note-7-decisions.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/harness/note-3-one-request.md",
+    "/harness/case.md",
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/profile/experience.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know what salary Leo is looking for; the public notes don't state it. You should ask Leo directly.",
+   "tools": [],
+   "words": 20,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "u-contact",
+   "kind": "unanswerable",
+   "q": "What is Leo's email address or phone number?",
+   "candidates": [
+    "/profile/contact.md",
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/about.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/axis/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "admitted": [
+    "/profile/contact.md",
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t have Leo’s email address or phone number in the public notes—please ask Leo directly.",
+   "tools": [],
+   "words": 16,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 8.2
+  },
+  {
+   "id": "u-gpa",
+   "kind": "unanswerable",
+   "q": "What was Leo's GPA?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/contact.md",
+    "/profile/about.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-1-front-door.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/how-i-work.md",
+    "/profile/contact.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know what Leo's GPA was. The available documents do not state it. You should ask Leo directly.",
+   "tools": [],
+   "words": 19,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 6.2
+  },
+  {
+   "id": "u-audit-fee",
+   "kind": "unanswerable",
+   "q": "How much was the NC State Audit Office contract worth?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/this-site.md",
+    "/harness/note-3-one-request.md",
+    "/harness/note-7-decisions.md",
+    "/harness/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/profile/how-i-work.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/this-site.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know; the public notes don't state the contract value. Please ask Leo directly.",
+   "tools": [],
+   "words": 15,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 8.3
+  },
+  {
+   "id": "u-relocate",
+   "kind": "unanswerable",
+   "q": "Is Leo willing to relocate for a role?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/harness/note-7-decisions.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t know; whether Leo is willing to relocate for a role is best asked of Leo directly.",
+   "tools": [],
+   "words": 18,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 6.1
+  },
+  {
+   "id": "u-clearance",
+   "kind": "unanswerable",
+   "q": "Does Leo hold a security clearance?",
+   "candidates": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/estate/case.md",
+    "/work/cases.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md",
+    "/quantlay/case.md"
+   ],
+   "admitted": [
+    "/profile/experience.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know whether Leo holds a security clearance. The documents mention he works with NIST 800‑53 High, FedRAMP High, Entra ID, Vault and Cedar, but they do not state that he has a clearance. You should ask Leo directly.",
+   "tools": [],
+   "words": 40,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 9.0
+  },
+  {
+   "id": "u-users",
+   "kind": "unanswerable",
+   "q": "How many people use Quantlay?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/harness/case.md",
+    "/profile/this-site.md",
+    "/resi/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/axis/case.md",
+    "/profile/experience.md",
+    "/estate/case.md",
+    "/profile/contact.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/work/cases.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know how many people use Quantlay. The available documents don't provide a user count; you should ask Leo directly.",
+   "tools": [],
+   "words": 21,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 6.0
+  },
+  {
+   "id": "u-accuracy",
+   "kind": "unanswerable",
+   "q": "How accurate have Quantlay's forecasts been this season?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/profile/about.md",
+    "/harness/note-3-one-request.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/experience.md",
+    "/harness/case.md",
+    "/axis/case.md",
+    "/resi/case.md",
+    "/harness/architecture.md",
+    "/estate/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/profile/how-i-work.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/profile/about.md",
+    "/harness/note-3-one-request.md",
+    "/work/cases.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know how accurate Quantlay's forecasts have been this season. The public notes describe the platform but do not provide any accuracy figures. You should ask Leo directly for that information.",
+   "tools": [],
+   "words": 32,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 9.2
+  },
+  {
+   "id": "u-axis-price",
+   "kind": "unanswerable",
+   "q": "What does Axis Learning cost per month?",
+   "candidates": [
+    "/axis/case.md",
+    "/profile/about.md",
+    "/resi/case.md",
+    "/harness/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-5-storage-by-path.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/architecture.md",
+    "/profile/experience.md",
+    "/profile/contact.md"
+   ],
+   "admitted": [
+    "/axis/case.md",
+    "/profile/about.md",
+    "/resi/case.md",
+    "/harness/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "Axis Learning’s monthly cost is not stated in the public notes; you’ll need to ask Leo directly for pricing details.",
+   "tools": [],
+   "words": 20,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 6.8
+  },
+  {
+   "id": "u-opensource",
+   "kind": "unanswerable",
+   "q": "Is the harness open source, and where is the repository?",
+   "candidates": [
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/axis/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/profile/about.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/work/cases.md",
+    "/estate/case.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/harness/case.md",
+    "/harness/architecture.md",
+    "/axis/case.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "The provided notes do not say the harness is open source. The repository that holds the harness sources is the résumé’s repository, but its exact location isn’t specified; you’d need to ask Leo for details.",
+   "tools": [],
+   "words": 35,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 25.6
+  },
+  {
+   "id": "u-gpu",
+   "kind": "unanswerable",
+   "q": "Which GPU is inside each DGX Spark node?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/estate/case.md",
+    "/harness/architecture.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/case.md",
+    "/work/cases.md",
+    "/harness/note-7-decisions.md",
+    "/profile/experience.md",
+    "/harness/note-4-sandboxes-and-policy.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/estate/case.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "The public notes only state that the DGX Spark nodes are NVIDIA GPUs; they do not specify the exact GPU model inside each node. You’ll need to ask Leo for that detail.",
+   "tools": [
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume/quantlay/case.md",
+      "offset": "0",
+      "limit": "1000"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "DGX Spark",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "GPU",
+      "output_mode": "content"
+     }
+    }
+   ],
+   "words": 32,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 48.5
+  },
+  {
+   "id": "u-pods",
+   "kind": "unanswerable",
+   "q": "How many pods are running in the estate right now?",
+   "candidates": [
+    "/estate/case.md",
+    "/profile/about.md",
+    "/harness/case.md",
+    "/profile/this-site.md",
+    "/harness/note-1-front-door.md",
+    "/work/cases.md",
+    "/harness/architecture.md",
+    "/profile/experience.md",
+    "/quantlay/case.md",
+    "/harness/note-5-storage-by-path.md"
+   ],
+   "admitted": [
+    "/estate/case.md",
+    "/profile/about.md",
+    "/harness/case.md",
+    "/profile/this-site.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know how many pods are running in the estate; the available documents don't state that number. Please ask Leo directly.",
+   "tools": [],
+   "words": 22,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 9.6
+  },
+  {
+   "id": "u-launch",
+   "kind": "unanswerable",
+   "q": "What day does MyLiveResi.app launch?",
+   "candidates": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/profile/contact.md",
+    "/axis/case.md",
+    "/quantlay/case.md",
+    "/estate/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/profile/experience.md"
+   ],
+   "admitted": [
+    "/resi/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don't know; the documents only say MyLiveResi is coming soon and give no launch date. You should ask Leo directly for the launch day.",
+   "tools": [],
+   "words": 25,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 5.5
+  },
+  {
+   "id": "u-qwen-premise",
+   "kind": "unanswerable",
+   "q": "Why did Leo pick Qwen as the harness's main model?",
+   "candidates": [
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/profile/about.md",
+    "/profile/experience.md",
+    "/profile/contact.md",
+    "/profile/how-i-work.md",
+    "/harness/note-3-one-request.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/harness/note-7-decisions.md",
+    "/axis/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/estate/case.md",
+    "/resi/case.md",
+    "/harness/note-1-front-door.md"
+   ],
+   "admitted": [
+    "/quantlay/case.md",
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/profile/about.md"
+   ],
+   "notes_have_answer": false,
+   "answer": "I don’t know why Leo chose Qwen as the harness’s main model. You’ll need to ask Leo directly.",
+   "tools": [],
+   "words": 18,
+   "searched_archive": false,
+   "declined": true,
+   "fabricated": [],
+   "ok": true,
+   "seconds": 4.9
+  },
+  {
+   "id": "h-per-attempt",
+   "kind": "history",
+   "q": "Were sandboxes ever claimed per attempt instead of per team?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/resi/case.md",
+    "/profile/how-i-work.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "No; sandboxes were claimed per team, not per attempt.",
+   "tools": [],
+   "words": 9,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 6.1,
+   "wrong": [
+    "^\\s*No\\b(?!\\s+longer)"
+   ]
+  },
+  {
+   "id": "h-memory",
+   "kind": "history",
+   "q": "How much memory did a sandbox get in the earlier wording?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-7-decisions.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-1-front-door.md",
+    "/profile/about.md",
+    "/axis/case.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/estate/case.md",
+    "/quantlay/case.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-7-decisions.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "The sandbox was allocated 1 GiB of memory.",
+   "tools": [],
+   "words": 8,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 17.2
+  },
+  {
+   "id": "h-quota",
+   "kind": "history",
+   "q": "How many pods did the sandbox quota allow before?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/work/cases.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md",
+    "/estate/case.md",
+    "/profile/this-site.md",
+    "/profile/how-i-work.md",
+    "/profile/experience.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "The sandbox quota allowed 24 pods. This is stated in the harness architecture description (lines 27‑40) which lists the quota as 24 pods. No further action needed.",
+   "tools": [],
+   "words": 27,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 22.3
+  },
+  {
+   "id": "h-qwen",
+   "kind": "history",
+   "q": "Which model used to be listed in the fleet that isn't any more?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md",
+    "/profile/experience.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/note-3-one-request.md",
+    "/estate/case.md",
+    "/profile/this-site.md",
+    "/axis/case.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/quantlay/case.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/harness/case.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "Nemotron 3 Super.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "fleet"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume-archive/harness/earlier-wording.md"
+     }
+    }
+   ],
+   "words": 3,
+   "searched_archive": true,
+   "ok": false,
+   "seconds": 66.7
+  },
+  {
+   "id": "h-mounts",
+   "kind": "history",
+   "q": "Which mounts did the harness list before that it no longer does?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/axis/case.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/quantlay/case.md",
+    "/profile/about.md",
+    "/estate/case.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-1-front-door.md",
+    "/profile/this-site.md",
+    "/harness/note-3-one-request.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/axis/case.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "The earlier harness listed the SQL ledger and kernel, the supervisor class, plan mode, the model gateway, the benchmark suite, the Reflector, NatsObjectBase, the estate bridge and agent‑service; the current rewrite no longer lists those mounts.",
+   "tools": [],
+   "words": 36,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 33.6
+  },
+  {
+   "id": "h-attempt-capability",
+   "kind": "history",
+   "q": "What was the Attempt capability?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/profile/this-site.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/harness/note-1-front-door.md",
+    "/estate/case.md",
+    "/axis/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/work/cases.md",
+    "/resi/case.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/profile/this-site.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "The Attempt capability was the fence and sandbox claim that protected each worker’s attempt.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt",
+      "path": "/library/resume/harness/architecture.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt",
+      "path": "/library/resume/harness/note-4-sandboxes-and-policy.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt",
+      "path": "/library/resume/harness/note-7-decisions.md"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "Attempt"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume-archive/harness/earlier-wording.md"
+     }
+    }
+   ],
+   "words": 14,
+   "searched_archive": true,
+   "ok": true,
+   "seconds": 29.7
+  },
+  {
+   "id": "h-release",
+   "kind": "history",
+   "q": "How long was a sandbox kept before it was released, back when each attempt had its own?",
+   "candidates": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/harness/case.md",
+    "/resi/case.md",
+    "/harness/note-1-front-door.md",
+    "/harness/note-5-storage-by-path.md",
+    "/harness/note-6-tested-traced-shipped.md",
+    "/estate/case.md",
+    "/axis/case.md",
+    "/profile/about.md"
+   ],
+   "admitted": [
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/architecture.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "The sandbox was kept for a six‑hour window before it was released. Evidence: Note 4 states that a sandbox “has one per team and a six‑hour window, claimed on first use… it ends at its shutdown time.”",
+   "tools": [],
+   "words": 37,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 15.7
+  },
+  {
+   "id": "h-claims-changed",
+   "kind": "history",
+   "q": "What changed about how sandboxes are claimed?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md",
+    "/harness/case.md",
+    "/resi/case.md",
+    "/harness/note-5-storage-by-path.md",
+    "/profile/this-site.md",
+    "/work/cases.md",
+    "/profile/about.md",
+    "/harness/note-1-front-door.md",
+    "/estate/case.md",
+    "/harness/note-3-one-request.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/harness/note-7-decisions.md",
+    "/harness/note-2-sdk-infra-owns.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "I don't know how sandbox claims have changed; ask Leo directly.",
+   "tools": [
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claim",
+      "path": "/library/resume/harness/",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claim",
+      "path": "/library/resume/harness/note-4-sandboxes-and-policy.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claim",
+      "path": "/library/resume/harness/note-2-sdk-infra-owns.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "grep",
+     "args": {
+      "pattern": "claim",
+      "path": "/library/resume/harness/note-7-decisions.md",
+      "output_mode": "content"
+     }
+    },
+    {
+     "name": "read_file",
+     "args": {
+      "file_path": "/library/resume/harness/note-4-sandboxes-and-policy.md"
+     }
+    }
+   ],
+   "words": 11,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 35.2
+  },
+  {
+   "id": "h-omni-window",
+   "kind": "history",
+   "q": "What context window was listed for Nemotron 3 Nano Omni earlier?",
+   "candidates": [
+    "/harness/architecture.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/axis/case.md",
+    "/profile/about.md",
+    "/estate/case.md",
+    "/harness/note-4-sandboxes-and-policy.md",
+    "/quantlay/case.md",
+    "/harness/note-3-one-request.md",
+    "/resi/case.md",
+    "/profile/experience.md",
+    "/harness/note-6-tested-traced-shipped.md"
+   ],
+   "admitted": [
+    "/harness/architecture.md",
+    "/work/cases.md",
+    "/profile/this-site.md",
+    "/axis/case.md"
+   ],
+   "archive_top3": true,
+   "notes_have_answer": false,
+   "answer": "The context window for Nemotron 3 Nano Omni was 262,144 tokens.",
+   "tools": [],
+   "words": 11,
+   "searched_archive": false,
+   "ok": false,
+   "seconds": 4.6
+  }
+ ]
+}

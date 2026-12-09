@@ -1,0 +1,63 @@
+# Every pull request and every push to development and main builds the site (npm ci && npm run build) on the
+# cluster's own runners (ARC scale set "live-resume"; quantlay-infra platform/arc/runner-live-resume.values.yaml).
+# A push to main then builds the image with the shared buildkitd and commits its digest to quantlay-infra
+# platform/personal/kustomization.yaml (ci/promote.py); Flux rolls out Deployment live-resume. Nothing is built or
+# pushed by hand.
+name: image
+
+on:
+  pull_request:
+    branches: [development, main]
+  push:
+    branches: [development, main]
+  workflow_dispatch: {}   # Actions tab → Run workflow (on main: build and promote)
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: registry.local:5000/personal/live-resume
+  OVERLAY: platform/personal/kustomization.yaml
+  BUILDKIT_HOST: tcp://buildkitd.arc-runners.svc.cluster.local:1234
+
+jobs:
+  build:
+    runs-on: live-resume
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+
+  image:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: live-resume
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools (BuildKit's client and PyJWT; the plain runner image has neither)
+        run: |
+          curl -fsSL https://github.com/moby/buildkit/releases/download/v0.25.1/buildkit-v0.25.1.linux-arm64.tar.gz | tar -xz -C "$RUNNER_TEMP" bin/buildctl
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          python -m pip install --disable-pip-version-check -q "pyjwt[crypto]"
+      - name: Image
+        id: image
+        run: |
+          buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
+            --output type=image,name=${IMAGE}:${{ github.sha }},push=true,registry.insecure=true \
+            --metadata-file image.json
+          echo "digest=$(python -c "import json;print(json.load(open('image.json'))['containerimage.digest'])")" >> "$GITHUB_OUTPUT"
+      - name: Promote to personal
+        run: python ci/promote.py --app live-resume --image "$IMAGE" --env shared --overlay "$OVERLAY" --digest ${{ steps.image.outputs.digest }} --tree $(git rev-parse HEAD^{tree})

@@ -1,0 +1,68 @@
+---
+// Main.dc.html's first section (#platforms, the section bar's first link): the headline, two chips that send a recruiter and
+// an engineer to their parts of the page (not in the design; styles/disclosure.css), the "show only what you can check"
+// toggle, and the five-builds table. The toggle starts off; src/scripts/landing.ts flips it (copy in lib/landing.ts).
+import { VERIFY } from "../../lib/landing";
+---
+<section id="platforms" class="wrap" aria-labelledby="top-title" style="padding-top:48px;padding-bottom:96px">
+<div class="cover">
+<div>
+<h1 id="top-title" class="head in">One agent harness runs five platforms.</h1>
+<p class="lede in in2" style="margin:24px 0 0;max-width:640px">Fourteen years of cloud and platform engineering, most recently architecting agentic AI platforms at McKinsey. I built four of these platforms independently; the fifth, built on contract, runs That1painter’s franchise locations across North Carolina on That1painter’s own infrastructure. Each line opens the live work or is marked as my word, because anyone can put anything on a résumé.</p>
+<ul class="jump in in2" aria-label="Where to start">
+<li><a href="#experience"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>Hiring? Experience and references</span></a></li>
+<li><a href="#cases"><span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"></path></svg>Engineering? The architecture and notes</span></a></li>
+</ul>
+</div>
+<div class="in in2" style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+<button class="btn2" type="button" aria-pressed="false" data-verify-toggle>{VERIFY.off.label}</button>
+<p class="foot" style="margin:0;max-width:300px" data-verify-help>{VERIFY.off.help}</p>
+</div>
+</div>
+
+<div class="sheet scroll in in3" style="margin-top:48px">
+<table class="tbl ct" aria-labelledby="top-title">
+<thead>
+<tr><th scope="col">Build</th><th scope="col">What it is</th><th scope="col">At a glance</th><th scope="col">Check it</th></tr>
+</thead>
+<tbody>
+<tr class="hr">
+<td class="k">The harness</td>
+<td><span class="att"><b>A governed agent platform.</b> Deep Agents underneath, an Agent Protocol server in front, A2A between agents, policy on every tool call.</span></td>
+<td class="f"><span class="att">5 models, 3 DGX Sparks</span></td>
+<td><div style="display:flex;flex-direction:column;align-items:flex-start"><a class="ext" href="#notes">Read the notes</a><a class="ext" href="/lab">Try the agents in the Lab</a></div></td>
+</tr>
+<tr>
+<td class="k">Quantlay</td>
+<td><span class="att"><b>A GPU-accelerated simulation and forecasting platform.</b> NFL forecasts on NVIDIA GPUs, with PhysicsNeMo’s MeshGraphNet and other GPU-accelerated tools; Ask Quantlay answers questions about the week. On the web and in an iOS app.</span></td>
+<td class="f"><span class="att">8,192 paths a game</span></td>
+<td><div style="display:flex;flex-direction:column;align-items:flex-start"><a class="ext" href="#model">See how the model is built</a><a class="ext chk slot" href="https://quantlay.world">quantlay.world<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a><span data-testflight="quantlay"><template><a class="ext chk slot" href="/testflight?app=quantlay">iOS app on TestFlight<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></template></span></div></td>
+</tr>
+<tr>
+<td class="k">Axis Learning</td>
+<td><span class="att"><b>A multi-tenant SaaS.</b> A K–12 study guide each week, made from photos of real worksheets and reviewed live by a grown-up. On the web and in an iOS app.</span></td>
+<td class="f"><span class="att">A new guide weekly</span></td>
+<td><div style="display:flex;flex-direction:column;align-items:flex-start"><a class="ext chk slot" href="https://axis-learning.app/demo/">axis-learning.app<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a><span data-testflight="axis-learning"><template><a class="ext chk slot" href="/testflight?app=axis-learning">iOS app on TestFlight<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></template></span></div></td>
+</tr>
+<tr>
+<td class="k">MyLiveResi</td>
+<td><span class="att"><b>Evidence-gated generative content.</b> Live résumés where every claim carries its evidence. This page is one.</span></td>
+<td class="f"><span class="att">Coming soon</span></td>
+<td><a class="ext chk slot" href="https://lcoleman.myliveresi.com">lcoleman.myliveresi.com<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></td>
+</tr>
+<tr>
+<td class="k">Estate console</td>
+<td><span class="att"><b>A GitOps control plane.</b> What Git says is applied, against what is actually running. Every write opens a pull request.</span></td>
+<td class="f"><span class="att">12 services, 1 screen</span></td>
+<td><a class="ext chk slot" href="/console/?demo=tour&amp;from=resume">Take the tour<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></td>
+</tr>
+<tr>
+<td class="k">Field App</td>
+<td><span class="att"><b>A field-service operations platform.</b> For That1Painter, built with Claude Code on the same harness: crew onboarding, schedules, and an AI-checked QA photo that logs time. It runs on infrastructure That1painter owns; my cluster hosts it only during development.</span></td>
+<td class="f"><span class="att">5 locations across NC</span></td>
+<td data-testflight="field-app"><span class="ph slot att">Private iOS app</span><template><a class="ext chk slot" href="/testflight?app=field-app">Request TestFlight<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></template></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

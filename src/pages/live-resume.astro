@@ -1,0 +1,42 @@
+---
+// Live Résumé, the product: its landing, served at the root of myliveresi.com (pages/index.astro hands that host here)
+// and at /live-resume on any host, to preview it. The design is "Live Résumé Landing" (its Landing frames, desktop light
+// and phone dark): markup in components/live-resume/Landing.astro, styles in styles/live-resume.css, the source toggle
+// in scripts/live-resume.ts. Rendered per request, as index.astro is, so the root can choose between the two sites.
+import "../styles/live-resume.css";
+import Landing from "../components/live-resume/Landing.astro";
+
+export const prerender = false;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Résumé: a résumé that shows its work</title>
+    <meta name="description" content="Connect your sites, repos and files. You get a page where every claim links to its source." />
+    <!-- The design's light and dark themes, from the visitor's setting, set before the first paint. -->
+    <script is:inline>
+      (function () {
+        var m = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+        var set = function () { document.documentElement.setAttribute("data-theme", m && m.matches ? "dark" : "light"); };
+        set();
+        if (m && m.addEventListener) m.addEventListener("change", set);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&family=DM+Mono&display=swap" />
+    <style is:global>html { background: var(--bg); }</style>
+  </head>
+  <body>
+    <div style="background: var(--bg)">
+      <div class="page">
+        <Landing />
+      </div>
+    </div>
+    <script>
+      import "../scripts/live-resume";
+    </script>
+  </body>
+</html>

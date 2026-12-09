@@ -1,0 +1,182 @@
+---
+// Note 1's layered figure ("The front door") redrawn as a UML component diagram. Five platform components depend on the
+// Agent Protocol server's provided interface (runs in, events out); the server also provides the A2A card. Beneath it, four
+// «component» layers depend on one another top to bottom, and HarnessBackend routes by path to seven stores and services.
+// Every fact is from Note 1's text and figure in Notes.astro (lines 35-78); the styles are all in src/styles/uml.css.
+---
+<figure class="uml att">
+<p class="foot uml-swipe">Swipe sideways for the whole diagram.</p>
+<div class="uml-scroll">
+<svg viewBox="0 0 1056 704" width="1056" height="704" role="img" aria-label="UML component diagram of the harness from top to bottom. Five platform components, Quantlay, Axis Learning, MyLiveResi, Estate console and Field App, each depend on the Agent Protocol interface of the Agent Protocol server: runs go in and events come out. The server provides two interfaces, Agent Protocol (threads, runs, streams) and an A2A card at /.well-known/agent-card.json, where every agent is a skill tagged by tenant. It scales out and in with demand, and a platform key, a sign-in or an agent’s run token names the caller. Below the server, four layers depend on one another from top to bottom: Policy and middleware (Cedar policy on every tool call, and Switchyard model routing with retries, fallback and a circuit breaker), Agents and teams (a record and a system message per agent, async subagents, one leader per team), Tools (MCP servers and built-ins tagged read, edit, test, mutate or outward; typed platform calls read their decision from log probabilities) and HarnessBackend, which checks once and routes by path to seven backends: Sandboxes, LangGraph state, PostgresStore, pgvector, TensorStore, Work board and Axis API." style="min-width:760px">
+<defs><marker id="hs-dep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="u-open" d="M1 1 L9 5 L1 9"/></marker></defs>
+<g>
+<rect class="u-ext" x="40" y="8" width="176" height="56" rx="6"/>
+<text class="u-ster" x="52" y="30">«component»</text>
+<rect class="u-ext" x="188" y="20" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="185" y="22" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="185" y="27" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="52" y="48">Quantlay</text>
+<rect class="u-ext" x="240" y="8" width="176" height="56" rx="6"/>
+<text class="u-ster" x="252" y="30">«component»</text>
+<rect class="u-ext" x="388" y="20" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="385" y="22" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="385" y="27" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="252" y="48">Axis Learning</text>
+<rect class="u-ext" x="440" y="8" width="176" height="56" rx="6"/>
+<text class="u-ster" x="452" y="30">«component»</text>
+<rect class="u-ext" x="588" y="20" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="585" y="22" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="585" y="27" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="452" y="48">MyLiveResi</text>
+<rect class="u-ext" x="640" y="8" width="176" height="56" rx="6"/>
+<text class="u-ster" x="652" y="30">«component»</text>
+<rect class="u-ext" x="788" y="20" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="785" y="22" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="785" y="27" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="652" y="48">Estate console</text>
+<rect class="u-ext" x="840" y="8" width="176" height="56" rx="6"/>
+<text class="u-ster" x="852" y="30">«component»</text>
+<rect class="u-ext" x="988" y="20" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="985" y="22" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="985" y="27" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="852" y="48">Field App</text>
+</g>
+<g>
+<path class="u-dep" d="M128 64 V88"/>
+<path class="u-dep" d="M328 64 V88"/>
+<path class="u-dep" d="M528 64 V88"/>
+<path class="u-dep" d="M728 64 V88"/>
+<path class="u-dep" d="M928 64 V88"/>
+<path class="u-dep" d="M128 88 H928"/>
+<path class="u-dep" d="M528 88 V128" marker-end="url(#hs-dep)"/>
+</g>
+<text class="u-lbl" x="514" y="112" text-anchor="end">runs in</text>
+<path class="u-open" d="M466.65625 106 L470.65625 110 L474.65625 106"/>
+<path class="u-open" d="M538 110 L542 106 L546 110"/>
+<text class="u-lbl" x="552" y="112">events out</text>
+<rect class="u-key" x="8" y="152" width="1040" height="104" rx="6"/>
+<rect class="u-on" x="1016" y="166" width="16" height="12" rx="1"/>
+<rect class="u-onv" x="1013" y="168" width="6" height="3" rx="0.5"/>
+<rect class="u-onv" x="1013" y="173" width="6" height="3" rx="0.5"/>
+<text class="u-ster u-onv" x="24" y="176">«component»</text>
+<text class="u-name u-on" x="24" y="194">Agent Protocol server</text>
+<text class="u-note u-onv" x="24" y="212">Scales out and in with demand.</text>
+<line class="u-divk" x1="328" y1="166" x2="328" y2="216"/>
+<line class="u-divk" x1="728" y1="166" x2="728" y2="216"/>
+<text class="u-attr u-on" x="528" y="176" text-anchor="middle">Agent Protocol</text>
+<text class="u-note u-onv" x="528" y="194" text-anchor="middle">Threads, runs, and one event stream</text>
+<text class="u-note u-onv" x="528" y="212" text-anchor="middle">per run, so every step shows up live.</text>
+<text class="u-attr u-on" x="888" y="176" text-anchor="middle">A2A card</text>
+<text class="u-note u-onv" x="888" y="194" text-anchor="middle">One card at /.well-known/agent-card.json;</text>
+<text class="u-note u-onv" x="888" y="212" text-anchor="middle">each agent a skill, tagged by tenant.</text>
+<line class="u-divk" x1="24" y1="224" x2="1032" y2="224"/>
+<text class="u-note u-onv" x="24" y="244">A platform key, a sign-in or an agent’s run token names the caller and its tenant.</text>
+<line class="u-edge" x1="528" y1="152" x2="528" y2="140"/>
+<circle class="u-lolly" cx="528" cy="134" r="6"/>
+<line class="u-edge" x1="888" y1="152" x2="888" y2="140"/>
+<circle class="u-lolly" cx="888" cy="134" r="6"/>
+<text class="u-lbl" x="542" y="138">Agent Protocol (threads, runs, streams)</text>
+<text class="u-lbl" x="902" y="138">A2A card</text>
+<path class="u-dep" d="M528 256 V280" marker-end="url(#hs-dep)"/>
+<rect class="u-own" x="8" y="280" width="1040" height="56" rx="6"/>
+<text class="u-ster" x="24" y="302">«component»</text>
+<text class="u-name" x="24" y="320">Policy and middleware</text>
+<rect class="u-own" x="1016" y="292" width="16" height="12" rx="1"/>
+<rect class="u-own" x="1013" y="294" width="6" height="3" rx="0.5"/>
+<rect class="u-own" x="1013" y="299" width="6" height="3" rx="0.5"/>
+<line class="u-div" x1="208" y1="292" x2="208" y2="324"/>
+<text class="u-note" x="224" y="302">Cedar policy on every tool call: allow, deny or ask a person.</text>
+<text class="u-note" x="224" y="320">Switchyard picks each call’s model, with retries, fallback and a circuit breaker.</text>
+<path class="u-dep" d="M528 336 V360" marker-end="url(#hs-dep)"/>
+<rect class="u-own" x="8" y="360" width="1040" height="56" rx="6"/>
+<text class="u-ster" x="24" y="382">«component»</text>
+<text class="u-name" x="24" y="400">Agents and teams</text>
+<rect class="u-own" x="1016" y="372" width="16" height="12" rx="1"/>
+<rect class="u-own" x="1013" y="374" width="6" height="3" rx="0.5"/>
+<rect class="u-own" x="1013" y="379" width="6" height="3" rx="0.5"/>
+<line class="u-div" x1="208" y1="372" x2="208" y2="404"/>
+<text class="u-note" x="224" y="382">Each agent has a record and a system message.</text>
+<text class="u-note" x="224" y="400">Team members run as async subagents, with one leader per team.</text>
+<path class="u-dep" d="M528 416 V440" marker-end="url(#hs-dep)"/>
+<rect class="u-own" x="8" y="440" width="1040" height="80" rx="6"/>
+<text class="u-ster" x="24" y="462">«component»</text>
+<text class="u-name" x="24" y="480">Tools</text>
+<rect class="u-own" x="1016" y="452" width="16" height="12" rx="1"/>
+<rect class="u-own" x="1013" y="454" width="6" height="3" rx="0.5"/>
+<rect class="u-own" x="1013" y="459" width="6" height="3" rx="0.5"/>
+<line class="u-div" x1="208" y1="452" x2="208" y2="508"/>
+<text class="u-note" x="224" y="462">MCP servers and built-ins, each tagged by effect:</text>
+<rect class="u-tag" x="224" y="468" width="40.0" height="16" rx="4"/>
+<text class="u-tagt" x="244.0" y="480" text-anchor="middle">read</text>
+<rect class="u-tag" x="272.0" y="468" width="40.0" height="16" rx="4"/>
+<text class="u-tagt" x="292.0" y="480" text-anchor="middle">edit</text>
+<rect class="u-tag" x="320.0" y="468" width="40.0" height="16" rx="4"/>
+<text class="u-tagt" x="340.0" y="480" text-anchor="middle">test</text>
+<rect class="u-tag" x="368.0" y="468" width="56.0" height="16" rx="4"/>
+<text class="u-tagt" x="396.0" y="480" text-anchor="middle">mutate</text>
+<rect class="u-tag" x="432.0" y="468" width="56.0" height="16" rx="4"/>
+<text class="u-tagt" x="460.0" y="480" text-anchor="middle">outward</text>
+<text class="u-note" x="224" y="502">Typed platform calls read their decision from log probabilities.</text>
+<path class="u-dep" d="M528 520 V544" marker-end="url(#hs-dep)"/>
+<rect class="u-own" x="8" y="544" width="1040" height="56" rx="6"/>
+<text class="u-ster" x="24" y="566">«component»</text>
+<text class="u-name" x="24" y="584">HarnessBackend</text>
+<rect class="u-own" x="1016" y="556" width="16" height="12" rx="1"/>
+<rect class="u-own" x="1013" y="558" width="6" height="3" rx="0.5"/>
+<rect class="u-own" x="1013" y="563" width="6" height="3" rx="0.5"/>
+<line class="u-div" x1="208" y1="556" x2="208" y2="588"/>
+<text class="u-note" x="224" y="566">Deep Agents’ CompositeBackend, extended:</text>
+<text class="u-note" x="224" y="584">it checks once, then routes by path.</text>
+<text class="u-lbl" x="544" y="624">routes by path</text>
+<path class="u-dep" d="M72 600 V640" marker-end="url(#hs-dep)"/>
+<path class="u-dep" d="M224 600 V640" marker-end="url(#hs-dep)"/>
+<path class="u-dep" d="M376 600 V640" marker-end="url(#hs-dep)"/>
+<path class="u-dep" d="M528 600 V640" marker-end="url(#hs-dep)"/>
+<path class="u-dep" d="M680 600 V640" marker-end="url(#hs-dep)"/>
+<path class="u-dep" d="M832 600 V640" marker-end="url(#hs-dep)"/>
+<path class="u-dep" d="M984 600 V640" marker-end="url(#hs-dep)"/>
+<rect class="u-ext" x="8" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="20" y="662">«component»</text>
+<rect class="u-ext" x="108" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="105" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="105" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="20" y="680">Sandboxes</text>
+<rect class="u-ext" x="160" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="172" y="662">«component»</text>
+<rect class="u-ext" x="260" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="257" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="257" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="172" y="680">LangGraph state</text>
+<rect class="u-ext" x="312" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="324" y="662">«component»</text>
+<rect class="u-ext" x="412" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="409" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="409" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="324" y="680">PostgresStore</text>
+<rect class="u-ext" x="464" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="476" y="662">«component»</text>
+<rect class="u-ext" x="564" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="561" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="561" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="476" y="680">pgvector</text>
+<rect class="u-ext" x="616" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="628" y="662">«component»</text>
+<rect class="u-ext" x="716" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="713" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="713" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="628" y="680">TensorStore</text>
+<rect class="u-ext" x="768" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="780" y="662">«component»</text>
+<rect class="u-ext" x="868" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="865" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="865" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="780" y="680">Work board</text>
+<rect class="u-ext" x="920" y="640" width="128" height="56" rx="6"/>
+<text class="u-ster" x="932" y="662">«component»</text>
+<rect class="u-ext" x="1020" y="652" width="16" height="12" rx="1"/>
+<rect class="u-ext" x="1017" y="654" width="6" height="3" rx="0.5"/>
+<rect class="u-ext" x="1017" y="659" width="6" height="3" rx="0.5"/>
+<text class="u-name" x="932" y="680">Axis API</text>
+</svg>
+</div>
+</figure>

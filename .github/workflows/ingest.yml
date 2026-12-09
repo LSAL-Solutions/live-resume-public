@@ -1,0 +1,141 @@
+# Ask's documents are checked on every pull request, and on a push to main that changes them they go to the agent server's
+# library: an event, not a timer. plans/023-ask-retrieval-system-spec.md, "The knowledge library".
+#
+# Two libraries come out of one image (ci/corpus.Dockerfile), both under the tenant resume-visitors:
+#   resume       /corpus       the notes Ask quotes: corpus/, written from this site's own text, each file dated by its last commit
+#   resume-docs  /docs-corpus  README*.md and docs/**/*.md of the repositories corpus-sources.yaml names, synced by
+#                              ci/sync_docs.py (a token per repository from ci/app_token.py), after its safety pass: private
+#                              addresses, cluster hostnames, e-mail addresses, OpenBao paths and home directories are redacted,
+#                              and a file with anything credential-like in it is left out whole. Each file is dated by its own
+#                              last commit in its repository (the file's modification time, which the sync sets).
+#
+# CI never writes the cluster or the database (ci/promote.py): it builds the image on the cluster's runners through the shared
+# buildkitd and commits its digest to quantlay-infra platform/agent-harness/kustomization.yaml. Flux then recreates the Job
+# resume-library there (17-resume-library.yaml), which copies both directories out of the image and loads each with the agent
+# server's own loader (agent-harness backend/library.py, --prune, a manifest.yaml per directory). The database password never
+# leaves the agent-harness namespace.
+#
+# What starts a build (the `image` job), always on main's own text:
+#   - a push to main that changes corpus/, corpus-sources.yaml, ci/sync_docs.py, the Dockerfile or this file, or this
+#     repository's own README or docs (it is a source too, so it sends no dispatch);
+#   - `repository_dispatch` of type docs-changed, which a source repository sends on a push to main that changes its docs (the
+#     lines are in corpus-sources.yaml; GitHub runs this file from the default branch, so it does nothing before this is on main);
+#   - Actions → Run workflow, on main: build and promote again.
+# A build always syncs every source again, so the docs in the image are the sources' default branches as of that moment. Runs
+# of one ref queue one behind another and a waiting run is replaced by a newer one, which loses nothing: it syncs again.
+#
+# `check` runs on every pull request and before every build. It installs the harness's loader from its private repository with a
+# read-only token the CI App mints (ci/app_token.py), tests the sync (a fake GitHub: every redaction and exclusion rule), and
+# says what would be loaded from each directory, with no database and no embedding model. The CI App also needs to be installed
+# (contents: read) on each source repository: ci/app_token.py names any that lacks it, and the sync stops, naming it, so a
+# prune never drops a project because one read went wrong. The sync's report (counts of every redaction, every file left out
+# and why, never a matched value) is in each job's summary and in the image at /docs-corpus/SYNC_REPORT.md.
+#
+# Actions are pinned by commit, as agent-protocol's workflows pin them: a moved tag would run its code before the App token
+# is minted or a digest promoted.
+name: ingest
+
+on:
+  pull_request:
+    paths: ["corpus/**", "evals/ask-p1/**", ".github/workflows/ingest.yml", "ci/app_token.py", "ci/corpus.Dockerfile",
+            "corpus-sources.yaml", "ci/sync_docs.py", "ci/test_sync_docs.py"]
+  push:
+    branches: [main]
+    paths: ["corpus/**", ".github/workflows/ingest.yml", "ci/corpus.Dockerfile", "corpus-sources.yaml", "ci/sync_docs.py",
+            "README*.md", "**/README*.md", "docs/**"]
+  workflow_dispatch: {}      # Actions tab → Run workflow: on main, build and promote again; on a branch, only check
+  repository_dispatch:       # a source repository's push to main (corpus-sources.yaml has the lines): the docs changed
+    types: [docs-changed]
+
+concurrency:
+  group: ingest-${{ github.ref }}
+  cancel-in-progress: false  # two promotions of one library must not interleave
+
+permissions:
+  contents: read
+
+env:
+  HARNESS_REPO: LSAL-Solutions/agent-harness
+  HARNESS_REF: main          # the loader's contract: manifest.yaml, --check and --prune
+  TENANT: resume-visitors
+  CORPUS: resume
+  DOCS_CORPUS: resume-docs
+
+jobs:
+  check:
+    runs-on: live-resume
+    timeout-minutes: 20
+    steps:
+      - name: What triggered this run
+        if: github.event_name == 'repository_dispatch'
+        env:
+          SOURCE_REPO: ${{ github.event.client_payload.repo }}
+          SOURCE_SHA: ${{ github.event.client_payload.sha }}
+        run: printf 'docs-changed from %.80s at %.40s\n' "${SOURCE_REPO:-unknown}" "${SOURCE_SHA:-unknown}"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          fetch-depth: 0     # a note's date is its last commit
+          persist-credentials: false   # no step here uses git's credentials; the loader installs with its own token
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+      - name: The harness's loader
+        run: |
+          python -m pip install --disable-pip-version-check -q "pyjwt[crypto]" pyyaml
+          TOKEN="$(python ci/app_token.py "$HARNESS_REPO")"
+          echo "::add-mask::$TOKEN"
+          python -m pip install --disable-pip-version-check -q "agent-harness[deepagents,langgraph] @ git+https://x-access-token:${TOKEN}@github.com/${HARNESS_REPO}.git@${HARNESS_REF}"
+      - name: The sync's tests (a fake GitHub; every redaction and exclusion rule)
+        run: python -m unittest discover -s ci -p "test_*.py" -v
+      - name: What would be loaded from corpus/ (no database, no embedding model)
+        run: python -m agent_harness.backend.library "$TENANT" "$CORPUS" corpus --check
+      - name: Sync the repositories' docs (to a temp directory)
+        run: python ci/sync_docs.py --out "$RUNNER_TEMP/docs-corpus"
+      - name: What would be loaded from the repositories' docs (no database, no embedding model)
+        run: python -m agent_harness.backend.library "$TENANT" "$DOCS_CORPUS" "$RUNNER_TEMP/docs-corpus" --check
+
+  image:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: check
+    runs-on: live-resume
+    timeout-minutes: 20
+    env:
+      IMAGE: registry.local:5000/personal/resume-corpus
+      OVERLAY: platform/agent-harness/kustomization.yaml
+      BUILDKIT_HOST: tcp://buildkitd.arc-runners.svc.cluster.local:1234
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: "3.12"
+      - name: Tools (BuildKit's client, PyJWT and PyYAML; the plain runner image has none of them)
+        run: |
+          curl -fsSL https://github.com/moby/buildkit/releases/download/v0.25.1/buildkit-v0.25.1.linux-arm64.tar.gz | tar -xz -C "$RUNNER_TEMP" bin/buildctl
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          python -m pip install --disable-pip-version-check -q "pyjwt[crypto]" pyyaml
+      - name: The notes, each file dated by its last commit
+        run: |
+          ctx="$RUNNER_TEMP/corpus-image"
+          mkdir -p "$ctx"
+          cp -r corpus "$ctx/corpus"
+          cp ci/corpus.Dockerfile "$ctx/Dockerfile"
+          git ls-files corpus | while read -r file; do
+            printf 'touch -d @%s "/%s"\n' "$(git log -1 --format=%ct -- "$file")" "$file"
+          done > "$ctx/dates.sh"
+      - name: The repositories' docs, each file dated by its own last commit (the safety pass runs here)
+        run: |
+          ctx="$RUNNER_TEMP/corpus-image"
+          python ci/sync_docs.py --out "$ctx/docs-corpus"
+          # the sync sets each file's modification time and the build's COPY keeps it; say it again in the image, as for the notes
+          (cd "$ctx" && find docs-corpus -type f -printf 'touch -d @%T@ "/%p"\n' | sort) >> "$ctx/dates.sh"
+      - name: Image   # tagged by commit and run: a docs-changed run builds again at the same commit, and must not move an earlier tag
+        id: image
+        run: |
+          buildctl build --frontend dockerfile.v0 --local context="$RUNNER_TEMP/corpus-image" --local dockerfile="$RUNNER_TEMP/corpus-image" \
+            --output type=image,name=${IMAGE}:${{ github.sha }}-${{ github.run_id }},push=true,registry.insecure=true \
+            --metadata-file image.json
+          echo "digest=$(python -c "import json;print(json.load(open('image.json'))['containerimage.digest'])")" >> "$GITHUB_OUTPUT"
+      - name: Promote to the agent server's namespace
+        run: python ci/promote.py --app resume-corpus --image "$IMAGE" --env shared --overlay "$OVERLAY" --digest ${{ steps.image.outputs.digest }} --tree $(git rev-parse HEAD:corpus)

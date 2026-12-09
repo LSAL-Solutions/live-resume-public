@@ -1,0 +1,330 @@
+---
+// Main.dc.html #notes: the seven notes on the harness, each a fold (styles/disclosure.css, scripts/disclosure.ts): its
+// title and a one-line gist show, and the note opens on a click or a link to it. Notes 1, 2, 3 and 5 describe the
+// software stack, so each leads with a UML diagram (components/landing/uml/); the note's own figure, table and panels
+// follow in a "Table view", every row kept.
+// Note 6's evals stages come from src/data/evidence.json (the harness's scripts/evidence.py): each says what runs, and either what
+// has been measured, with its datasets, date and revision, or what it is waiting on. The Evals section below has the numbers.
+import { comparison, dataset, day, evidence } from "../../lib/evidence";
+
+const G = comparison("ask-grounding");
+const measured = ["ask-grounding", "ask-retrieval"].map(dataset).filter((d) => d !== null);
+const ran = measured.map((d) => `${d.name} v${d.version} (${d.n.heldout && evidence.numbers.some((n) => n.dataset === d.name && n.split === "heldout") ? `${d.n.dev} dev and ${d.n.heldout} held-out` : d.n.dev} questions)`).join(" and ");
+const where = G ? `${day(G.date)}, harness revision ${G.revision}` : day(evidence.as_of);
+const stageNote = (stage: string, state: string, waiting: string) =>
+  state === "partial"
+    ? stage === "Offline evals"
+      ? `Run: ${ran}. ${where}.`
+      : `Dollars per answered question and tokens per answer for two models, ${where}. Tokens per call before and after a context change are not measured yet.`
+    : `Waiting on ${waiting}.`;
+import HarnessClasses from "./uml/HarnessClasses.astro";
+import HarnessStack from "./uml/HarnessStack.astro";
+import OneRequest from "./uml/OneRequest.astro";
+import StorageByPath from "./uml/StorageByPath.astro";
+
+const chevron = "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z";
+---
+<section id="notes" class="sec" aria-labelledby="notes-title" style="background:#ffffff">
+<div class="wrap">
+<h2 id="notes-title" class="h2">Notes on the harness</h2>
+<div class="fold-tools">
+<p class="lede" style="margin:0;max-width:640px">How it extends Deep Agents, takes a request, keeps agents safe, stores their work, and ships. Each note is short enough to check against the code; open one, or all seven.</p>
+<button class="fold-all" type="button" data-fold-all="notes" aria-controls="notes-folds">Open all notes</button>
+</div>
+<div class="folds folds-index" id="notes-folds">
+<article id="note-1" aria-labelledby="n1-title">
+<details class="fold">
+<summary><h3 id="n1-title" class="h3">Note 1. The front door</h3><span class="fold-gist">One Agent Protocol server and one A2A card are the way in for every platform. Under them sit policy, agents and teams, tools, and one backend that routes by path.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n1">Ask about this</button></div>
+<p style="margin:12px 0 0;max-width:640px">Every platform reaches the harness through one Agent Protocol server: threads, runs, and one event stream per run, so every step shows up live. It runs as a microservice that scales out and in with demand, and it is shared by tenants: a platform key, a sign-in or an agent’s run token names the caller and its tenant, and threads and storage are kept per tenant.</p>
+<p style="margin:12px 0 0;max-width:640px">It publishes a single A2A card at <code>/.well-known/agent-card.json</code>. Each agent behind it is a skill on that card, tagged by tenant, so a platform asks for a skill, not a server. Each team can run its own server and card instead, by configuration, and the teams then call each other’s cards over A2A.</p>
+<p style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:0 24px"><a class="ext chk slot" href="https://github.com/LSAL-Solutions/agent-harness">Harness repository<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></p>
+<div style="margin-top:32px"><HarnessStack /></div>
+<details class="tview">
+<summary>Text view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<figure class="att" aria-label="The harness from top to bottom: platforms, Agent Protocol server, policy and middleware, agents and teams, tools, backends" style="margin:8px 0 0;max-width:720px;background:#f4f6f3;border-radius:8px;padding:24px;box-sizing:border-box">
+<div class="cap">Platforms</div>
+<div style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:8px">
+<div class="gro" style="background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;padding:8px 12px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;font-weight:500;font-size:0.8125rem;line-height:1.385">Quantlay</div>
+<div class="gro" style="background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;padding:8px 12px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;font-weight:500;font-size:0.8125rem;line-height:1.385">Axis Learning</div>
+<div class="gro" style="background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;padding:8px 12px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;font-weight:500;font-size:0.8125rem;line-height:1.385">MyLiveResi</div>
+<div class="gro" style="background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;padding:8px 12px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;font-weight:500;font-size:0.8125rem;line-height:1.385">Estate console</div>
+<div class="gro" style="background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;padding:8px 12px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;font-weight:500;font-size:0.8125rem;line-height:1.385">Field App</div>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:24px;padding:10px 0;color:#56635b;font-size:0.8125rem;line-height:1.54">
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M15 6L9 12L15 18"></path></svg>runs in</span>
+<span style="display:inline-flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(90deg)"><path d="M15 6L9 12L15 18"></path></svg>events out</span>
+</div>
+<div style="background:#14201a;color:#f4f6f3;border-radius:6px;padding:14px 16px">
+<div class="gro" style="font-weight:700;font-size:1.125rem;line-height:1.333">Agent Protocol server</div>
+<div style="margin-top:2px;font-size:0.9375rem;line-height:1.6;color:rgba(244,246,243,0.84)">Threads, runs, one stream per run. One A2A card; every agent is a skill, tagged by tenant. Scales out and in with demand.</div>
+</div>
+<div class="down"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M15 6L9 12L15 18"></path></svg></div>
+<div class="layer"><b>Policy and middleware</b><span>The server’s Cedar policy on every tool call: allow, deny or ask a person. Switchyard picks each call’s model, with retries, fallback and a circuit breaker around it.</span></div>
+<div class="down"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M15 6L9 12L15 18"></path></svg></div>
+<div class="layer"><b>Agents and teams</b><span>Each agent has a record and a system message. Team members run as async subagents, with one leader per team.</span></div>
+<div class="down"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M15 6L9 12L15 18"></path></svg></div>
+<div class="layer"><b>Tools</b><span>MCP servers and built-ins, each tagged by effect: read, edit, test, mutate, outward. Typed platform calls read their decision from log probabilities.</span></div>
+<div class="down"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="M15 6L9 12L15 18"></path></svg></div>
+<div class="layer"><b>HarnessBackend</b><span>Deep Agents’ CompositeBackend, extended: it checks once, then routes by path to:</span>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+<span class="tag">Sandboxes</span>
+<span class="tag">LangGraph state</span>
+<span class="tag">PostgresStore</span>
+<span class="tag">pgvector</span>
+<span class="tag">TensorStore</span>
+<span class="tag">Work board</span>
+<span class="tag">Axis API</span>
+</div>
+</div>
+</figure>
+</details>
+</div>
+</details>
+</article>
+<article id="note-2" aria-labelledby="n2-title">
+<details class="fold">
+<summary><h3 id="n2-title" class="h3">Note 2. An SDK that infra owns</h3><span class="fold-gist">Every class the harness adds subclasses one of Deep Agents’ or LangChain’s, and holds a rule infra and SecOps want for every agent.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n2">Ask about this</button></div>
+<p style="margin:12px 0 0;max-width:640px">The harness extends Deep Agents and LangChain instead of wrapping them. Every class it adds subclasses one of theirs, so it plugs in where the SDK expects it, and each carries a rule infra and SecOps want held for every agent: how files are reached, which tool calls run, what retries, which model answers.</p>
+<p style="margin:12px 0 0;max-width:640px"><code>AgentBuilder</code> assembles every agent. It always adds these layers before it calls Deep Agents’ <code>create_deep_agent</code>, and a tool no capability grants fails the build. A team writes the agent; it can’t take a layer out.</p>
+<div style="margin-top:32px"><HarnessClasses /></div>
+<details class="tview">
+<summary>Table view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<div class="sheet scroll att">
+<table class="tbl dt" aria-labelledby="n2-title">
+<thead>
+<tr><th scope="col">Harness class</th><th scope="col">Extends</th><th scope="col">What it holds for every agent</th></tr>
+</thead>
+<tbody>
+<tr><td class="k"><code>HarnessBackend</code></td><td data-label="Extends"><code>CompositeBackend</code></td><td data-label="What it holds">Every file operation is checked once, for an absolute path, the mount’s write and delete rights and a 128 KiB write cap, then routed by path (Note 5).</td></tr>
+<tr><td class="k"><code>BoardBackend</code>, <code>VectorBackend</code>, <code>TensorBackend</code>, <code>AxisBackend</code></td><td data-label="Extends"><code>BackendProtocol</code></td><td data-label="What it holds">Storage Deep Agents doesn’t have: the work board, pgvector search, read-only tensors, and Axis Learning’s household data, which Axis seals with keys the harness never holds.</td></tr>
+<tr><td class="k"><code>AgentSandbox</code>, <code>TeamSandbox</code></td><td data-label="Extends"><code>BaseSandbox</code></td><td data-label="What it holds">Commands run on sandbox pods with no egress and an output budget, and a command cut off mid-run is never run again.</td></tr>
+<tr><td class="k"><code>PolicyApprovalMiddleware</code></td><td data-label="Extends"><code>HumanInTheLoopMiddleware</code></td><td data-label="What it holds">The server’s Cedar policy decides every tool call: allow, deny, or ask a person (Note 4).</td></tr>
+<tr><td class="k"><code>ChangeManagement</code>, <code>ReadToolRetry</code></td><td data-label="Extends"><code>AgentMiddleware</code>, <code>ToolRetryMiddleware</code></td><td data-label="What it holds">A mutating tool runs only inside a change a person approved, and never retries; read-only tools retry.</td></tr>
+<tr><td class="k"><code>SwitchyardRoutingMiddleware</code>, <code>EndpointCircuitBreaker</code></td><td data-label="Extends"><code>AgentMiddleware</code></td><td data-label="What it holds">NeMo Switchyard picks the model for each call, and a model endpoint that keeps failing is skipped for five minutes.</td></tr>
+<tr><td class="k"><code>TypedResponseMiddleware</code>, <code>PlatformCalls</code></td><td data-label="Extends"><code>AgentMiddleware</code></td><td data-label="What it holds">Endpoint adapters in the JEV style: a decision is read from one token’s log probabilities instead of generated text, and only a confident reading fills its trusted template: a JSON body, or a tool call that still passes the policy.</td></tr>
+<tr><td class="k"><code>MemberWaits</code>, <code>TeamGrader</code></td><td data-label="Extends"><code>AsyncSubAgentMiddleware</code>, <code>RubricMiddleware</code></td><td data-label="What it holds">Team members run as async subagents with bounded waits, and a workflow is graded against its rubric.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="spread att" style="margin-top:24px">
+<div style="background:#f4f6f3;border-radius:8px;padding:24px;box-sizing:border-box">
+<div class="cap">Infra and SecOps own</div>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+<span class="tag">The image</span>
+<span class="tag">Cedar policy</span>
+<span class="tag">MCP servers</span>
+<span class="tag">Secrets</span>
+<span class="tag">Sandbox pool</span>
+<span class="tag">Model routes</span>
+<span class="tag">Tool grants</span>
+</div>
+<p class="foot" style="margin:12px 0 0">Secrets come from OpenBao and never reach a model. A new agent starts with no tool grants.</p>
+</div>
+<div style="background:#f4f6f3;border-radius:8px;padding:24px;box-sizing:border-box">
+<div class="cap">A team supplies</div>
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">
+<span class="tag">Agent record</span>
+<span class="tag">Prompt</span>
+<span class="tag">Skills</span>
+<span class="tag">Workflows</span>
+<span class="tag">Platform calls</span>
+<span class="tag">Team members</span>
+</div>
+<p class="foot" style="margin:12px 0 0">Today these files ship inside the harness package; the split is drawn so they can move to a team’s own repo, as in the figure above.</p>
+</div>
+</div>
+</details>
+</div>
+</details>
+</article>
+<article id="note-3" aria-labelledby="n3-title">
+<details class="fold">
+<summary><h3 id="n3-title" class="h3">Note 3. One request, end to end</h3><span class="fold-gist">A fan’s question on Quantlay, from submitted to completed: routed to a skill, researched over read-only tensors, held at the law gate.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n3">Ask about this</button></div>
+<p style="margin:12px 0 0;max-width:640px">A fan’s question on Quantlay, traced through the parts in Note 1. Ask Quantlay runs through the harness’s model gateway, and its research team streams step by step.</p>
+<p style="margin:12px 0 0;max-width:640px">At the law gate, the agent can only turn registered knobs, and never produces a price or odds.</p>
+<div style="margin-top:32px"><OneRequest /></div>
+<details class="tview">
+<summary>Table view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<div class="sheet scroll">
+<table class="tbl wire" aria-label="Example: one Quantlay request, step by step">
+<thead>
+<tr><th scope="col">Task state</th><th scope="col">Event</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="st">submitted</td>
+<td><div class="who"><span>Quantlay</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M15 6L9 12L15 18"></path></svg><span>Agent Protocol server</span></div><div class="msg">The question becomes a run on a thread.</div></td>
+</tr>
+<tr>
+<td class="st">working</td>
+<td><div class="who"><span>Server</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M15 6L9 12L15 18"></path></svg><span>Ask Quantlay</span></div><div class="msg">Routed to the skill on the card; every step streams back.</div></td>
+</tr>
+<tr>
+<td class="st">working</td>
+<td><div class="who"><span>Ask Quantlay</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M15 6L9 12L15 18"></path></svg><span>Research team</span></div><div class="msg">Reads the week’s tensors through a read-only view of the paths.</div></td>
+</tr>
+<tr>
+<td class="st">working</td>
+<td><div class="who"><span>Law gate</span></div><div class="msg">Only registered knobs change. No price, no odds.</div></td>
+</tr>
+<tr class="done">
+<td class="st" style="color:#14201a">completed</td>
+<td><div class="who"><span>Server</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="M15 6L9 12L15 18"></path></svg><span>Quantlay</span></div><div class="msg">The answer, streamed to the fan.</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</details>
+</article>
+<article id="note-4" aria-labelledby="n4-title">
+<details class="fold">
+<summary><h3 id="n4-title" class="h3">Note 4. Sandboxes and policy</h3><span class="fold-gist">Seven guarantees make running code and tools on a real cluster safe, each with how it is enforced.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n4">Ask about this</button></div>
+<div class="spread">
+<div>
+<p style="margin:12px 0 0;max-width:460px">Agents run code and call tools on a real cluster. These are the guarantees that make that safe, and how each one is enforced.</p>
+</div>
+<div class="sheet scroll att">
+<table class="tbl kt" aria-labelledby="n4-title">
+<thead>
+<tr><th scope="col">Guarantee</th><th scope="col">How</th></tr>
+</thead>
+<tbody>
+<tr><td class="k" style="min-width:180px">Nothing leaves without permission</td><td>Default-deny egress, a scoped Role and a quota. Only the harness’s own servers reach a sandbox.</td></tr>
+<tr><td class="k">Runaway work stops</td><td>CPU, memory and disk caps in the template, and 32 KiB of output per command. A sandbox over a cap is stopped, never grown.</td></tr>
+<tr><td class="k">A retry never runs twice</td><td>Each command is recorded against its tool call. A command cut off mid-run is reported on the retry, never repeated.</td></tr>
+<tr><td class="k">Policy decides every run and tool call</td><td>The Agent Protocol server evaluates a Cedar policy, kept in the infra repo, on every run and tool call; a tool call is judged by tool, arguments, effect and egress. It allows by default: a forbid rule denies (the model is told which rule), and a rule tagged ask pauses. Anonymous callers can’t run an agent.</td></tr>
+<tr><td class="k">A person decides where policy says so</td><td>An ask pauses the run once per turn. A person approves, edits, rejects or answers it, and the policy also decides who may answer.</td></tr>
+<tr><td class="k">Changes are approved once</td><td>A mutating tool runs only inside a change a person approved, for up to eight hours.</td></tr>
+<tr><td class="k">Failures retry, skip or go back to the model</td><td>Read-only tools retry twice and mutating ones never. A model endpoint that fails three times is skipped for five minutes, and a tool’s error goes back to the model.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details>
+</article>
+<article id="note-5" aria-labelledby="n5-title">
+<details class="fold">
+<summary><h3 id="n5-title" class="h3">Note 5. Storage by path</h3><span class="fold-gist">One backend checks each file operation once, then routes it by path: sandboxes, Postgres, pgvector, tensors, the work board or Axis.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n5">Ask about this</button></div>
+<p style="margin:12px 0 0;max-width:640px"><code>HarnessBackend</code> extends Deep Agents’ CompositeBackend. It checks each operation once, for path, the mount’s rights and size, then routes it by path: to Deep Agents’ own backends, or to the harness’s board, vector, tensor and Axis backends.</p>
+<p style="margin:12px 0 0;max-width:640px">Underneath is one contract: nine operations, each with an async twin. A sandbox adds a tenth, execute.</p>
+<div style="margin-top:32px"><StorageByPath /></div>
+<details class="tview">
+<summary>Table view<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d={chevron}></path></svg></summary>
+<div class="sheet scroll att">
+<table class="tbl kt" aria-labelledby="n5-title">
+<thead>
+<tr><th scope="col">Path</th><th scope="col">Backend</th><th scope="col">Access</th></tr>
+</thead>
+<tbody>
+<tr><td class="k"><code>/</code>, the default</td><td data-label="Backend">The team’s sandbox pod, or the thread’s LangGraph state</td><td data-label="Access">Read and write; the only place files are deleted</td></tr>
+<tr><td class="k"><code>/memories/user/</code>, <code>/agent/</code>, <code>/team/</code></td><td data-label="Backend">PostgresStore</td><td data-label="Access">Read and write, across threads</td></tr>
+<tr><td class="k"><code>/policies/</code>, <code>/skills/org/</code>, <code>/memories/project/</code>, <code>/traces/</code>, <code>/issues/</code></td><td data-label="Backend">PostgresStore, kept by operators</td><td data-label="Access">Read-only to agents</td></tr>
+<tr><td class="k"><code>/skills/learned/</code></td><td data-label="Backend">PostgresStore</td><td data-label="Access">Read and write: playbooks an agent learns are kept</td></tr>
+<tr><td class="k"><code>/knowledge/</code>, <code>/library/</code></td><td data-label="Backend">pgvector, embedded by Nemotron and searched by meaning</td><td data-label="Access">Knowledge read and write; libraries read-only</td></tr>
+<tr><td class="k"><code>/tensors/</code></td><td data-label="Backend">TensorStore, zarr v3</td><td data-label="Access">Read-only, with read and scan caps</td></tr>
+<tr><td class="k"><code>/board/</code></td><td data-label="Backend">Postgres work schema</td><td data-label="Access">Edits become board intents, read live by the Estate console</td></tr>
+<tr><td class="k"><code>/axis/</code></td><td data-label="Backend">Axis Learning’s API</td><td data-label="Access">Read-only, and only for a run acting for that household</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+</details>
+</article>
+<article id="note-6" aria-labelledby="n6-title">
+<details class="fold">
+<summary><h3 id="n6-title" class="h3">Note 6. Tested, traced, shipped</h3><span class="fold-gist">Nothing reaches the cluster by hand: tests gate the build, traces feed a tuning loop, and Flux applies what Git says.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n6">Ask about this</button></div>
+<div class="spread">
+<div>
+<p style="margin:12px 0 0;max-width:460px">Nothing reaches the cluster by hand. Tests gate the build, traces feed a tuning loop and fine-tuning, and Flux applies what Git says.</p>
+</div>
+<div class="sheet scroll att">
+<table class="tbl kt" aria-labelledby="n6-title">
+<thead>
+<tr><th scope="col">Stage</th><th scope="col">What runs</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">Unit tests</td><td>Every mount’s policy holds through the composite.</td></tr>
+<tr><td class="k">Contract tests</td><td>Every response validates against <code>openapi.json</code>.</td></tr>
+<tr><td class="k">Traces</td><td>Every run’s trace is kept in Langfuse, with its model and tool calls. A tuning loop turns failures into issues, and an agent drafts each fix as a pull request with a regression test. A person reviews it; the loop never merges.</td></tr>
+<tr><td class="k">Evals</td><td>Sixty questions about these notes, asked of Ask before and after it searched them first (October 2026, two runs each, one rubric): right answers went from 18–21 to 51–53, and one-document questions from 2–4 to all 30. Questions it should decline stayed at 13–14 of 14. “What changed” questions are still weak, at 2–5 of 9. Those sixty shaped the change, so they are a dev set; 51 new questions it has never seen are held out for the next measurement. The December comparison of Claude Haiku 5.5 with a local model, and what each stage below has measured so far, are under <a href="#evals">How I measure the agent</a>.</td></tr>
+{evidence.note6.map((s) => (
+<tr><td class="k">{s.stage}</td><td>{s.runs}.<span class="sub"><span class="tag">{s.state === "partial" ? "Partly running" : "Not running yet"}</span> {stageNote(s.stage, s.state, s.waiting_on)}{s.state === "partial" ? <> <a href="#evals">See the numbers</a>, or the file they come from, <a href="/evidence.json">evidence.json</a>.</> : null}</span></td></tr>
+))}
+<tr><td class="k">Fine-tuning</td><td>NeMo Gym runs LoRA fine-tuning in a night window on one of the DGX Sparks, from curated, versioned sets in the data lake, with held-out evals. Traces join the sets as they reach the lake; until then, public stand-ins. Adapters go back to the lake.</td></tr>
+<tr><td class="k">Rollout</td><td>CI builds the image, promotion commits its digest, Flux applies it. Replicas are replaced one at a time, each with 35 seconds to finish.</td></tr>
+<tr><td class="k">End to end</td><td>An approval asked and answered through the SDK, on live traffic.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</details>
+</article>
+<article id="note-7" aria-labelledby="n7-title">
+<details class="fold">
+<summary><h3 id="n7-title" class="h3">Note 7. Decisions and trade-offs</h3><span class="fold-gist">Five choices shape the harness. Each has a cost, and the table says how I pay it.</span><span class="fold-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d={chevron}></path></svg></span></summary>
+<div class="fold-bd">
+<div class="nhead"><button class="askthis" type="button" data-ask="n7">Ask about this</button></div>
+<p style="margin:12px 0 0;max-width:640px">Five choices shape the harness. Each costs something; the last column says how I pay for it.</p>
+<div class="sheet scroll" style="margin-top:24px">
+<table class="tbl dt" aria-labelledby="n7-title">
+<thead>
+<tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">What it costs</th><th scope="col">How I handle it</th></tr>
+</thead>
+<tbody>
+<tr class="att">
+<td class="k" style="min-width:170px">One Agent Protocol server for every platform</td>
+<td data-label="Why">Threads, runs and streams work the same everywhere, and a new platform starts with all of it.</td>
+<td data-label="What it costs">Every run passes through it, so it has to keep up with the busiest platform.</td>
+<td data-label="How I handle it">It runs as a microservice that scales out and in with demand. Rollouts replace one replica at a time, each with 35 seconds to finish, and a command cut off mid-run is reported, never repeated.</td>
+</tr>
+<tr class="att">
+<td class="k">Extend Deep Agents, don’t wrap it</td>
+<td data-label="Why">Each rule lives in a subclass of the SDK’s own class, so it plugs in where the SDK expects it and infra can own it.</td>
+<td data-label="What it costs">The harness follows Deep Agents’ and LangChain’s contracts as they change.</td>
+<td data-label="How I handle it">The SDK versions are pinned, every custom backend keeps the same contract, and unit tests prove every mount’s policy through the composite.</td>
+</tr>
+<tr class="att">
+<td class="k">Policy on every tool call</td>
+<td data-label="Why">Agents take actions, and written rules decide which ones they may take.</td>
+<td data-label="What it costs">A check on every call, and pauses when a person must answer.</td>
+<td data-label="How I handle it">Tools carry their effect, so read-only calls pass and retry freely; interrupt_on asks only where the rules say.</td>
+</tr>
+<tr class="att">
+<td class="k">Stop sandboxes, never grow them</td>
+<td data-label="Why">One runaway attempt can’t take the cluster.</td>
+<td data-label="What it costs">Some attempts fail at the cap.</td>
+<td data-label="How I handle it">Sandboxes come from a warm pool, and the error goes back to the model to try differently.</td>
+</tr>
+<tr class="att">
+<td class="k">Read decisions from log probabilities</td>
+<td data-label="Why">A decision is a pick from known options, so there is no text to generate. One token’s log probabilities give the answer and how sure the model is, with nothing to parse.</td>
+<td data-label="What it costs">It needs a server that returns log probabilities, as vLLM does, and its confidence floors are calibrated for each question.</td>
+<td data-label="How I handle it">Below the floors nothing is committed: a platform call returns empty with its reading attached. A tool chosen this way still passes the policy.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+</article>
+</div>
+<p class="foot" style="margin:16px 0 0">The numbers behind Note 6 are in <a href="#evals">How I measure the agent</a>.</p>
+</div>
+</section>

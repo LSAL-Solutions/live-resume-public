@@ -1,0 +1,239 @@
+/* The Quantlay model chapter (#model): components/landing/ModelChapter.astro. New to this page, so not the design's: it has no
+   frame in Main.dc.html. It is drawn in landing.css's own tokens (the ledger palette, Archivo for labels and controls, Source
+   Serif 4 for running text, 6px controls, 8px panels, the 44px touch target and the green focus ring), and in the idiom of
+   Note 1's figure: white boxes on the page ground, a chevron between layers. The spec for the chapter drew it in Editorial
+   Cobalt (cobalt, DM Serif Display, DM Sans, 8px boxes); where that differs from this page, this page wins. The one accent is
+   the ledger green, on one idea per view.
+
+   Its own values keep to a few scales: spacing 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96px; type 12/16, 14/20, 16/24,
+   18/28, 20/28, 24/32, 30/36, 36/40, 48/48; radii 2, 4, 6, 8, 12, 16px.
+
+   Motion tells one story: the model computes top to bottom, so the chapter assembles top to bottom. The title's words rise,
+   a view's tiers and connectors enter in compute order (--i), the tagline lights word by word with the scroll, the bars grow
+   from zero. It uses the page's own easings (--ease-out, --ease-drawer) and the `enter` look of landing.css (opacity, 12px up,
+   4px blur). Everything that hides or mutes something is behind a class the script adds (.mdl-armed, .is-live), and only to a
+   part still below the fold when it starts, so without script, with reduced motion or without IntersectionObserver the whole
+   chapter shows at full ink, and a visitor who arrives at #model sees no flash. */
+
+/* The diagram and its detail stay clear of the floating "Ask my agent" button, which is fixed 16px from the right edge and
+   about 170px wide: at 1280px and 1440px the column ends well before it. */
+.mdl-col{max-width:960px}
+.mdl-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* The title is drawn word by word (aria-hidden); the heading's own name is the unsplit copy beside it. Each word sits in a
+   clipped line of its own, with 4px under it so a descender is not cut, taken back by the margin so the line is as tall as
+   an unsplit one. A word waits 110% down, so not even the top of a capital shows in the 4px. */
+.mdl-h2{position:relative}
+.mdl-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:4px;margin-bottom:-4px}
+.mdl-wi{display:inline-block}
+
+/* The switcher: four segments on a wide screen, a native select on a phone. The selected segment is a sliding indicator once
+   script has placed it (.has-ind); until then, and without script, the selected tab carries the fill and outline itself. */
+.mdl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:40px}
+.mdl-tabs{position:relative;display:none;gap:2px;padding:2px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-control)}
+.mdl-tab{position:relative;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid transparent;border-radius:4px;background:transparent;color:var(--ink);font:500 14px/20px var(--font-grotesk);cursor:pointer}
+.mdl-tab[aria-selected="true"]{background:var(--tint);border-color:var(--ink)}
+/* 4px = the tablist's 6px corner less its 2px gap. The tabs come after it in the tablist and sit above it. */
+.mdl-ind{display:none;position:absolute;top:2px;bottom:2px;left:0;width:var(--ind-w,0px);box-sizing:border-box;border:1px solid var(--ink);border-radius:4px;background:var(--tint);pointer-events:none;transform:translateX(var(--ind-x,0px));transition:transform 400ms var(--ease-drawer),width 400ms var(--ease-drawer)}
+.mdl-tabs.has-ind .mdl-ind{display:block}
+.mdl-tabs.has-ind .mdl-tab[aria-selected="true"]{background:transparent;border-color:transparent}
+.mdl-tabs.is-snap .mdl-ind{transition:none}
+.mdl-select{flex:1 1 220px;max-width:360px;min-height:44px;padding:0 12px;box-sizing:border-box;border:1px solid var(--slate);border-radius:var(--radius-control);background:var(--sheet);color:var(--ink);font:400 16px/24px var(--font-serif)}
+.mdl-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;box-sizing:border-box;border:1px solid rgba(20,32,26,0.55);border-radius:4px;color:var(--ink);font:500 14px/20px var(--font-grotesk)}
+.mdl-chip[hidden]{display:none}
+@media (min-width:640px){.mdl-tabs{display:inline-flex}.mdl-select{display:none}}
+
+/* A view. Only the active one shows; a switch assembles it again, faster (see "Motion" below). */
+.mdl-panel{margin-top:32px}
+.mdl-panel:not(.is-active){display:none}
+.mdl-viewname{margin:0 0 4px}
+.mdl-js .mdl-viewname{display:none}
+.mdl-title{margin:0;font-family:var(--font-grotesk);font-weight:700;font-size:1.25rem;line-height:1.75rem;letter-spacing:-0.01em;color:var(--ink);text-wrap:balance}
+.mdl-hint{margin:4px 0 0}
+.mdl-stage{display:flex;flex-direction:column;margin-top:24px}
+.mdl-foot{margin:12px 0 0}
+
+/* The boxes: white on the page ground, a 1px ink outline at about 3.7:1 against both, 6px corners. A dashed outline marks
+   what is in progress, so the state shows in the picture and never by colour alone. A 2px border takes 1px off the padding
+   so nothing shifts when a box is selected. */
+.mdl-node{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:44px;margin:0;padding:12px 16px;box-sizing:border-box;border:1px solid rgba(20,32,26,0.55);border-radius:var(--radius-control);background:var(--sheet);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:opacity 200ms var(--ease-out),border-color 200ms var(--ease-out),transform 150ms var(--ease-out)}
+.mdl-node:active{transform:scale(0.98)}
+.mdl-node[data-state="in-progress"]{border-style:dashed}
+.mdl-node > b,.mdl-side > b{display:block;font-family:var(--font-grotesk);font-weight:700;font-size:1rem;line-height:1.5rem;text-wrap:balance}
+.mdl-node > span,.mdl-side > span{display:block;font-family:var(--font-grotesk);font-weight:500;font-size:0.875rem;line-height:1.25rem;color:var(--slate)}
+.mdl-node[aria-expanded="true"]{padding:11px 15px;border:2px solid var(--ink)}
+.mdl-node[data-state="in-progress"][aria-expanded="true"]{border-style:dashed}
+/* The one accent in the model map: the idea the eye should land on. */
+.mdl-node[data-accent]{padding:11px 15px;border:2px solid var(--ledger);background:var(--tint)}
+.mdl-node[data-accent][aria-expanded="true"]{border-color:var(--ink)}
+.mdl-block.is-group{padding:12px;border:1px solid var(--rule);border-radius:var(--radius-panel);background:rgba(20,32,26,0.035)}
+.mdl-group-label{margin:0 0 8px;font-family:var(--font-grotesk);font-weight:500;font-size:0.75rem;line-height:1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate)}
+.mdl-tier{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:8px}
+.mdl-tier.is-center{max-width:62%;margin-inline:auto}
+.mdl-arrow{color:var(--slate);transition:opacity 200ms var(--ease-out)}
+.mdl-arrow-up{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;align-items:center;padding:4px 0}
+.mdl-up{grid-column:var(--col);justify-self:center}
+.mdl-up-label{grid-column:var(--next) / -1;font-family:var(--font-grotesk);font-weight:500;font-size:0.875rem;line-height:1.25rem}
+
+/* Unit matchups: offense on the left, defense on the right, told apart by position and a heading over each column. The
+   selected pair takes the accent. */
+.mdl-pairs{display:flex;flex-direction:column;gap:8px}
+.mdl-cols,.mdl-pair{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:center}
+.mdl-cols{padding:0 16px;font-family:var(--font-grotesk);font-weight:500;font-size:0.75rem;line-height:1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--slate)}
+.mdl-side{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mdl-node .mdl-vs{text-align:center;font-family:var(--font-grotesk);font-weight:700;font-size:1.125rem;line-height:1.75rem;color:var(--slate)}
+.mdl-pair[aria-expanded="true"]{border-color:var(--ledger);background:var(--tint)}
+
+/* Hover and focus: the box and the connectors beside it go to full ink and the rest drop to 40%, over 200ms. Under a fine
+   pointer the hovered box's outline also goes to full ink. */
+.mdl-stage:has(.mdl-node:focus-visible) .mdl-node:not(:focus-visible),
+.mdl-stage:has(.mdl-node:focus-visible) .mdl-arrow{opacity:0.4}
+.mdl-stage:has(.mdl-node:focus-visible) .mdl-block:has(.mdl-node:focus-visible) + .mdl-arrow,
+.mdl-stage:has(.mdl-node:focus-visible) .mdl-arrow:has(+ .mdl-block .mdl-node:focus-visible){opacity:1}
+@media (hover:hover) and (pointer:fine){
+.mdl-stage:has(.mdl-node:hover) .mdl-node:not(:hover),
+.mdl-stage:has(.mdl-node:hover) .mdl-arrow{opacity:0.4}
+.mdl-stage:has(.mdl-node:hover) .mdl-block:has(.mdl-node:hover) + .mdl-arrow,
+.mdl-stage:has(.mdl-node:hover) .mdl-arrow:has(+ .mdl-block .mdl-node:hover){opacity:1}
+.mdl-stage .mdl-node:hover{border-color:var(--ink)}
+}
+
+/* The detail: a strip directly under the diagram, one open at a time. Not a side panel. It opens with a short rise. */
+.mdl-details{margin-top:16px}
+.mdl-detail{display:none;scroll-margin-bottom:96px;padding:16px 24px 24px;box-sizing:border-box;background:var(--sheet);border:1px solid rgba(20,32,26,0.55);border-radius:var(--radius-panel)}
+.mdl-detail.is-open{display:block}
+.mdl-detail:focus{outline:none}
+.mdl-detail:focus-visible{box-shadow:var(--focus-ring)}
+.mdl-detail p{margin:8px 0 0;max-width:640px}
+.mdl-detail .askthis{margin-top:16px}
+.mdl-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mdl-detail-title{margin:0;font-family:var(--font-grotesk);font-weight:700;font-size:1.125rem;line-height:1.75rem;letter-spacing:-0.01em}
+.mdl-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px -12px -8px 0;border:0;border-radius:var(--radius-control);background:transparent;color:var(--ink);cursor:pointer}
+
+/* The tagline, between the views and the results: two sentences that say how the model computes. Its words are drawn one by
+   one (aria-hidden) beside the unsplit sentence for a screen reader. With script, they start at 30% ink and go to full ink in
+   reading order as the visitor scrolls past (see "Motion"); without it, they are at full ink. */
+.mdl-tag{margin-top:80px}
+.mdl-tagline{position:relative;max-width:680px;margin:0;font-family:var(--font-grotesk);font-weight:700;font-size:1.875rem;line-height:2.25rem;letter-spacing:-0.02em;color:var(--ink)}
+.mdl-tline{display:block;text-wrap:balance}
+@media (min-width:480px){.mdl-tagline{font-size:2.25rem;line-height:2.5rem}}
+@media (min-width:768px){.mdl-tagline{font-size:3rem;line-height:3rem}}
+
+/* The results chart: bars from zero, grey except the graph network's, each value at the bar's end, no gridlines. */
+.mdl-chart{margin:80px 0 0;padding:0}
+.mdl-sub{margin:4px 0 0;max-width:640px}
+.mdl-rows{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px}
+.mdl-row{display:grid;grid-template-columns:minmax(180px,280px) minmax(0,1fr);align-items:center;gap:16px}
+.mdl-label{text-align:right;font-family:var(--font-grotesk);font-weight:500;font-size:0.875rem;line-height:1.25rem;color:var(--slate)}
+.mdl-row[data-accent] .mdl-label{font-weight:700;color:var(--ink)}
+.mdl-track{display:flex;align-items:center;gap:8px;min-width:0}
+.mdl-fill{flex:none;width:calc((100% - 56px) * var(--share) / 100);height:24px;border-radius:4px;background:#c3ccc2;transform-origin:left center}
+.mdl-row[data-accent] .mdl-fill{background:var(--ledger)}
+.mdl-val{flex:none;width:48px;font-family:var(--font-grotesk);font-weight:700;font-size:0.875rem;line-height:1.25rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.mdl-take{margin:24px 0 0;max-width:640px}
+.mdl-chart figcaption{margin:8px 0 0}
+
+/* Four proof cards, two by two. "How to check" sits in a well of its own, a step down from the card. */
+.mdl-work{margin-top:64px}
+.mdl-proof{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.mdl-card{display:flex;flex-direction:column;gap:8px;padding:24px;box-sizing:border-box;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-panel)}
+.mdl-card-name{font-family:var(--font-grotesk);font-weight:700;font-size:1.125rem;line-height:1.75rem;letter-spacing:-0.01em}
+.mdl-card-claim{margin:0}
+.mdl-card-num{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.mdl-card-num b{font-family:var(--font-grotesk);font-weight:700;font-size:3rem;line-height:1;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.mdl-card-num span{font-family:var(--font-grotesk);font-weight:500;font-size:0.875rem;line-height:1.25rem;color:var(--slate)}
+.mdl-card-check{margin:auto 0 0;padding:12px 16px;background:var(--page);border-radius:4px}
+.mdl-card-check .cap{display:block}
+.mdl-card-check code{display:block;margin-top:2px;font-size:0.875rem;line-height:1.25rem;overflow-wrap:anywhere}
+
+/* The bridge: the line that sets up the replay, two invitations, and the replay clip, still until it is played. */
+.mdl-bridge{margin-top:64px}
+.mdl-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mdl-clip{margin:32px 0 0;padding:0}
+.mdl-clip video{display:block;width:100%;height:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius-panel)}
+.mdl-clip figcaption{margin:8px 0 0;max-width:640px}
+
+@media (min-width:720px){.mdl-proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* A phone: each view reads top to bottom, one box to a row (two for the four outcome models), and the chart's labels sit over
+   their bars. The pairs keep their three columns, so each row still reads "Protection ↔ Pass rush". */
+@media (max-width:639px){
+.mdl-tier{grid-template-columns:minmax(0,1fr)}
+.mdl-tier[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mdl-tier.is-center{max-width:none}
+.mdl-arrow-up{grid-template-columns:auto auto;justify-content:center}
+.mdl-up{grid-column:1}
+.mdl-up-label{grid-column:2}
+.mdl-row{grid-template-columns:minmax(0,1fr);gap:4px}
+.mdl-label{text-align:left}
+}
+@media (max-width:479px){
+.mdl-actions > *{flex:1 1 100%}
+}
+
+/* Motion. The keyframes are here for any motion preference; the rules that use them are not. */
+@keyframes mdlEnter{from{opacity:0;filter:blur(4px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+@keyframes mdlRise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes mdlDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mdlGrow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mdlFade{from{opacity:0}to{opacity:1}}
+@keyframes mdlPop{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:none}}
+@keyframes mdlOpen{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* The script adds .mdl-armed to a part that is still below the fold when it starts (so a visitor who arrives at #model sees
+   no flash), and .is-in when the part is first seen; the animations then run from the hidden state (fill "backwards": once
+   they end, the part's own styles apply again, so the hover dimming still works). On a view switch the incoming stage gets
+   .is-in again with .is-quick: the same assembly, faster. Under reduced motion none of it applies. */
+@media (prefers-reduced-motion:no-preference){
+
+/* The title: each word rises out of its line (600ms, 50ms apart), then the kicker, Ask button and dek follow. */
+.mdl-head.mdl-armed:not(.is-in) .mdl-wi{transform:translateY(110%)}
+.mdl-head.mdl-armed:not(.is-in) .mdl-follow{opacity:0}
+.mdl-head.is-in .mdl-wi{animation:mdlRise 600ms var(--ease-out) calc(var(--w) * 50ms) backwards}
+.mdl-head.is-in .mdl-follow{animation:mdlEnter 500ms var(--ease-out) calc(350ms + var(--f) * 80ms) backwards}
+
+/* A view assembles in compute order: tiers and connectors one after the other (500ms, 90ms apart; a switch: 320ms, 40ms).
+   The chevrons draw in; the dashed return arrow only fades with its connector. */
+.mdl-stage.mdl-armed:not(.is-in) > *{opacity:0}
+.mdl-stage.is-in > *{animation:mdlEnter 500ms var(--ease-out) calc(var(--i) * 90ms) backwards}
+.mdl-stage.is-in .down path{stroke-dasharray:1 2;animation:mdlDraw 400ms var(--ease-out) calc(var(--i) * 90ms + 100ms) backwards}
+.mdl-stage.is-in.is-quick > *{animation-duration:320ms;animation-delay:calc(var(--i) * 40ms)}
+.mdl-stage.is-in.is-quick .down path{animation-duration:240ms;animation-delay:calc(var(--i) * 40ms + 60ms)}
+
+/* The status chip pops when its words change. */
+.mdl-chip.is-pop{animation:mdlPop 200ms var(--ease-out) backwards}
+
+/* The detail strip rises as it opens. */
+.mdl-detail.is-open{animation:mdlOpen 300ms var(--ease-out) backwards}
+
+/* The tagline: words at 30% ink, lit one at a time by the scroll. .is-ready turns the colour change on after the first
+   paint, so a tagline already part-lit when the page opens does not fade in. */
+.mdl-tagline.is-live .mdl-tw{color:rgba(20,32,26,0.3)}
+.mdl-tagline.is-live .mdl-tw.is-lit{color:var(--ink)}
+.mdl-tagline.is-live.is-ready .mdl-tw{transition:color 500ms var(--ease-drawer)}
+
+/* The bars grow from zero, a row after the one above (900ms, 70ms apart); each value fades in 400ms after its bar starts. */
+.mdl-chart.mdl-armed:not(.is-in) .mdl-fill{transform:scaleX(0)}
+.mdl-chart.mdl-armed:not(.is-in) .mdl-val{opacity:0}
+.mdl-chart.is-in .mdl-fill{animation:mdlGrow 900ms var(--ease-drawer) calc(var(--r) * 70ms) backwards}
+.mdl-chart.is-in .mdl-val{animation:mdlFade 300ms var(--ease-out) calc(var(--r) * 70ms + 400ms) backwards}
+
+/* The proof cards come in 80ms apart. */
+.mdl-proof.mdl-armed:not(.is-in) .mdl-card{opacity:0}
+.mdl-proof.is-in .mdl-card{animation:mdlEnter 500ms var(--ease-out) calc(var(--c) * 80ms) backwards}
+
+/* The bridge and the replay clip come in on sight. */
+[data-mdl-rv="one"].mdl-armed:not(.is-in){opacity:0}
+[data-mdl-rv="one"].is-in{animation:mdlEnter 500ms var(--ease-out) calc(var(--d, 0) * 80ms) backwards}
+}
+
+/* Reduced motion: nothing moves. The indicator still marks the selected view; it just jumps there. */
+@media (prefers-reduced-motion:reduce){
+.mdl-ind,.mdl-node,.mdl-arrow{transition:none}
+}
+
+/* A printed page never waits for a scroll: whatever has not been seen yet prints as it will look. */
+@media print{
+[data-mdl-rv].mdl-armed,[data-mdl-rv].mdl-armed *{opacity:1 !important;transform:none !important;filter:none !important;animation:none !important}
+.mdl-tagline.is-live .mdl-tw{color:var(--ink) !important}
+}

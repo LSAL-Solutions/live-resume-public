@@ -1,0 +1,17 @@
+harness: /tmp/codex-worktrees/agent_harness/ask-baseline/src/agent_harness · resume-ask memory ['project'], retrieve_first None
+arm baseline · with the model · 77 questions
+kind           n   doc admitted doc in cands ctx has ans notes have archive@3 answer ok declined >90 words
+single        46           0/46         0/46        0/46       4/46         -      4/46        -      0/46
+multi          8            0/8          0/8         0/8        2/8         -       2/8        -       0/8
+unanswerable  14              -            -           -       0/14         -     13/14    13/14      0/14
+history        9              -            -           -          -         -       1/9        -       0/9
+per question: median 15.0s, max 301.5s · 733s in all · errors 0
+results: /tmp/codex-worktrees/live_resume/ask-on-main/evals/ask-p1/results/main/baseline-run1.json
+
+regraded with the current rubric:
+arm baseline · with the model · 77 questions
+kind           n   doc admitted doc in cands ctx has ans notes have answer ok declined >90 words
+single        46           0/46         0/46        0/46       4/46      4/46        -      0/46
+multi          8            0/8          0/8         0/8        2/8       2/8        -       0/8
+unanswerable  14              -            -           -       0/14     13/14    13/14      0/14
+history        9              -            -           -          -       1/9        -       0/9

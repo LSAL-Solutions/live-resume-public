@@ -1,0 +1,33 @@
+/* The résumé menu (components/ResumeMenu.astro on the landing, SiteHeader in harness-build.jsx on /build): the link the
+   header, the contact section and the footer had, now a <details> whose summary keeps that link's class, so it reads as
+   the same link with a chevron. The list is a white sheet in the landing's values (styles/landing.css): rule #d6ddd5,
+   panel radius 8px, 44px rows, Archivo 500 13px. scripts/resume-menu.ts sets data-up and data-end when it would run off
+   the screen. */
+.rmenu { position: relative; }
+.rmenu > summary { list-style: none; gap: 6px; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.rmenu > summary::-webkit-details-marker { display: none; }
+.rmenu-chev { flex: none; transition: transform 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+.rmenu-chev path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rmenu[open] > summary .rmenu-chev { transform: rotate(180deg); }
+.rmenu > summary:focus-visible { outline: none; border-radius: 3px; box-shadow: 0 0 0 2px #f4f6f3, 0 0 0 4px #1e6b3a; }
+.ink .rmenu > summary:focus-visible { box-shadow: 0 0 0 2px #14201a, 0 0 0 4px #f4f6f3; }
+
+.rmenu-panel { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; box-sizing: border-box; width: max-content; min-width: 232px; max-width: calc(100vw - 16px); margin: 0; padding: 6px; list-style: none; background: #ffffff; border: 1px solid #d6ddd5; border-radius: 8px; box-shadow: 0 12px 32px rgba(20, 32, 26, 0.12); transform-origin: top left; animation: rmenu-in 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+.rmenu-panel li { margin: 0; padding: 0; }
+.rmenu[data-end] .rmenu-panel { left: auto; right: 0; transform-origin: top right; }
+.rmenu[data-up] .rmenu-panel { top: auto; bottom: calc(100% + 4px); transform-origin: bottom left; }
+.rmenu[data-up][data-end] .rmenu-panel { transform-origin: bottom right; }
+.rmenu .rmenu-panel a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px; color: #14201a; text-decoration: none; white-space: nowrap; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 0.8125rem; line-height: 1.385; transition: background-color 150ms ease, color 150ms ease; }
+.rmenu .rmenu-panel a:focus-visible { outline: none; box-shadow: inset 0 0 0 2px #1e6b3a; }
+@media (hover: hover) and (pointer: fine) {
+  .rmenu .rmenu-panel a:hover { background: #f4f6f3; color: #1e6b3a; }
+}
+/* the /build header sits under the plots' rail; while its menu is open it comes forward */
+.hb-top:has(.rmenu[open]) { z-index: 6; }
+
+@keyframes rmenu-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes rmenu-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .rmenu-panel { animation: rmenu-fade 150ms ease; }
+  .rmenu-chev { transition: none; }
+}

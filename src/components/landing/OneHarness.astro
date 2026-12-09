@@ -1,0 +1,418 @@
+---
+// "One harness, many departments": the figure in the cases section (it replaced the design's local-to-cloud figure). Each row
+// is a repo, deployed by CI/CD as a running harness: infra's harness repo as the general harness over the shared data lake,
+// and each department's repo (its own agents, plus the harness as one pinned submodule) as that department's harness, with
+// its own data. No harness reaches into another's data directly; departments connect when they need to: over A2A, where
+// the other department's switchyard checks its policy and a fast tool model serves the answer, through an API it exposes,
+// or through the data lake. Finance runs its agents in one process, Legal as separate services, behind the same card.
+// Each harness's model gateway sends its requests to the runtime its configuration names: a shared base model with the
+// department's LoRA adapter on vLLM, a post-trained model on TensorRT-LLM, or a cloud API. A decision model reads every
+// harness's logs and metrics and switches a harness between configurations already approved in Git: here it scales
+// Support out and back in. Every harness's runs are traced, and the traces feed a fine-tuning playground (bottom left):
+// a curated dataset, a LoRA run on the shared base model, evals; an adapter that passes ships through a pull request,
+// here Finance's adapter moving to v2.
+//
+// It keeps the design's figure hooks (#lc-fig, [data-lc], .lcreplay and the .lc / .ln / .zn / .nd classes from
+// styles/landing.css). scripts/landing.ts plays it with the scroll where it can: the figure holds on screen (.hx-stick)
+// while the visitor scrolls through its track, the scroll runs the animation forward and back, and on a phone it also
+// pans the drawing across. Otherwise it plays once when it is seen, and again on Replay (run-a / run-b).
+const H = [92, 150, 92, 92]; // Finance's row is taller: it carries the connected-services strip
+const ROWS = [
+  { repo: "harness", sub: "infra: image, policy, security", zone: "General harness", data: "data lake", model: "model: cloud API" },
+  { repo: "finance", sub: "/agents · harness v2.4", zone: "Finance harness", data: "finance", model: "model: base + finance LoRA" },
+  { repo: "legal", sub: "/agents · harness v2.4", zone: "Legal harness", data: "legal", model: "model: base + legal LoRA" },
+  { repo: "support", sub: "/agents · harness v2.3", zone: "Support harness", data: "support", model: "model: post-trained", tag: "update by 1 Dec" },
+].map((r, i) => ({ ...r, i, h: H[i], y: 24 + H.slice(0, i).reduce((a, b) => a + b + 24, 0) }));
+const [general, finance, legal, support] = ROWS;
+const BOTTOM = support.y + support.h; // 522
+const S = (t: number) => `animation-delay:${t.toFixed(2)}s`;
+const strip = finance.y + 98; // the connected-services strip, inside Finance's harness
+const gap = finance.y + finance.h + 12; // the space between Finance's harness and Legal's
+const LANE = 984; // the model gateway's lane, between the harnesses and the decision model
+const BAND = BOTTOM + 26; // the model runtimes, under everything
+const BUS = BAND + 32;
+const TOP = 64; // the front door, above everything: the drawing below sits this much lower
+const CALLERS = [["platforms", "by key"], ["people", "by sign-in"], ["agents", "by run token"]];
+const ADAPTERS = ["finance", "legal", "support"];
+const TRACE = 416; // the trace lane, between CI/CD and the harnesses
+const PG_R = 392; // the fine-tuning playground's right edge (it sits under the repos, level with the runtimes)
+const STAGES = [["traces", "every run"], ["dataset", "curated"], ["LoRA run", "on the base"], ["evals", "must pass"]];
+const STEPS = [
+  { n: 1, t: "One image, one submodule.", d: "Infra owns the harness repo: the image, its policy and its security. Each department writes its own agents in its own repo and takes the harness as one pinned submodule, and CI can require the new version by a date." },
+  { n: 2, t: "A harness per department.", d: "CI/CD deploys the same image as each department’s harness, with its own agents and its own data. The image also runs as a general harness, over the shared data lake." },
+  { n: 3, t: "One front door, or one per team.", d: "One Agent Protocol server can front every department’s agents: one A2A card, each agent a skill tagged by its tenant, every caller known by a platform key, a sign-in or an agent’s run token, and a Cedar policy that turns away anonymous callers. Or each team runs its own server and card, and the teams call each other’s cards over A2A. Which one is a deployment choice." },
+  { n: 4, t: "Connected when needed.", d: "No harness reaches into another’s data directly. Departments connect when they need each other: over A2A, where the other department’s switchyard checks its policy and a fast tool model serves the answer; through an API that department exposes; or through the data lake." },
+  { n: 5, t: "One process or many services.", d: "Behind the same A2A card, a harness runs its agents in one process or as separate services. Callers can’t tell the difference." },
+  { n: 6, t: "Any runtime, by configuration.", d: "Each harness’s model gateway sends its requests to the runtime its configuration names: one base model with the department’s LoRA adapter on vLLM, a post-trained model on TensorRT-LLM, or a cloud API where policy allows. The adapters share the base model, and moving a department to another runtime is a change to its configuration." },
+  { n: 7, t: "Scaling, out and back in.", d: "A decision model reads every harness’s logs and metrics and picks a configuration already approved in Git; its scaling unit applies it, adding replicas where load rises and removing them where it falls. Nothing new ships without review." },
+  { n: 8, t: "Traces train the next adapter.", d: "Every harness’s runs are traced. In the fine-tuning playground, NeMo Gym, the traces become a curated dataset, a LoRA run trains the department’s adapter on the shared base model, and evals decide whether it is better. One that passes ships like any configuration: through a pull request, then the gateway serves it." },
+];
+const MARKS: [number, number, number, number][] = [[304, 28, 1, 0.3], [372, 128, 2, 1.4], [572, strip, 4, 4.6], [790, 128, 5, 2.3], [440, BAND, 6, 3.0], [1176, 24, 7, 6.8], [24, BAND, 8, 10.0]];
+---
+<figure id="lc-fig" style="margin:40px 0 0">
+<div class="hx-track" data-hx-track>
+<div class="hx-stick">
+<div class="hx-top"><p class="foot hx-swipe">Swipe sideways for the whole figure.</p><button class="btn2 lcreplay" type="button" data-action="replay">Replay</button></div>
+<div class="hx-scroll" data-hx-view>
+<div class="lc" data-lc style="margin-top:8px">
+<svg viewBox={`0 0 1200 ${BAND + 138 + TOP}`} role="img" aria-label="Diagram: callers, named by a platform key, a sign-in or a run token, reach one Agent Protocol server with A2A: one card, every agent a skill tagged by tenant, and a Cedar policy that turns away anonymous callers, run centrally or once per team. Below it, one harness image, deployed by CI/CD as a general harness over a shared data lake and as a harness per department, finance, legal and support, each with its own agents and its own data. Legal's agent can't reach finance's data directly; it asks finance over A2A instead, finance's switchyard checks its policy and a fast tool model serves the answer. Finance also exposes an API. Finance runs its agents in one process, legal as separate services. Each harness's model gateway reaches the runtime its configuration names: a base model with each department's LoRA adapter on vLLM, a post-trained model on TensorRT-LLM, or a cloud API. A decision model reads logs and metrics from every harness and picks an approved configuration; its scaling unit scales support out from two replicas to four while it scales general in from three to two, then both back. Every harness's runs are traced into a fine-tuning playground, which turns them into a curated dataset, trains a LoRA adapter on the shared base model and runs its evals; an adapter that passes ships through a pull request, here finance's adapter moving to v2.">
+  <!-- 3: the front door. One Agent Protocol server with A2A: central, or one per team. Callers are named
+       by a platform key, a sign-in or a run token, and Cedar turns away anonymous ones. Everything else sits TOP lower. -->
+  <g class="hx-in" style={S(1.3)}>
+    <text class="hx-col" x="24" y="14">Callers</text>
+    {CALLERS.map(([t, d], k) => (
+      <g>
+        <rect class="hx-chip" x={24 + k * 118} y="22" width="110" height="36" rx="5"></rect>
+        <text class="hx-ct" x={34 + k * 118} y="37">{t}</text>
+        <text class="hx-cs" x={34 + k * 118} y="51">{d}</text>
+      </g>
+    ))}
+  </g>
+  <path class="hx-gw" pathLength="1" d="M378 40 H440" style={S(1.5)}></path>
+  <g class="hx-in" style={S(1.6)}>
+    <rect class="hx-door" x="440" y="12" width="520" height="46" rx="8"></rect>
+    <text class="hx-z" x="456" y="31">Agent Protocol server, with A2A</text>
+    <text class="hx-s2" x="456" y="48">one card, every agent a skill tagged by tenant</text>
+    <rect class="hx-mtag" x="790" y="17" width="156" height="17" rx="3"></rect>
+    <text class="hx-mtagt" x="800" y="29.5">central</text>
+    <rect class="hx-ghost" x="790" y="37" width="156" height="17" rx="3"></rect>
+    <text class="hx-mtagt" x="800" y="49.5">or one per team</text>
+  </g>
+  <line class="hx-wire hx-in" x1="960" y1="35" x2="1004" y2="35" style={S(1.8)}></line>
+  <g class="hx-in" style={S(1.8)}>
+    <rect class="hx-chip" x="1004" y="17" width="172" height="36" rx="5"></rect>
+    <text class="hx-ct" x="1016" y="32">Cedar</text>
+    <text class="hx-cs" x="1016" y="46">named callers only</text>
+  </g>
+  <g class="hx-mark hx-in" style={S(1.7)}><circle cx="440" cy="12" r="12"></circle><text x="440" y="16.5">3</text></g>
+
+  <g transform={`translate(0 ${TOP})`}>
+  <text class="hx-col" x="24" y="14">Repos</text>
+  <text class="hx-col" x="380" y="14">CI/CD</text>
+  <text class="hx-col" x="440" y="14">Harnesses, on any cluster or cloud</text>
+
+  <line class="gate" x1="372" y1="20" x2="372" y2={BOTTOM + 6}></line>
+  {ROWS.map((r) => <path class="ln" pathLength="1" d={`M304 ${r.y + 46} C340 ${r.y + 46} 404 ${r.y + 46} 440 ${r.y + 46}`} style={S(0.7 + r.i * 0.08)}></path>)}
+
+  <!-- 1: the repos; the harness reaches each department's repo as one pinned submodule -->
+  <g class="hx-in" style={S(0)}>
+    {ROWS.map((r) => (
+      <g>
+        <rect class="lnode" x="24" y={r.y + 4} width="280" height="84" rx="6"></rect>
+        <text class="hx-t" x="44" y={r.y + (r.i ? 38 : 34)}>{r.repo}</text>
+        <text class="hx-s" x="44" y={r.y + (r.i ? 64 : 56)}>{r.sub}</text>
+        {r.tag && <g><rect class="hx-tag" x="150" y={r.y + 18} width="104" height="24" rx="3"></rect><text class="hx-tagt" x="160" y={r.y + 35}>{r.tag}</text></g>}
+      </g>
+    ))}
+    <rect class="wg" x="44" y={general.y + 68} width="12" height="12" rx="2"></rect>
+    <text class="hx-s" x="62" y={general.y + 79}>image v2.4</text>
+  </g>
+  <path class="hx-subm hx-in" d={`M278 ${general.y + 88} V${support.y + 30}`} style={S(0.4)}></path>
+  {ROWS.slice(1).map((r) => <rect class="wl hx-pin hx-in" x="266" y={r.y + 30} width="24" height="24" rx="3" style={S(0.5 + r.i * 0.06)}></rect>)}
+
+  <!-- 2: a harness per department, each with its own data; the general one over the data lake -->
+  {ROWS.map((r) => (
+    <g>
+      <rect class="zn" x="440" y={r.y} width="520" height={r.h} rx="8"></rect>
+      <text class="hx-z hx-in" x="456" y={r.y + 22} style={S(1.5 + r.i * 0.08)}>{r.zone}</text>
+      <rect class="nd gp" x="456" y={r.y + 32} width="92" height="46" rx="5" style={S(1.8 + r.i * 0.08)}></rect>
+      <text class="hx-on hx-in" x="467" y={r.y + 60} style={S(1.9 + r.i * 0.08)}>AP server</text>
+      <line class="hx-wire hx-in" x1="548" y1={r.y + 55} x2="572" y2={r.y + 55} style={S(2.0 + r.i * 0.08)}></line>
+      <line class="hx-wire hx-in" x1="846" y1={r.y + 55} x2="870" y2={r.y + 55} style={S(2.4 + r.i * 0.08)}></line>
+      <g class="hx-in" style={S(2.4 + r.i * 0.08)}>
+        <path class="hx-db" d={`M870 ${r.y + 34} v36 a32 7 0 0 0 64 0 v-36`}></path>
+        <ellipse class="hx-db" cx="902" cy={r.y + 34} rx="32" ry="7"></ellipse>
+        <text class="hx-dbt" x="902" y={r.y + 62}>{r.data}</text>
+      </g>
+    </g>
+  ))}
+
+  <!-- 4: the agents. General: shared. Finance: one process. Legal: separate services. Support: replicas, room to scale. -->
+  {[0, 1, 2].map((k) => <rect class="nd np" x={572 + k * 48} y={general.y + 34} width="40" height="40" rx="4" style={S(2.1 + k * 0.05)}></rect>)}
+  <text class="hx-s hx-in" x="718" y={general.y + 60} style={S(2.3)}>shared agents</text>
+
+  <rect class="hx-proc hx-in" x="572" y={finance.y + 30} width="196" height="50" rx="6" style={S(2.2)}></rect>
+  {[0, 1, 2].map((k) => <rect class="wl hx-in" x={586 + k * 30} y={finance.y + 44} width="22" height="22" rx="3" style={S(2.3 + k * 0.05)}></rect>)}
+  <text class="hx-s hx-in" x="684" y={finance.y + 60} style={S(2.4)}>one process</text>
+
+  {[0, 1, 2].map((k) => (
+    <g>
+      <rect class="nd np" x={572 + k * 60} y={legal.y + 32} width="52" height="46" rx="4" style={S(2.2 + k * 0.06)}></rect>
+      <rect class="wl hx-in" x={589 + k * 60} y={legal.y + 46} width="18" height="18" rx="3" style={S(2.3 + k * 0.06)}></rect>
+    </g>
+  ))}
+  <text class="hx-s hx-in" x="754" y={legal.y + 60} style={S(2.5)}>three services</text>
+
+  {[0, 1].map((k) => <rect class="nd np" x={572 + k * 48} y={support.y + 32} width="40" height="46" rx="4" style={S(2.3 + k * 0.05)}></rect>)}
+  {[2, 3].map((k) => <rect class="hx-ghost hx-in" x={572 + k * 48} y={support.y + 32} width="40" height="46" rx="4" style={S(2.4)}></rect>)}
+  <text class="hx-s hx-in" x="766" y={support.y + 60} style={S(2.5)}>replicas</text>
+
+  <!-- 5: each harness's model, by configuration; its gateway's lane down to the runtimes -->
+  {ROWS.map((r) => (
+    <g class="hx-in" style={S(2.8 + r.i * 0.08)}>
+      <rect class="hx-mtag" x="772" y={r.y + 5} width="172" height="18" rx="3"></rect>
+      <text class="hx-mtagt" x="782" y={r.y + 18}>{r.model}</text>
+    </g>
+  ))}
+  {ROWS.map((r) => <path class="hx-gw" pathLength="1" d={`M944 ${r.y + 14} H${LANE}`} style={S(3.0 + r.i * 0.05)}></path>)}
+  <path class="hx-gw" pathLength="1" d={`M${LANE} ${general.y + 14} V${BUS}`} style={S(3.1)}></path>
+  <text class="hx-gwt hx-in" x={LANE + 6} y={BAND - 8} style={S(3.2)}>model gateway</text>
+  <g class="hx-in" style={S(3.3)}>
+    <rect class="zn hx-band" x="440" y={BAND} width="736" height="112" rx="8"></rect>
+    <text class="hx-z" x="456" y={BAND + 24}>Model runtimes</text>
+    <text class="hx-s2" x="456" y={BAND + 40}>picked per harness, by its configuration</text>
+    <path class="hx-wire" d={`M700 ${BUS} H1076 M700 ${BUS} V${BAND + 48} M884 ${BUS} V${BAND + 48} M1076 ${BUS} V${BAND + 48}`}></path>
+    <rect class="hx-rt" x="456" y={BAND + 48} width="320" height="56" rx="6"></rect>
+    <text class="hx-ct" x="470" y={BAND + 70}>vLLM</text>
+    <text class="hx-cs" x="470" y={BAND + 86}>one base model,</text>
+    <text class="hx-cs" x="470" y={BAND + 99}>many LoRA adapters</text>
+    <rect class="hx-base" x="590" y={BAND + 84} width="176" height="14" rx="3"></rect>
+    <text class="hx-baset" x="678" y={BAND + 95}>base model</text>
+    <rect class="hx-rt" x="792" y={BAND + 48} width="184" height="56" rx="6"></rect>
+    <text class="hx-ct" x="806" y={BAND + 70}>TensorRT-LLM</text>
+    <text class="hx-cs" x="806" y={BAND + 86}>a post-trained model</text>
+    <rect class="hx-rt" x="992" y={BAND + 48} width="168" height="56" rx="6"></rect>
+    <text class="hx-ct" x="1006" y={BAND + 70}>cloud API</text>
+    <text class="hx-cs" x="1006" y={BAND + 86}>where policy allows</text>
+  </g>
+  {ADAPTERS.map((a, k) => (
+    <g>
+      <rect class="nd hx-ad" x={590 + k * 60} y={BAND + 56} width="56" height="24" rx="3" style={S(3.5 + k * 0.1)}></rect>
+      {k === 0
+        ? <g class="hx-old" style={S(13.9)}><text class="hx-adt hx-in" x={618 + k * 60} y={BAND + 72} style={S(3.6 + k * 0.1)}>{a}</text></g>
+        : <text class="hx-adt hx-in" x={618 + k * 60} y={BAND + 72} style={S(3.6 + k * 0.1)}>{a}</text>}
+    </g>
+  ))}
+
+  <!-- 3: connected when needed. Finance's connected services: its switchyard, a fast tool model over its data, an API. -->
+  <g class="hx-in" style={S(2.6)}>
+    <text class="hx-s2" x="456" y={strip + 16}>connected</text>
+    <text class="hx-s2" x="456" y={strip + 30}>services</text>
+    <rect class="hx-chip" x="572" y={strip} width="130" height="40" rx="5"></rect>
+    <text class="hx-ct" x="584" y={strip + 17}>switchyard</text>
+    <text class="hx-cs" x="584" y={strip + 32}>policy check</text>
+    <line class="hx-wire" x1="702" y1={strip + 20} x2="718" y2={strip + 20}></line>
+    <rect class="hx-chip" x="718" y={strip} width="130" height="40" rx="5"></rect>
+    <text class="hx-ct" x="730" y={strip + 17}>fast tool model</text>
+    <text class="hx-cs" x="730" y={strip + 32}>serves the answer</text>
+    <path class="hx-wire" d={`M848 ${strip + 14} H856 V${finance.y + 56} H870`}></path>
+    <rect class="hx-chip" x="864" y={strip} width="70" height="40" rx="5"></rect>
+    <text class="hx-ct" x="876" y={strip + 17}>API</text>
+    <text class="hx-cs" x="876" y={strip + 32}>for others</text>
+  </g>
+
+  <!-- the direct reach is refused at the edge of Legal's own harness -->
+  <path class="hx-probe hx-in" d={`M658 ${legal.y + 32} V${gap - 4}`} style={S(4.0)}></path>
+  <g class="hx-in" style={S(4.4)}>
+    <path class="hx-x" d={`M652 ${gap - 6} l12 12 m0 -12 l-12 12`}></path>
+    <text class="hx-s" x="672" y={gap + 5}>direct access: refused</text>
+  </g>
+  <!-- the connected way: A2A to Finance's switchyard, policy checked, the fast tool model answers, the answer comes back -->
+  <path class="hx-a2a" pathLength="1" d={`M548 ${legal.y + 38} H560 V${strip + 20} H572`} style={S(4.8)}></path>
+  <text class="hx-a2at hx-in" x="568" y={gap + 5} style={S(4.9)}>A2A</text>
+  <rect class="hx-hi" x="572" y={strip} width="130" height="40" rx="5" style={S(5.3)}></rect>
+  <rect class="hx-hi" x="718" y={strip} width="130" height="40" rx="5" style={S(5.7)}></rect>
+  <circle class="hx-dot hx-down" cx="560" cy={strip + 20} r="4" style={`${S(6.2)};--hx-down:${legal.y + 38 - strip - 20}px`}></circle>
+
+  <!-- 6: logs and metrics in, an approved configuration out; the scaling unit applies it, one harness out, another in -->
+  {ROWS.map((r) => <line class="hx-tel hx-in" x1="960" y1={r.y + 46} x2="1004" y2={r.y + 46} style={S(6.8 + r.i * 0.06)}></line>)}
+  <g class="hx-in" style={S(6.8)}>
+    <rect class="hx-node" x="1004" y="24" width="172" height={BOTTOM - 24} rx="8"></rect>
+    <text class="hx-nt" x="1020" y="64">Decision model</text>
+    <text class="hx-ns" x="1020" y="90">Reads logs and metrics</text>
+    <text class="hx-ns" x="1020" y="108">from every harness, and</text>
+    <text class="hx-ns" x="1020" y="126">picks a configuration</text>
+    <text class="hx-ns" x="1020" y="144">already approved in Git.</text>
+    {["A", "B", "C"].map((c, k) => <rect class="hx-cfg" x={1020 + k * 48} y="164" width="40" height="30" rx="4"></rect>)}
+    <line class="hx-div" x1="1020" y1="246" x2="1160" y2="246"></line>
+    <text class="hx-nt" x="1020" y="276">Scaling unit</text>
+    <text class="hx-ns" x="1020" y="300">Applies it: replicas out</text>
+    <text class="hx-ns" x="1020" y="318">where load rises, back in</text>
+    <text class="hx-ns" x="1020" y="336">where it falls.</text>
+  </g>
+  <rect class="nd gt" x="1068" y="164" width="40" height="30" rx="4" style={S(8.3)}></rect>
+  {["A", "B", "C"].map((c, k) => <text class="hx-cfgt hx-in" x={1040 + k * 48} y="184" style={S(6.9)}>{c}</text>)}
+  <text class="hx-ns hx-in" x="1020" y="216" style={S(6.9)}>approved configs</text>
+  {ROWS.map((r) => [0, 1].map((w) => <circle class="hx-dot" cx="960" cy={r.y + 46} r="3.5" style={S(7.2 + w * 0.7 + r.i * 0.12)}></circle>))}
+  <!-- the scaling unit's two moves while config B holds: Support out, General in; then both back -->
+  <g class="hx-hi2" style={S(8.7)}>
+    <rect class="hx-su" x="1020" y="356" width="140" height="28" rx="4"></rect>
+    <path class="hx-up" d="M1032 375 l6 -9 l6 9 z"></path>
+    <text class="hx-sut" x="1052" y="375">support 2 → 4</text>
+  </g>
+  <g class="hx-hi2" style={S(8.8)}>
+    <rect class="hx-su" x="1020" y="392" width="140" height="28" rx="4"></rect>
+    <path class="hx-dn" d="M1032 402 l6 9 l6 -9 z"></path>
+    <text class="hx-sut" x="1052" y="411">general 3 → 2</text>
+  </g>
+  <line class="hx-sig" x1="1004" y1={support.y + 66} x2="960" y2={support.y + 66} style={S(8.7)}></line>
+  <circle class="hx-dot hx-back" cx="1004" cy={support.y + 66} r="4" style={S(8.8)}></circle>
+  <line class="hx-sig" x1="1004" y1={general.y + 66} x2="960" y2={general.y + 66} style={S(8.8)}></line>
+  <circle class="hx-dot hx-back" cx="1004" cy={general.y + 66} r="4" style={S(8.9)}></circle>
+  {[2, 3].map((k) => <rect class="nd nt" x={572 + k * 48} y={support.y + 32} width="40" height="46" rx="4" style={S(9.1 + (k - 2) * 0.1)}></rect>)}
+  <rect class="hx-gone" x="668" y={general.y + 34} width="40" height="40" rx="4" style={S(9.2)}></rect>
+
+  <!-- 7: every harness's runs traced down one lane into the fine-tuning playground: traces, a curated dataset, a LoRA
+       run on the base model, evals. The adapter that passes goes through a pull request to vLLM: Finance's, now v2. -->
+  <g class="hx-in" style={S(10.0)}>
+    {ROWS.map((r) => <path class="hx-tr" d={`M456 ${r.y + 70} H${TRACE}`}></path>)}
+    <path class="hx-tr" d={`M${TRACE} ${general.y + 70} V${BAND + 24} H${PG_R}`}></path>
+    <rect class="zn hx-band" x="24" y={BAND} width={PG_R - 24} height="112" rx="8"></rect>
+    <text class="hx-z" x="40" y={BAND + 24}>Fine-tuning playground</text>
+    <text class="hx-s2" x="40" y={BAND + 40}>traces in, a candidate adapter out</text>
+    {STAGES.map(([t, d], k) => (
+      <g>
+        <rect class="hx-chip" x={40 + k * 86} y={BAND + 54} width="78" height="40" rx="5"></rect>
+        <text class="hx-ct" x={48 + k * 86} y={BAND + 71}>{t}</text>
+        <text class="hx-cs" x={48 + k * 86} y={BAND + 86}>{d}</text>
+      </g>
+    ))}
+  </g>
+  {ROWS.map((r) => <circle class="hx-dot hx-down hx-trd" cx={TRACE} cy={r.y + 70} r="3.5" style={`${S(10.4 + r.i * 0.25)};--hx-down:${BAND + 24 - r.y - 70}px`}></circle>)}
+  {STAGES.map((_, k) => <rect class="hx-hi" x={40 + k * 86} y={BAND + 54} width="78" height="40" rx="5" style={S(11.4 + k * 0.4)}></rect>)}
+  <g class="nd hx-ad" style={S(12.9)}><circle cx="376" cy={BAND + 54} r="8"></circle><path class="hx-okp" d={`M372 ${BAND + 54} l3 3 l5 -6`}></path></g>
+  <path class="hx-gw" pathLength="1" d={`M${PG_R} ${BAND + 76} H440`} style={S(13.1)}></path>
+  <text class="hx-gwt hx-in" x={PG_R + 9} y={BAND + 68} style={S(13.1)}>PR</text>
+  <circle class="hx-dot hx-adot" cx={PG_R + 2} cy={BAND + 76} r="4" style={S(13.3)}></circle>
+  <rect class="hx-hi" x="587" y={BAND + 53} width="62" height="30" rx="4" style={S(13.7)}></rect>
+  <text class="hx-adt hx-in" x="618" y={BAND + 72} style={S(13.9)}>finance v2</text>
+
+  <!-- the legend's numbers, where each point happens -->
+  {MARKS.map(([x, y, n, t]) => (
+    <g class="hx-mark hx-in" style={S(t)}><circle cx={x} cy={y} r="12"></circle><text x={x} y={y + 4.5}>{n}</text></g>
+  ))}
+  </g>
+</svg>
+</div>
+</div>
+<div class="hx-rail" aria-hidden="true"><span data-hx-fill></span></div>
+</div>
+</div>
+<ol class="hx-steps">
+  {STEPS.map((s) => <li><span class="hx-n">{s.n}</span><div><b>{s.t}</b><p>{s.d}</p></div></li>)}
+</ol>
+<figcaption class="foot" style="margin-top:16px;max-width:680px">One harness, many departments. Each harness is the same image, deployed by CI/CD to my cluster today and to any cluster or cloud; only its configuration differs.</figcaption>
+</figure>
+
+<style>
+  /* type in the drawing: the page's Archivo, in its ink, slate and green */
+  .hx-col { font: 500 12px Archivo, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; fill: #56635b; }
+  .hx-t { font: 700 18px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #14201a; }
+  .hx-s { font: 500 13px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #56635b; }
+  .hx-s2 { font: 500 11px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #56635b; }
+  .hx-z { font: 700 13px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #14201a; }
+  .hx-on { font: 500 13px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #ffffff; }
+  .hx-tag { fill: #e1ece0; }
+  .hx-tagt { font: 500 12px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #14201a; }
+  .hx-pin { stroke: #14201a; stroke-opacity: 0.6; stroke-width: 1.2; }
+  .hx-subm { fill: none; stroke: #56635b; stroke-opacity: 0.7; stroke-width: 1.2; stroke-dasharray: 2 5; }
+  .hx-wire { fill: none; stroke: #14201a; stroke-opacity: 0.35; stroke-width: 1.2; }
+  .hx-proc { fill: #ffffff; stroke: #14201a; stroke-opacity: 0.7; stroke-width: 1.2; }
+  .hx-ghost { fill: none; stroke: #56635b; stroke-opacity: 0.55; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .hx-db { fill: #e1ece0; stroke: #56635b; stroke-width: 1.2; }
+  .hx-dbt { font: 500 11px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #14201a; text-anchor: middle; }
+  .hx-chip { fill: #f4f6f3; stroke: #14201a; stroke-opacity: 0.5; stroke-width: 1.2; }
+  .hx-ct { font: 700 12px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #14201a; }
+  .hx-cs { font: 500 11px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #56635b; }
+  .hx-mtag { fill: #e1ece0; }
+  .hx-mtagt { font: 500 11px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #14201a; }
+  .hx-gw { fill: none; stroke: #1e6b3a; stroke-opacity: 0.7; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .hx-gwt { font: 700 11px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #1e6b3a; }
+  .hx-band { fill: #ffffff; }
+  .hx-rt { fill: #f4f6f3; stroke: #14201a; stroke-opacity: 0.5; stroke-width: 1.2; }
+  .hx-base { fill: #14201a; }
+  .hx-baset { font: 500 10px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #f4f6f3; text-anchor: middle; }
+  .lc .hx-ad { fill: #1e6b3a; }
+  .hx-adt { font: 500 10px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+  .hx-probe { fill: none; stroke: #14201a; stroke-opacity: 0.6; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .hx-x { fill: none; stroke: #14201a; stroke-width: 2; stroke-linecap: round; }
+  .hx-a2a { fill: none; stroke: #1e6b3a; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .hx-a2at { font: 700 12px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #1e6b3a; }
+  .hx-hi { fill: none; stroke: #1e6b3a; stroke-width: 2.5; opacity: 0; }
+  .hx-tel { stroke: #14201a; stroke-opacity: 0.22; stroke-width: 1.2; }
+  .hx-node { fill: #14201a; }
+  .hx-nt { font: 700 15px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #f4f6f3; }
+  .hx-ns { font: 500 12px Archivo, "Helvetica Neue", Arial, sans-serif; fill: rgba(244, 246, 243, 0.8); }
+  .hx-cfg { fill: rgba(244, 246, 243, 0.1); stroke: rgba(244, 246, 243, 0.45); stroke-width: 1.2; }
+  .hx-cfgt { font: 700 12px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #f4f6f3; text-anchor: middle; }
+  .hx-sig { stroke: #1e6b3a; stroke-width: 2.5; opacity: 0; }
+  .hx-dot { fill: #56635b; opacity: 0; }
+  .hx-back, .hx-down { fill: #1e6b3a; }
+  .hx-div { stroke: rgba(244, 246, 243, 0.25); stroke-width: 1; }
+  .hx-su { fill: rgba(244, 246, 243, 0.1); }
+  .hx-up { fill: rgb(111, 180, 132); }
+  .hx-dn { fill: rgba(244, 246, 243, 0.8); }
+  .hx-sut { font: 500 12px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #f4f6f3; }
+  .hx-hi2 { opacity: 0; }
+  .hx-gone { fill: #ffffff; stroke: #56635b; stroke-opacity: 0.55; stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0; }
+  .hx-tr { fill: none; stroke: #56635b; stroke-opacity: 0.55; stroke-width: 1.2; stroke-dasharray: 2 4; }
+  .lc .hx-trd { fill: #56635b; }
+  .lc .hx-adot { fill: #1e6b3a; }
+  .hx-okp { fill: none; stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hx-old { opacity: 0; } /* Finance's adapter label before v2 ships; the play shows it until then */
+  .hx-door { fill: #ffffff; stroke: #1e6b3a; stroke-width: 1.5; }
+  .hx-mark circle { fill: #1e6b3a; }
+  .hx-mark text { font: 700 13px Archivo, "Helvetica Neue", Arial, sans-serif; fill: #ffffff; text-anchor: middle; }
+
+  /* the play: entrances, the gateway's lane, the A2A call and its answer, the logs and metrics travelling, the decision
+     going back. Two copies of each keyframe so Replay restarts it. The adapters pop in with the design's .nd/.np motion. */
+  @keyframes hxInA { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes hxInB { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes hxDrawA { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes hxDrawB { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes hxPopA { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+  @keyframes hxPopB { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+  @keyframes hxGoA { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(44px); } }
+  @keyframes hxGoB { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(44px); } }
+  @keyframes hxBackA { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-44px); } }
+  @keyframes hxBackB { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(-44px); } }
+  @keyframes hxDownA { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--hx-down, 88px)); } }
+  @keyframes hxDownB { 0% { opacity: 0; transform: none; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--hx-down, 88px)); } }
+  @keyframes hxOutA { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes hxOutB { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes hxSigA { 0% { opacity: 0; } 10% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hxSigB { 0% { opacity: 0; } 10% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+  .lc.run-a .hx-in { animation: hxInA 400ms ease backwards; }
+  .lc.run-b .hx-in { animation: hxInB 400ms ease backwards; }
+  .lc.run-a .hx-a2a, .lc.run-a .hx-gw { animation: hxDrawA 600ms cubic-bezier(0.77, 0, 0.175, 1) backwards; }
+  .lc.run-b .hx-a2a, .lc.run-b .hx-gw { animation: hxDrawB 600ms cubic-bezier(0.77, 0, 0.175, 1) backwards; }
+  .lc.run-a .hx-ad { animation: hxPopA 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .lc.run-b .hx-ad { animation: hxPopB 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .lc.run-a .hx-dot { animation: hxGoA 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .lc.run-b .hx-dot { animation: hxGoB 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .lc.run-a .hx-back { animation-name: hxBackA; }
+  .lc.run-b .hx-back { animation-name: hxBackB; }
+  .lc.run-a .hx-down { animation-name: hxDownA; }
+  .lc.run-b .hx-down { animation-name: hxDownB; }
+  .lc.run-a .hx-old { animation: hxOutA 300ms ease both; }
+  .lc.run-b .hx-old { animation: hxOutB 300ms ease both; }
+  .lc.run-a .hx-sig, .lc.run-a .hx-hi, .lc.run-a .hx-hi2, .lc.run-a .hx-gone { animation: hxSigA 4200ms ease both; }
+  .lc.run-b .hx-sig, .lc.run-b .hx-hi, .lc.run-b .hx-hi2, .lc.run-b .hx-gone { animation: hxSigB 4200ms ease both; }
+  @media (prefers-reduced-motion: reduce) { .lc .hx-in, .lc .hx-a2a, .lc .hx-gw, .lc .hx-ad, .lc .hx-dot, .lc .hx-sig, .lc .hx-hi, .lc .hx-hi2, .lc .hx-gone, .lc .hx-old { animation: none !important; } }
+
+  /* on a narrow screen the drawing keeps a readable size; played with the scroll it pans across, otherwise it scrolls
+     sideways and says so. The legend below carries the words either way. */
+  .hx-top { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+  .hx-scroll { overflow-x: auto; scrollbar-color: #d6ddd5 transparent; }
+  @media (max-width: 719px) { .hx-scroll .lc { min-width: 720px; } }
+  .hx-swipe { display: none; margin: 0 auto 0 0; }
+  @media (max-width: 719px) { .hx-swipe { display: block; } }
+
+  /* played with the scroll (landing.ts adds .hx-scrub and sizes the track): the drawing holds still while its track
+     scrolls past, and a rail under it shows how far the play has got. Replay has nothing to do here. */
+  .hx-rail { display: none; height: 2px; margin-top: 16px; border-radius: 2px; background: #d6ddd5; overflow: hidden; }
+  .hx-rail span { display: block; height: 100%; background: #1e6b3a; transform: scaleX(0); transform-origin: left; }
+  .hx-scrub .hx-stick { position: sticky; top: var(--hx-top, 12px); }
+  .hx-scrub .hx-top { display: none; }
+  .hx-scrub .hx-scroll { overflow: hidden; }
+  .hx-scrub .lc { margin-left: auto; margin-right: auto; }
+  .hx-scrub .hx-rail { display: block; }
+
+  /* the legend: the numbered points, in the page's type */
+  .hx-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 40px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .hx-steps li { display: flex; gap: 12px; align-items: flex-start; }
+  .hx-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 999px; background: #1e6b3a; color: #ffffff; font: 700 13px/1 Archivo, "Helvetica Neue", Arial, sans-serif; }
+  .hx-steps b { display: block; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.5; color: #14201a; }
+  .hx-steps p { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.6; color: #14201a; }
+  @media (min-width: 768px) { .hx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

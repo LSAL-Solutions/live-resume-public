@@ -1,0 +1,9 @@
+harness: /tmp/codex-worktrees/agent_harness/ask-baseline/src/agent_harness · resume-ask memory ['project'], retrieve_first None
+arm baseline · with the model · 60 questions
+kind           n   doc admitted doc in cands ctx has ans notes have archive@3 answer ok declined >90 words
+single        30           0/30         0/30        0/30       4/30         -      4/30        -      0/30
+multi          7            0/7          0/7         0/7        1/7         -       0/7        -       0/7
+unanswerable  14              -            -           -       0/14         -     14/14    14/14      0/14
+history        9              -            -           -          -         -       1/9        -       0/9
+per question: median 16.7s, max 187.7s · 569s in all · errors 0
+results: /home/leoc619/live_resume/evals/ask-p1/results/baseline-model-run2.json

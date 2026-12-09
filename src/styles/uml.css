@@ -1,0 +1,51 @@
+/* UML diagrams for the notes on the harness (components/landing/uml/). One look for every diagram, in the landing's own
+   colours and type: the harness's own parts in white with an ink edge, third-party parts (Deep Agents, LangChain, stores)
+   on the page tone with a slate edge, the one part a diagram is about in ink. Names in the grotesk, notes in the serif.
+   Edges follow UML: a solid line with a hollow triangle is "extends", a dashed line with an open arrow is "uses" or a
+   return, a solid line with a filled arrow is a call. Dashes here are UML notation, not chart gridlines.
+   Each diagram is an <svg> drawn at a fixed width inside .uml-scroll: on a phone it scrolls sideways, as the cases
+   figure does, so the text stays legible. scripts/render_uml.py in the scratchpad renders the same SVG with resvg for
+   review; keep every selector a single class so resvg reads it the same way. */
+.uml{margin:0}
+.uml-scroll{overflow-x:auto;scrollbar-color:#d6ddd5 transparent;-webkit-overflow-scrolling:touch}
+.uml-scroll > svg{display:block;width:100%;height:auto}
+.uml-swipe{display:none;margin:0 0 8px}
+@media (max-width:767px){.uml-swipe{display:block}}
+.uml figcaption{margin-top:12px}
+
+/* Boxes */
+.u-own{fill:#ffffff;stroke:#14201a;stroke-width:1.25}
+.u-ext{fill:#f4f6f3;stroke:#8a958e;stroke-width:1.25}
+.u-key{fill:#14201a;stroke:#14201a;stroke-width:1.25}
+.u-tint{fill:#e1ece0;stroke:#1e6b3a;stroke-width:1.25}
+.u-pkg{fill:none;stroke:#c3ccc2;stroke-width:1}
+.u-pkgtab{fill:#f4f6f3;stroke:#c3ccc2;stroke-width:1}
+.u-div{stroke:#d6ddd5;stroke-width:1;fill:none}
+.u-divk{stroke:#3b4a41;stroke-width:1;fill:none}
+
+/* Text */
+.u-ster{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:11px;fill:#56635b}
+.u-name{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:13px;fill:#14201a}
+.u-attr{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:12px;fill:#14201a}
+.u-note{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:12.5px;fill:#56635b}
+.u-lbl{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:11px;fill:#56635b;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.u-path{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:12px;fill:#1e6b3a}
+.u-on{fill:#f4f6f3}
+.u-onv{fill:#c9d3cc}
+.u-pkgt{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:11px;fill:#56635b;letter-spacing:0.04em}
+
+/* Edges */
+.u-edge{fill:none;stroke:#14201a;stroke-width:1.25}
+.u-dep{fill:none;stroke:#56635b;stroke-width:1.25;stroke-dasharray:5 4}
+.u-acc{fill:none;stroke:#1e6b3a;stroke-width:1.75}
+.u-life{fill:none;stroke:#8a958e;stroke-width:1;stroke-dasharray:4 4}
+.u-act{fill:#e1ece0;stroke:#1e6b3a;stroke-width:1}
+.u-frame{fill:none;stroke:#8a958e;stroke-width:1}
+.u-head{fill:#14201a;stroke:none}
+.u-heada{fill:#1e6b3a;stroke:none}
+.u-hollow{fill:#ffffff;stroke:#14201a;stroke-width:1.25}
+.u-open{fill:none;stroke:#56635b;stroke-width:1.25}
+.u-lolly{fill:#ffffff;stroke:#14201a;stroke-width:1.25}
+.u-tag{fill:#e1ece0;stroke:none}
+.u-tagro{fill:#eef2ed;stroke:#c3ccc2;stroke-width:1}
+.u-tagt{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:10.5px;fill:#14201a}

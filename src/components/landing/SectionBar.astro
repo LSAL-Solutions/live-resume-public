@@ -1,0 +1,30 @@
+---
+// The section bar under the header (styles/disclosure.css): it sticks to the top once the header has scrolled away, lists
+// the page's parts in their order, and marks the one in view (scripts/disclosure.ts). On a wide screen it keeps the
+// résumé menu and "Email Leo" one click away; on a phone the "Ask my agent" button already floats, so the bar is the
+// links alone and scrolls sideways.
+import ResumeMenu from "../ResumeMenu.astro";
+
+export const SECTIONS: [string, string][] = [
+  ["platforms", "Platforms"],
+  ["experience", "Experience"],
+  ["cases", "Architecture"],
+  ["notes", "Harness notes"],
+  ["evals", "Evals"],
+  ["repos", "Repos"],
+  ["model", "Quantlay model"],
+  ["contact", "Contact"],
+];
+---
+<div class="secbar-sentinel" data-secbar-sentinel aria-hidden="true"></div>
+<nav class="secbar" aria-label="Sections" data-secbar>
+<div class="wrap secbar-in">
+<ul class="secbar-links">
+{SECTIONS.map(([id, name]) => <li><a href={`#${id}`} data-secbar-link={id}>{name}</a></li>)}
+</ul>
+<div class="secbar-cta">
+<ResumeMenu base="https://lcoleman.myliveresi.com" linkClass="navlink" />
+<a class="btn" href="mailto:lcoleman0422@yahoo.com">Email Leo</a>
+</div>
+</div>
+</nav>

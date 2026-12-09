@@ -1,0 +1,99 @@
+---
+// Try the apps on TestFlight: the form behind the landing's Field App link. It is the landing's own design (the same
+// stylesheet and tokens, styles/landing.css), added beside it, since the design has no page for this. Server-rendered,
+// because which apps are on offer comes from the server's secrets (lib/testflight.ts). With none set it says so and
+// falls back to email. The form is scripts/testflight.ts, posting to /api/testflight.
+import "../styles/landing.css";
+import { testflightConfig, turnstile } from "../lib/testflight";
+
+export const prerender = false;
+
+const apps = testflightConfig()?.apps ?? [];
+const botCheck = turnstile();
+const email = "lcoleman0422@yahoo.com";
+const subject = encodeURIComponent("TestFlight access");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Try the apps on TestFlight — Leo Coleman</title>
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" />
+    {botCheck && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>}
+  </head>
+  <body>
+    <div class="ser" style="background:#f4f6f3;color:#14201a;font-size:1rem;line-height:1.625;min-height:100vh">
+      <header class="wrap" style="padding-top:16px;padding-bottom:16px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px">
+          <div>
+            <a class="gro" href="/" style="color:#14201a;text-decoration:none;font-weight:700;font-size:1.125rem;line-height:1.333;letter-spacing:-0.01em">Leo Coleman</a>
+            <div style="font-size:0.9375rem;line-height:1.6;color:#56635b">Applied AI engineer, Holly Springs, NC</div>
+          </div>
+          <nav aria-label="Page" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 24px">
+            <a class="navlink" href="/">Back to the portfolio</a>
+            <a class="btn" href={`mailto:${email}`}>Email Leo</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="wrap" aria-labelledby="tf-title" style="padding-top:48px;padding-bottom:96px">
+        <h1 id="tf-title" class="head in">Try the apps on TestFlight.</h1>
+        <p class="lede in in2" style="margin:24px 0 0;max-width:640px">Pick the apps and give me your email. Apple’s TestFlight sends you an invitation to each one. You need an iPhone or iPad with the TestFlight app installed.</p>
+
+        {apps.length > 0 ? (
+          <form class="sheet tf-card in in3" data-tf-form novalidate>
+            <fieldset class="tf-apps">
+              <legend class="cap">Which apps</legend>
+              {apps.map((app) => (
+                <label class="tf-app">
+                  <input type="checkbox" name="apps" value={app.id} checked={apps.length === 1 || Astro.url.searchParams.get("app") === app.id} />
+                  <span><b>{app.label}</b><span>{app.note}</span></span>
+                </label>
+              ))}
+            </fieldset>
+
+            <label class="cap" for="tf-email" style="display:block;margin-top:24px">Your email</label>
+            <input id="tf-email" class="tf-input" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com" />
+            <div class="tf-hp" aria-hidden="true"><label>Leave this empty<input name="hp" type="text" tabindex="-1" autocomplete="off" /></label></div>
+            {botCheck && <div class="cf-turnstile" data-sitekey={botCheck.siteKey} style="margin-top:16px"></div>}
+
+            <div style="margin-top:24px"><button class="btn" type="submit">Send me an invite</button></div>
+            <p class="foot" role="status" aria-live="polite" data-tf-status style="margin:12px 0 0;min-height:1.54em"></p>
+            <noscript><p class="foot" style="margin:12px 0 0">This form needs JavaScript. <a href={`mailto:${email}?subject=${subject}`}>Email me</a> and I’ll add you by hand.</p></noscript>
+          </form>
+        ) : (
+          <div class="sheet tf-card in in3">
+            <h2 class="h3">TestFlight access isn’t open yet.</h2>
+            <p style="margin:8px 0 0">Email me and tell me which app you’d like to try. I’ll add you by hand.</p>
+            <div style="margin-top:16px"><a class="btn" href={`mailto:${email}?subject=${subject}`}>Email Leo</a></div>
+          </div>
+        )}
+
+        <p class="foot in in3" style="margin:16px 0 0;max-width:560px">Your email goes to Apple to send the invitation. I don’t keep it. If the invitation doesn’t arrive in a few minutes, <a href={`mailto:${email}?subject=${subject}`}>email me</a>.</p>
+      </main>
+    </div>
+    <script>
+      import "../scripts/testflight";
+    </script>
+  </body>
+</html>
+
+<style>
+  .tf-card { margin-top: 40px; max-width: 560px; padding: 24px; box-sizing: border-box; overflow: visible; }
+  .tf-apps { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .tf-apps legend { padding: 0; margin-bottom: 8px; }
+  .tf-app { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px 0; border-top: 1px solid #d6ddd5; cursor: pointer; }
+  .tf-app input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #1e6b3a; }
+  .tf-app b { display: block; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.375; }
+  .tf-app span span { display: block; margin-top: 2px; font-size: 0.9375rem; line-height: 1.6; color: #56635b; }
+  .tf-input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 12px; box-sizing: border-box; border: 1px solid #56635b; border-radius: 6px; background: #ffffff; color: #14201a; font-family: "Source Serif 4", Georgia, serif; font-size: 1rem; caret-color: #1e6b3a; }
+  .tf-input::placeholder { color: #56635b; }
+  .tf-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .btn[disabled] { opacity: 0.6; cursor: default; }
+  .tf-ok { color: #1e6b3a; font-weight: 600; }
+  .tf-error { color: #14201a; font-weight: 600; }
+</style>

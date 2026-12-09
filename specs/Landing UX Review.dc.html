@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:wght@400;500&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>html,body{margin:0;background:#f4f1eb}a{color:#244cdf}a:hover{color:#1a2430}</style>
+</helmet>
+<main style="max-width: 940px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 48px) 120px; color: rgb(26,36,48); font-family: 'DM Sans', system-ui, sans-serif;">
+  <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">UX review · Harness Build landing · 7 October 2026</p>
+  <h1 style="margin: 12px 0 0; font: 400 clamp(36px, 5vw, 54px)/1.05 'DM Serif Display', Georgia, serif;">A fine-tooth pass on the scroll <span style="font-style: italic; color: rgb(36,76,223);">and the journey.</span></h1>
+  <p style="margin: 18px 0 0; max-width: 44em; font: 400 17px/27px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The look is locked; this is about how it behaves. I read the scroll engine, measured every segment, and walked each path: site plan → scroll the story; site plan → a plot → scroll or play; Play the full build; the ending; a case study and back; the chat; narrow screens and keyboard.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; margin-top: 36px; background: rgb(220,220,214); border: 1px solid rgb(220,220,214); border-radius: 12px; overflow: hidden;">
+    <div style="padding: 18px 20px; background: rgb(255,253,250);"><p style="margin: 0; font: 400 34px/1 'DM Serif Display', Georgia, serif;">4:37</p><p style="margin: 8px 0 0; font: 400 13px/19px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">of animation in the full story</p></div>
+    <div style="padding: 18px 20px; background: rgb(255,253,250);"><p style="margin: 0; font: 400 34px/1 'DM Serif Display', Georgia, serif;">52 screens</p><p style="margin: 8px 0 0; font: 400 13px/19px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">of scrolling (5,200vh), about 470 wheel notches</p></div>
+    <div style="padding: 18px 20px; background: rgb(255,253,250);"><p style="margin: 0; font: 400 34px/1 'DM Serif Display', Georgia, serif;">29%</p><p style="margin: 8px 0 0; font: 400 13px/19px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">of all scrolling is act 1, the harness</p></div>
+    <div style="padding: 18px 20px; background: rgb(255,253,250);"><p style="margin: 0; font: 400 34px/1 'DM Serif Display', Georgia, serif;">25 s</p><p style="margin: 8px 0 0; font: 400 13px/19px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">longest finale that plays on its own (13–25 s each)</p></div>
+    <div style="padding: 18px 20px; background: rgb(255,253,250);"><p style="margin: 0; font: 400 34px/1 'DM Serif Display', Georgia, serif;">12.5 s</p><p style="margin: 8px 0 0; font: 400 13px/19px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">at the bottom before the way back appears</p></div>
+    <div style="padding: 18px 20px; background: rgb(255,253,250);"><p style="margin: 0; font: 400 34px/1 'DM Serif Display', Georgia, serif;">0</p><p style="margin: 8px 0 0; font: 400 13px/19px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">ways to pause or leave while Play runs</p></div>
+  </div>
+
+  <h2 style="margin: 64px 0 0; font: 400 32px/1.15 'DM Serif Display', Georgia, serif;">Your three questions</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: rgb(255,253,250); border: 1px solid rgb(220,220,214);">
+      <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(36,76,223);">Should it finish by itself?</p>
+      <p style="margin: 0; font: 400 21px/28px 'DM Serif Display', Georgia, serif;">At the very end, yes, but faster.</p>
+      <p style="margin: 0; font: 400 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">There's nothing left to scroll, so letting the map settle on its own feels natural. But the point of view arrives about 9 s after the bottom and the way back about 12.5 s. Reveal both within a couple of seconds and let the map keep moving behind them.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: rgb(255,253,250); border: 1px solid rgb(220,220,214);">
+      <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(36,76,223);">Does it confuse people?</p>
+      <p style="margin: 0; font: 400 21px/28px 'DM Serif Display', Georgia, serif;">Mid-story, yes.</p>
+      <p style="margin: 0; font: 400 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The four mid-story finales make one gesture behave three ways. Stop and it plays slowly for 15–25 s. Scroll gently and it fast-forwards. Flick and the payoff blurs past. It reads as the page fighting you. Keep scroll in charge, with only a short assist.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 12px; background: rgb(255,253,250); border: 1px solid rgb(220,220,214);">
+      <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(36,76,223);">Scroll the only way to build?</p>
+      <p style="margin: 0; font: 400 21px/28px 'DM Serif Display', Georgia, serif;">No, and it already isn't.</p>
+      <p style="margin: 0; font: 400 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Keep scroll as the main way through the story, with plots as the shortcut and Play for watching. Every mode needs a way to stop, see progress and leave. Play currently has none.</p>
+    </div>
+  </div>
+
+  <h2 style="margin: 72px 0 4px; font: 400 32px/1.15 'DM Serif Display', Georgia, serif;">Findings, by stage</h2>
+  <p style="margin: 0; font: 400 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">Critical: blocks people. High: costs attention or the payoff. Medium: friction. Low: polish.</p>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">01 · Play and picked plots</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(250,232,227); color: rgb(176,52,32); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Critical</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Play has no way out.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">“Play the full build” (4:37) and “Play this build” lock scrolling and show no pause, progress, skip or exit. With Site plan gone from the header, the only ways out are waiting for the end or reloading.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);"><span style="color: rgb(36,76,223);">Fix:</span> a slim bar while playing: pause, progress with act ticks, skip to the next act, and ← Site plan.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">A single plot scrolls 1.4× slower than in the full story.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The harness on its own is about 2,800vh (28 screens) against 1,700 in the story; Quantlay is about 1,470. The shortcut is slower than the long way.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> drop the 1.4 factor and give each plot the same scroll it gets in the story.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Each plot's finale plays after scrolling has stopped.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">At the bottom of a picked plot, its finale plays on its own: 25 s for the harness, 24 s for Quantlay, about 15 s for the others. Only then do ← Site plan and Next appear.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> give the finale scroll room, as in section 03, and show the end bar as soon as the bottom is reached.</p></div>
+  </div>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">02 · Scrolling the story</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">It's long.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">52 screens is roughly 35–45 trackpad flicks at a 900px window. Long scroll stories usually land at 20–30 screens.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> about 2,800vh (28 screens): 5–6 screens per build and one per finale.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Act 1 takes the most scrolling, where people drop off most.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The harness takes 1,530vh, 29% of all the scrolling. The pace also changes between acts: the harness moves 0.053 s of story per vh, while Quantlay, Axis and MyLiveResi move 0.034–0.038, so the same scroll feels slower later on.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> one steady rate throughout, and trim act 1 the most.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">No sense of where you are.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Only the scrollbar shows progress. Nothing says which of the five builds you're in or how much is left, and mid-story the only way back is scrolling all the way up.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> a slim five-part progress rail at the edge, with the current build filling. Clicking a part jumps there, which also gives you a way back from anywhere.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Scrolling from the site plan erases what you built.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Build two plots, go back to the plan and scroll: both fade to blueprints and their BUILT marks are cleared for good, with no message.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> keep the BUILT marks. When the full story starts, say “Replaying all five from the ground up”.</p></div>
+  </div>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">03 · Finales that play on their own</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">One gesture, three behaviours.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Each finale gets less than two screens of scroll (179vh) for 15–25 s of animation. Stop and it plays in real time, so the page feels stuck. Scroll gently and it fast-forwards. Flick and the opening day or the kickoff blurs past in a second.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> let scroll drive the finales like the builds, with a short assist: if someone stops inside one, ease to its next key moment over about 1.5 s, never 25.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Nudging back during a finale jumps backwards.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The self-play snaps back to the scroll position, which can be seconds behind what's on screen, so a tiny upward nudge jerks the scene back.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> goes away with the change above; until then, rewind smoothly from the frame on screen.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">No cue that it's playing.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Nothing says the page has taken over, or for how long.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> if any self-play remains, show a small “Playing · 0:12 · Skip ↓” chip.</p></div>
+  </div>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">04 · The ending</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">The payoff arrives after people stop scrolling.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">At the bottom, 13 s more play on their own. The point of view lands about 9 s in and “Back to the site plan” about 12.5 s in. People scroll, nothing happens, and some leave before the best part.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> bring in the point of view and the end bar within 2 s of arriving, while the map keeps animating behind.</p></div>
+  </div>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">05 · Case studies and coming back</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">High</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Coming back costs the whole journey.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">“← Site plan” on a case study reloads the landing at the start, losing both the scroll position and the BUILT marks. After a 4–5 minute journey, that's the most expensive click on the site.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> remember the position and built plots for the visit, and return to the same spot.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">The browser's Back button and shared links don't know where you are.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Picking a plot doesn't change the address, so Back leaves the page, and nobody can share a link to “the Axis build”.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> give each plot its own address (#harness, #quantlay…) so Back returns to the plan.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Links to myliveresi.app probably go nowhere yet.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The LC logo, Explore demo for the harness, MyLiveResi and the estate, and the StateBlock and Quantlay sub-pages all point at a domain your DEPLOY.md says hasn't been chosen.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> point them at live pages, or hide them until the domain is live.</p></div>
+  </div>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">06 · Header and chat</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">The logo leaves the site.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">People expect the logo to take them home; this one opens myliveresi.app in a new tab.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> logo → the site plan. That also puts a way out back in the header on every screen.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; border: 1px solid rgb(220,220,214); color: rgb(98,103,116); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Low</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Your phone number is public in the header.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Scrapers will pick it up. Fine if that's intended; otherwise keep it in the résumé PDF and show a Call or Email link instead.</p></div>
+  </div>
+
+  <p style="margin: 40px 0 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">07 · Phones, keyboard, motion, loading</p>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(250,232,227); color: rgb(176,52,32); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Critical</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">On phones the words are unreadable.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Captions and the site plan are drawn inside the 1920 × 1080 scene, which shrinks to the phone's width. At 390px wide that's a scale of 0.2: caption text renders at about 5px, list text about 4px, and buttons about 13px tall. Recruiters often open links on their phones.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> below about 700px, move the captions and plan panel out of the scene into normal text at real sizes, with the 16:9 scene on top.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">The keyboard can't scroll until you click.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The page scrolls inside a box, so Space, Page Down and the arrow keys do nothing at first.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> put the keyboard focus in the scrolling box as soon as the page loads.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Nothing changes for people who've asked their device to reduce motion.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Your live résumé respects that setting; this page plays camera flights and scrubbing regardless.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> for them, show each build's finished frame with its captions, one per scroll step.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; background: rgb(236,233,226); color: rgb(72,77,90); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Medium</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">A blank first moment.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">The page's code (about 220 KB) is converted in the browser on every visit, so it shows plain paper for a moment, longer on phones.</p><p style="margin: 6px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif;"><span style="color: rgb(36,76,223);">Fix:</span> prepare the code ahead of time for the live site, and show the site plan's first frame while it loads.</p></div>
+  </div>
+  <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(220,220,214);">
+    <span style="align-self: start; padding: 3px 8px; border-radius: 6px; border: 1px solid rgb(220,220,214); color: rgb(98,103,116); font: 500 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; text-align: center;">Low</span>
+    <div><p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">Smaller polish.</p><p style="margin: 4px 0 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">Scrolling feels twice as tight on 120 Hz screens as on 60 Hz ones. On iPhone Safari, the toolbar can cover things pinned to the bottom (the Ask button, the end bar). The sign's “Scroll to build” competes with the site plan's three choices. BUILT marks reset on reload.</p></div>
+  </div>
+
+  <h2 style="margin: 72px 0 0; font: 400 32px/1.15 'DM Serif Display', Georgia, serif;">Suggested order</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 20px;">
+    <div style="padding: 20px; border-radius: 12px; background: rgb(26,36,48); color: rgb(244,241,235);">
+      <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(157,159,160);">Now · unblocks people</p>
+      <ol style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font: 400 14px/21px 'DM Sans', system-ui, sans-serif;">
+        <li>A bar while Play runs: pause, progress, skip, exit.</li>
+        <li>Logo → site plan.</li>
+        <li>Phone layout for the captions and the plan.</li>
+      </ol>
+    </div>
+    <div style="padding: 20px; border-radius: 12px; background: rgb(255,253,250); border: 1px solid rgb(220,220,214);">
+      <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(36,76,223);">Next · pacing and payoff</p>
+      <ol start="4" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font: 400 14px/21px 'DM Sans', system-ui, sans-serif;">
+        <li>About 28 screens at one steady rate; trim act 1.</li>
+        <li>Scroll drives the finales, with a 1.5 s assist; the ending appears on arrival.</li>
+        <li>Coming back from a case study returns to the same spot.</li>
+        <li>Picked plots: no 1.4×; end bar on arrival.</li>
+      </ol>
+    </div>
+    <div style="padding: 20px; border-radius: 12px; background: rgb(255,253,250); border: 1px solid rgb(220,220,214);">
+      <p style="margin: 0; font: 400 12px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">Later · polish</p>
+      <ol start="8" style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font: 400 14px/21px 'DM Sans', system-ui, sans-serif;">
+        <li>The five-part progress rail with jumps.</li>
+        <li>An address for each plot, so Back works.</li>
+        <li>Keyboard focus, reduced motion, iPhone toolbar, faster loading.</li>
+        <li>Fix or hide the myliveresi.app links.</li>
+      </ol>
+    </div>
+  </div>
+</main>
+</x-dc>
+</body>
+</html>

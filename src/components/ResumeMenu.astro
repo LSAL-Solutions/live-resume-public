@@ -1,0 +1,30 @@
+---
+// The résumé link as a menu of the general résumés (lib/resumes.ts), one per role. The summary takes the class and style
+// the plain link had, so the header, the contact section, the footer and the /build first frame keep their look; the
+// list is styles/resume-menu.css, and scripts/resume-menu.ts closes it on Escape or a click outside. SiteHeader in
+// harness-build.jsx draws the same markup once the build has loaded.
+import { RESUMES } from "../lib/resumes";
+import "../styles/resume-menu.css";
+
+interface Props {
+  /** prefix for the PDFs' addresses: the landing links to lcoleman.myliveresi.com, as its links did */
+  base?: string;
+  /** the class of the link this replaces (navlink, hb-link) */
+  linkClass: string;
+  /** a further class on the menu, such as hb-wide */
+  class?: string;
+  /** the link's inline style, where it had one (the footer's) */
+  linkStyle?: string;
+}
+
+const { base = "", linkClass, class: cls, linkStyle } = Astro.props;
+---
+<details class:list={["rmenu", cls]} data-rmenu>
+  <summary class={linkClass} style={linkStyle}>Résumé (PDF)<svg class="rmenu-chev" width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" /></svg></summary>
+  <ul class="rmenu-panel">
+    {RESUMES.map((r) => <li><a href={base + r.href}>{r.role}</a></li>)}
+  </ul>
+</details>
+<script>
+  import "../scripts/resume-menu";
+</script>

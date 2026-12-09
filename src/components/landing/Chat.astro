@@ -1,0 +1,50 @@
+---
+// Main.dc.html's "Ask my agent": the floating button and the chat drawer. Closed, the drawer is off-screen and hidden; the
+// script opens it, sets what the visitor is looking at, adds each question to the thread and streams the agent's answer
+// under it (src/scripts/ask.ts). Each answer can carry a link to its run's trace in Langfuse, and the latest is pinned under
+// the header (Not the design's). The design's sc-if and sc-for are the two <template>s at the end, cloned by
+// src/scripts/landing.ts.
+// Not the design's either: the proxy is guarded (src/lib/ask-guard.ts), so the drawer holds the home of Cloudflare's bot check
+// ([data-ask-turnstile], empty unless Cloudflare needs the visitor to do something), and an answer that is a limit's refusal
+// can carry a way to email Leo, or a button that starts a new conversation (the thread template's [data-chat-email] and [data-chat-fresh]).
+import { CONTEXTS } from "../../lib/landing";
+---
+<button class="fab" type="button" data-action="open-chat">Ask my agent<span class="go"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(90deg)"><path d="M15 6L9 12L15 18"></path></svg></span></button>
+<aside class="chat" aria-label="Ask my agent">
+<div class="hd">
+<span class="gro" style="font-weight:700;font-size:1rem;line-height:1.375">Ask my agent</span>
+<button class="xbtn" type="button" data-action="close-chat" aria-label="Close the chat"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M18 6L6 18"></path></svg></button>
+</div>
+<p class="tr" hidden data-chat-pin><a class="ext" href="#" target="_blank" rel="noopener" aria-label="Latest trace (opens in a new tab)">Latest trace<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a></p>
+<div class="bd" aria-live="polite">
+<p class="foot" style="margin:0">It answers only from claims I’ve approved, with the evidence for each. When it doesn’t know, it says so and points you to me.</p>
+<div class="cap" style="margin-top:16px" data-chat-try>Try one</div>
+<div class="sugg">
+{CONTEXTS[""].q.map((text) => <button class="btn2" type="button">{text}</button>)}
+</div>
+</div>
+<div class="ft">
+<div data-ask-turnstile></div>
+<label class="cap" for="chat-q" style="display:block">Your question</label>
+<div style="margin-top:6px;display:flex;gap:8px">
+<input id="chat-q" type="text" value="" placeholder="Ask about what you’re reading">
+<button class="btn" type="button" data-action="send">Ask</button>
+</div>
+</div>
+</aside>
+<template data-chat-ctx>
+<div style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px">
+<span class="ctx"><span>About:</span><span data-chat-ctx-label></span></span>
+<button class="navlink navbtn" type="button" data-action="clear-ctx">Clear</button>
+</div>
+</template>
+<template data-chat-thread>
+<div class="qb"></div>
+<div class="ab" data-chat-answer></div>
+<div class="tl" hidden data-chat-email><a class="ext" href="mailto:lcoleman0422@yahoo.com">Email Leo</a></div>
+<div class="tl" hidden data-chat-fresh><button class="btn2" type="button" data-action="new-conversation">Start a new conversation</button></div>
+<div class="tl" hidden data-chat-trace>
+<a class="ext" href="#" target="_blank" rel="noopener" aria-label="Trace of this answer (opens in a new tab)">Trace of this answer<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7H17V16"></path></svg></a>
+<p class="foot" style="margin:0 0 8px" hidden data-chat-trace-note>The trace shows each step the agent took, the passages it read and the model calls.</p>
+</div>
+</template>

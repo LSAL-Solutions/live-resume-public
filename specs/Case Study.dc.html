@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Sans:wght@400;500&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>html,body{margin:0;background:#f4f1eb}a{color:#244cdf}a:hover{color:#1a2430}</style>
+  <script src="image-slot.js"></script>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; padding-right: {{ askPad }}; transition: padding-right 450ms cubic-bezier(.2,.7,.2,1); background: {{ pageBg }}; color: rgb(26,36,48); font-family: 'DM Sans', system-ui, sans-serif;">
+  <sc-if value="{{ notEmbed }}" hint-placeholder-val="{{ true }}">
+<header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 10px clamp(24px, 6.667vw, 96px); background: rgb(244,241,235);">
+    <a href="Harness%20Build.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; color: inherit; text-decoration: none;">
+      <span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(26,36,48); color: rgb(244,241,235); font: 400 12px/16px 'DM Sans', system-ui, sans-serif; letter-spacing: 0.02em;">LC</span>
+      <span style="display: flex; flex-direction: column;">
+        <span style="font: 500 14px/20px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">Leo Coleman</span>
+        <span style="font: 400 11px/16px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">Applied AI Engineer</span>
+      </span>
+    </a>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+      <span style="display: flex; align-items: center; gap: 8px; margin-right: 10px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116); white-space: nowrap;">
+        <span>Holly Springs, NC</span>
+        <span aria-hidden="true">·</span>
+        <a href="tel:+16197627277" style="color: inherit; text-decoration: none;" style-hover="color: rgb(26,36,48);">(619) 762-7277</a>
+      </span>
+      <a href="assets/Leo-Coleman-Resume.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 10px; background: rgb(232,236,251); color: rgb(36,76,223); font: 500 13px/18px 'DM Sans', system-ui, sans-serif; text-decoration: none; white-space: nowrap;">Résumé
+        <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3H9V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/leo-coleman-a6815296/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 10px; color: rgb(26,36,48); font: 500 13px/18px 'DM Sans', system-ui, sans-serif; text-decoration: none; white-space: nowrap;" style-hover="color: rgb(36,76,223);">LinkedIn
+        <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3H9V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </nav>
+  </header>
+</sc-if>
+
+  <section style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 32px; padding: 16px clamp(24px, 6.667vw, 96px) 44px; background: {{ cs.tint }};">
+    <div style="flex: 7 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px;">
+      <sc-if value="{{ notEmbed }}" hint-placeholder-val="{{ true }}">
+<a href="Harness%20Build.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-decoration: none;" style-hover="color: rgb(26,36,48);">← Site plan</a>
+</sc-if>
+      <sc-if value="{{ isEmbed }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;">
+          <button type="button" onClick="{{ backToEstate }}" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; background: rgb(232,236,251); color: rgb(26,36,48); font: 500 13px/18px 'DM Sans', system-ui, sans-serif;" style-hover="color: rgb(36,76,223);">← Back to the estate</button>
+          <a href="{{ fullHref }}" target="_top" style="display: inline-flex; align-items: center; min-height: 40px; font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(36,76,223); text-decoration: none;" style-hover="text-decoration: underline;">Open the full page ↗</a>
+        </div>
+      </sc-if>
+      <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.eyebrow }}</p>
+      <h1 style="margin: 0; font: 400 clamp(40px, 4.4vw, 64px)/1.04 'DM Serif Display', Georgia, serif; letter-spacing: -0.01em; color: rgb(26,36,48);">
+        <span style="display: block;">{{ cs.t1 }}</span>
+        <span style="display: block; font-style: italic; color: rgb(36,76,223);">{{ cs.t2 }}</span>
+      </h1>
+      <p style="margin: 0; max-width: 40em; font: 400 17px/27px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ cs.lede }}</p>
+    </div>
+    <div style="flex: 4 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-bottom: 6px;">
+      <sc-if value="{{ cs.soon }}" hint-placeholder-val="{{ false }}">
+        <span style="align-self: flex-start; padding: 4px 10px; border-radius: 6px; background: rgb(26,36,48); font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(244,241,235);">Coming soon</span>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">Scope</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <sc-for list="{{ cs.scope }}" as="tag" hint-placeholder-count="5">
+            <span style="padding: 4px 10px; border-radius: 6px; background: {{ cs.tagBg }}; font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ tag }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;">
+        <a href="{{ cs.demo.href }}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: rgb(36,76,223); color: #ffffff; font: 500 13px/18px 'DM Sans', system-ui, sans-serif; text-decoration: none;" style-hover="background: rgb(26,36,48); color: #ffffff;">
+          <span>Explore demo</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3H9V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <button type="button" onClick="{{ toDocs }}" style="all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 13px/18px 'DM Sans', system-ui, sans-serif; color: rgb(36,76,223);" style-hover="text-decoration: underline; text-underline-offset: 3px;">
+          <span>Technical documentation</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1V11M2 7L6 11L10 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; padding: 48px clamp(24px, 6.667vw, 96px) 0;">
+    <div style="flex: 7 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+        <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.stage.eyebrow }}</p>
+        <a href="{{ cs.demo.href }}" target="_blank" rel="noopener noreferrer" style="font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(36,76,223); text-decoration: none;" style-hover="text-decoration: underline;">{{ cs.demo.label }} ↗</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid rgb(220,220,214); border-radius: 12px; background: rgb(255,253,250);">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px;">
+          <h2 style="margin: 0; font: 400 22px/28px 'DM Serif Display', Georgia, serif; color: rgb(26,36,48);">{{ cs.stage.title }}</h2>
+          <span style="font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; color: rgb(98,103,116);">{{ cs.stage.link }}</span>
+        </div>
+        <p style="margin: 0; font: 400 13px/20px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ cs.stage.caption }}</p>
+        <div style="position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid rgb(220,220,214); border-radius: 10px; background: rgb(244,241,235);">
+          <sc-if value="{{ cs.hasPoster }}" hint-placeholder-val="{{ false }}">
+            <div role="img" aria-label="{{ cs.stage.alt }}" style="position: absolute; inset: 0; background-image: url({{ cs.stage.poster }}); background-position: center; background-size: contain; background-repeat: no-repeat;"></div>
+          </sc-if>
+          <sc-if value="{{ cs.noPoster }}" hint-placeholder-val="{{ true }}">
+            <div style="position: absolute; inset: 0;">
+              <image-slot id="cs-stage-{{ id }}" shape="rect" fit="contain" placeholder="{{ cs.stage.slot }}"></image-slot>
+            </div>
+          </sc-if>
+          <span style="position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 6px; background: rgba(255,253,250,0.92); box-shadow: inset 0 0 0 1px rgb(220,220,214); font: 400 10px/14px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.stage.badge }}</span>
+        </div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+          <sc-for list="{{ cs.rail }}" as="r" hint-placeholder-count="3">
+            <li style="padding-top: 8px; border-top: 2px solid {{ r.line }};">
+              <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: {{ r.col }};">{{ r.k }}</p>
+              <p style="margin: 2px 0 0; font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ r.t }}</p>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+    </div>
+    <div style="flex: 5 1 360px; min-width: 0; display: flex; flex-direction: column;">
+      <p style="margin: 0; padding-bottom: 12px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.stepsLabel }}</p>
+      <sc-for list="{{ cs.steps }}" as="st" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid rgb(220,220,214);">
+          <span style="font: 400 12px/24px 'DM Mono', ui-monospace, monospace; color: rgb(36,76,223);">{{ st.n }}</span>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <p style="margin: 0; font: 500 16px/24px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ st.title }}</p>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px;">
+              <sc-for list="{{ st.items }}" as="it" hint-placeholder-count="3">
+                <li style="font: 400 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">{{ it }}</li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding: 72px clamp(24px, 6.667vw, 96px) 0;">
+    <p style="margin: 0; padding-bottom: 12px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">The case study</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 32px;">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column;">
+        <sc-for list="{{ cs.qLeft }}" as="qq" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 20px 0; border-top: 1px solid rgb(220,220,214);">
+            <p style="margin: 0; font: 500 15px/22px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ qq.title }}</p>
+            <p style="margin: 0; max-width: 40em; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ qq.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column;">
+        <sc-for list="{{ cs.qRight }}" as="qq" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 20px 0; border-top: 1px solid rgb(220,220,214);">
+            <p style="margin: 0; font: 500 15px/22px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ qq.title }}</p>
+            <p style="margin: 0; max-width: 40em; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ qq.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section ref="{{ docsRef }}" style="display: flex; flex-direction: column; gap: 28px; padding: 72px clamp(24px, 6.667vw, 96px) 0;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">Technical documentation</p>
+      <p style="margin: 0; max-width: 46em; font: 400 16px/26px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48); text-wrap: pretty;">{{ cs.docs.intro }}</p>
+    </div>
+    <sc-if value="{{ cs.docs.hasFigure }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 24px; border: 1px solid rgb(220,220,214); border-radius: 12px; background: rgb(255,253,250);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-bottom: 10px; border-bottom: 1px solid rgb(220,220,214);">
+          <span style="font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.docs.fig.eyebrow }}</span>
+          <span style="font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(26,36,48);">{{ cs.docs.fig.title }}</span>
+          <span style="font: 400 11px/16px 'DM Mono', ui-monospace, monospace; color: rgb(98,103,116);">{{ cs.docs.fig.version }}</span>
+        </div>
+        <image-slot id="cs-harness-sheet-1" shape="rounded" radius="10" placeholder="Drop Sheet 1: the harness, drawn as a primitive" style="display: block; width: 100%; aspect-ratio: 16 / 7;"></image-slot>
+        <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; color: rgb(98,103,116);">{{ cs.docs.fig.note }}</p>
+      </div>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; gap: 32px;">
+      <sc-if value="{{ cs.docs.hasNumbered }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column;">
+          <p style="margin: 0; padding-bottom: 10px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.docs.numbered.label }}</p>
+          <sc-for list="{{ cs.docs.numbered.items }}" as="ni" hint-placeholder-count="5">
+            <div style="display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid rgb(220,220,214);">
+              <span style="font: 400 12px/22px 'DM Mono', ui-monospace, monospace; color: rgb(36,76,223);">{{ ni.n }}</span>
+              <div style="display: flex; flex-direction: column; gap: 2px;">
+                <span style="font: 500 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ ni.t }}</span>
+                <span style="font: 400 13px/20px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ ni.s }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-for list="{{ cs.docs.defs }}" as="dl" hint-placeholder-count="1">
+        <div style="display: flex; flex-direction: column;">
+          <p style="margin: 0; padding-bottom: 10px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ dl.label }}</p>
+          <sc-for list="{{ dl.rows }}" as="dr" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid rgb(220,220,214);">
+              <span style="font: 400 12px/22px 'DM Mono', ui-monospace, monospace; color: rgb(36,76,223);">{{ dr.k }}</span>
+              <span style="font: 400 14px/22px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48); text-wrap: pretty;">{{ dr.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <sc-if value="{{ cs.docs.hasChips }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.docs.chips.label }}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid rgb(220,220,214);">
+            <sc-for list="{{ cs.docs.chips.items }}" as="ch" hint-placeholder-count="6">
+              <span style="padding: 5px 10px; border-radius: 6px; background: rgb(255,253,250); box-shadow: inset 0 0 0 1px rgb(220,220,214); font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ ch }}</span>
+            </sc-for>
+          </div>
+          <sc-if value="{{ cs.docs.chips.hasNote }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; font: 400 13px/20px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ cs.docs.chips.note }}</p>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+    <sc-for list="{{ cs.docs.tables }}" as="tb" hint-placeholder-count="0">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px;">
+          <p style="margin: 0; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ tb.label }}</p>
+          <span style="font: 400 12px/18px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">{{ tb.note }}</span>
+        </div>
+        <div style="overflow-x: auto; border: 1px solid rgb(220,220,214); border-radius: 12px; background: rgb(255,253,250);">
+          <div style="min-width: {{ tb.minW }};">
+            <div style="display: grid; grid-template-columns: {{ tb.cols }}; gap: 16px; padding: 10px 16px; border-bottom: 1px solid rgb(220,220,214);">
+              <sc-for list="{{ tb.head }}" as="hd" hint-placeholder-count="2">
+                <span style="font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ hd }}</span>
+              </sc-for>
+            </div>
+            <sc-for list="{{ tb.rows }}" as="row" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: {{ row.cols }}; gap: 16px; padding: 11px 16px; border-top: 1px solid {{ row.rule }};">
+                <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="2">
+                  <span style="font: {{ cell.font }}; color: {{ cell.col }}; overflow-wrap: anywhere; text-wrap: pretty;">{{ cell.t }}</span>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; padding: 72px clamp(24px, 6.667vw, 96px) 0;">
+    <div style="flex: 7 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
+      <sc-if value="{{ cs.hasInside }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column;">
+          <p style="margin: 0; padding-bottom: 4px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.inside.label }}</p>
+          <sc-for list="{{ cs.inside.rows }}" as="row" hint-placeholder-count="3">
+            <a href="{{ row.href }}" target="{{ row.target }}" rel="noopener" style="display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 14px 0; border-bottom: 1px solid rgb(220,220,214); color: rgb(26,36,48); text-decoration: none;" style-hover="color: rgb(36,76,223);">
+              <span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(26,36,48); color: rgb(244,241,235); font: 400 12px/16px 'DM Sans', system-ui, sans-serif; letter-spacing: 0.02em;">{{ row.mono }}</span>
+              <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;">
+                <span style="font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">{{ row.title }}</span>
+                <span style="font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">{{ row.description }}</span>
+              </span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none;"><path d="M3 9L9 3M4 3H9V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column;">
+        <p style="margin: 0; padding-bottom: 4px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.next.label }}</p>
+        <a href="{{ cs.next.href }}" style="display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 14px 0; border-bottom: 1px solid rgb(220,220,214); color: rgb(26,36,48); text-decoration: none;" style-hover="color: rgb(36,76,223);">
+          <span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: rgb(26,36,48); color: rgb(244,241,235); font: 400 12px/16px 'DM Sans', system-ui, sans-serif; letter-spacing: 0.02em;">{{ cs.next.mono }}</span>
+          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column;">
+            <span style="font: 500 16px/24px 'DM Sans', system-ui, sans-serif;">{{ cs.next.title }}</span>
+            <span style="font: 400 12px/16px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116);">{{ cs.next.description }}</span>
+          </span>
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="flex: none;"><path d="M1.5 6H10.5M7 2.5L10.5 6L7 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+    </div>
+    <sc-if value="{{ cs.hasAside }}" hint-placeholder-val="{{ true }}">
+      <div style="flex: 5 1 340px; min-width: 0; display: flex; flex-direction: column;">
+        <p style="margin: 0; padding-bottom: 12px; font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">{{ cs.aside.label }}</p>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 20px 0; border-top: 1px solid rgb(220,220,214);">
+          <p style="margin: 0; font: 500 15px/22px 'DM Sans', system-ui, sans-serif; color: rgb(26,36,48);">{{ cs.aside.title }}</p>
+          <p style="margin: 0; font: 400 15px/24px 'DM Sans', system-ui, sans-serif; color: rgb(98,103,116); text-wrap: pretty;">{{ cs.aside.body }}</p>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <p style="margin: 0; padding: 96px clamp(24px, 6.667vw, 96px) 0; font: 400 clamp(32px, 3.4vw, 48px)/1.1 'DM Serif Display', Georgia, serif; color: rgb(26,36,48);">Proof in working <span style="font-style: italic; color: rgb(36,76,223);">products.</span></p>
+
+  <sc-if value="{{ notEmbed }}" hint-placeholder-val="{{ true }}">
+<footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 64px; padding: 24px clamp(24px, 6.667vw, 96px) 128px; border-top: 1px solid rgb(220,220,214);">
+    <span style="font: 400 11px/16px 'DM Mono', ui-monospace, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(98,103,116);">Live résumé · MyLiveResi.app</span>
+    <a href="Harness%20Build.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font: 400 13px/18px 'DM Sans', system-ui, sans-serif; color: rgb(36,76,223); text-decoration: none;" style-hover="text-decoration: underline;">← Back to the site plan</a>
+  </footer>
+</sc-if>
+
+  <sc-if value="{{ notEmbed }}" hint-placeholder-val="{{ true }}">
+<dc-import name="Ask Palette" mode="page" current="{{ id }}" hint-size="0px,0px"></dc-import>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const R = 'https://myliveresi.app';
+const PAGE = 'Case%20Study.dc.html?p=';
+const ORDER = ['harness', 'quantlay', 'axis', 'resi', 'estate'];
+const ROW = {
+  harness: { mono: 'AH', title: 'The harness', description: 'One harness. Every agent team.' },
+  quantlay: { mono: 'QL', title: 'Quantlay', description: 'Research, tickets and Ask AI in one mobile experience.' },
+  axis: { mono: 'AL', title: 'Axis Learning', description: 'School photos to a weekly study guide.' },
+  resi: { mono: 'MR', title: 'MyLiveResi.app', description: 'A résumé you can ask. Coming soon.' },
+  estate: { mono: 'ES', title: 'Estate console', description: 'Reads from your tools, writes only through pull requests.' },
+};
+const live = (src, frame, captured, layers) => ({ label: 'The live view', rows: [{ k: 'Source', v: src }, { k: 'Frame', v: frame }, { k: 'Captured', v: captured }].concat(layers.map(([k, v]) => ({ k, v }))) });
+
+// Case-study content from live-resume src/lib/projects.ts; the harness's technical documentation from docs/harness-showcase.md.
+const CS = {
+  harness: {
+    tint: '#e8ecfb', tagBg: 'rgb(255,253,250)',
+    eyebrow: 'Agent harness / The system case study', title: ['One harness.', 'Every agent team.'],
+    lede: 'Storage, ownership and execution for any agent role. A SQL ledger admits the work, a supervisor plans it, local and frontier models take their turns, workers hand in evidence, and a person approves anything that reaches outside.',
+    scope: ['Deep Agents', 'LangGraph', 'SQL ledger', 'Tool plans', 'Approvals', 'Recovery'],
+    demo: { label: 'See it run', href: R + '/harness#kernel' },
+    stage: { eyebrow: 'The stage / Live run', link: 'resume-showcase@1', title: 'Your question, as a real run.', caption: 'Ask a question about building software and the harness admits it as a bounded, read-only run: a supervisor plans, two workers research the pinned docs, and the ledger streams here row by row. When the cluster can’t be reached, the 3 October recorded run stands in.', slot: 'The live run embeds here, started by your question.', badge: 'Recorded run · 3 October 2026', rail: ['The plan and its tasks', 'Workers and their sources', 'The answer and its ledger'] },
+    stepsLabel: 'How a run settles',
+    steps: [
+      { title: 'Admit', items: ['The objective, admitted as a run', 'Tasks fenced and settled in SQL', 'Workers routed turn by turn'] },
+      { title: 'Approve', items: ['A gate that can only escalate', 'Anything outside waits for a person', 'Bound to its exact arguments'] },
+      { title: 'Recover', items: ['Every row written as it happens', 'Exact replay, with no model calls', 'Resume from the last committed step'] },
+    ],
+    questions: [
+      { title: 'User need', body: 'Agent teams that can be trusted with real work: every step recorded, every outside effect approved by a person, every crash recoverable.' },
+      { title: 'Engineering scope', body: 'The ledger and journal; fenced tasks, attempts and operations; the tool-call ledger and its gate; goal admission, task expansion and worker routing; a local goal supervisor with a frontier planner; per-turn routing between an efficient and a capable model; evidence ranked by trajectory; typed head reads in place of generated text; a cluster shell with a persistent interpreter; a signed browser; per-card worktrees.' },
+      { title: 'Product experience', body: 'Submit an objective. Watch the supervisor plan and the workers hand in evidence. Approve the one step that touches the outside.' },
+      { title: 'Design decision', body: 'SQL is the source of truth, not the model’s context. Work is admitted, fenced and settled in the ledger — which is why a completed run replays with no model calls, and why a crash resumes instead of starting over.' },
+      { title: 'Proof to attach', body: 'One recorded run’s evidence ranking, typed review and ledger, recomputed in the page from its own records; the test suite — 923 passing on SQLite, 5 October 2026; the port map and the kernel report.' },
+    ],
+    docs: {
+      intro: 'What the live stage needs from the harness, and what it may show. Every call goes through the résumé’s server: the browser never talks to the harness, the key stays server-side, everything is read-only and nothing reaches outside.',
+      fig: { eyebrow: 'Technical diagrams', title: 'Sheet 1 · The harness, drawn as a primitive', version: 'agent-harness 0.2.0 · main', note: 'Assembled, exploded, traced and settled as the page scrolls.' },
+      numbered: { label: 'Shown live, most distinctive first', items: [
+        { t: 'The kernel ledger and exact replay', s: 'The visitor’s question runs as a bounded, read-only run; its rows stream to the page and replay from the ledger.' },
+        { t: 'A gate that can only escalate', s: 'Each command returns its effect class, the rule that matched, the verdict and the reasons.' },
+        { t: 'Evidence by trajectory', s: 'Euler–Frenet ranking on lexical-hash coordinates: the passages admitted into context, and the ones left cold.' },
+        { t: 'The fleet scheduler', s: 'Each model server serving or draining, what is running and waiting, and the time spent queued.' },
+        { t: 'Typed head reads, recorded', s: 'Cells recomputed from recorded logits; the reader can move the margin and mass floors.' },
+        { t: 'Model auto-discovery', s: 'Layer pattern, experts, KV dtype and context length, each fact with its provenance.' },
+        { t: 'The seats', s: 'Which seat and model answered each turn.' },
+      ] },
+      defs: [{ label: 'Scope and limits', rows: [
+        { k: 'Tenant', v: 'live-resume' },
+        { k: 'Principal', v: 'visitor:<16 hex of HMAC(site secret, session id)>, computed by the résumé’s server' },
+        { k: 'Recorded runs', v: 'One active run per visitor, 5 per visitor an hour, 60 a day site-wide' },
+        { k: 'Live runs, here', v: '4 starts per visitor in 30 minutes; 300-character questions; polls wait up to 20 s' },
+        { k: 'Live runs, harness', v: 'One per visitor and two site-wide; 4 tasks and 7 minutes a run; stopped 60 s after nobody follows; 3 follow-ups' },
+        { k: 'Listener', v: 'Port 2025, a Bearer key for platform live-resume; port 2024 stays internal' },
+      ] }],
+      chips: { label: 'Never shown publicly', note: 'One exception: a worker’s search query and the public page it read, because they are the research on the visitor’s own question.', items: ['Scope, tenant, principal and run IDs', 'Agent instructions and system prompts', 'Tool arguments and gate previews', 'File paths', 'Raw errors', 'Keys', 'Slot holders and owner IDs', '/work contents', 'Other platforms’ usage beyond counts'] },
+      tables: [
+        { label: 'The showcase contract', note: 'Built in this order: fleet, gate, rank, models and seats, typed replay, runs.', head: ['Route', 'Body'], cols: 'minmax(0, 1.4fr) minmax(0, 1fr)', minW: '520px', rows: [
+          ['GET /showcase/v1/fleet', '—'], ['POST /showcase/v1/gate', '{command}'], ['POST /showcase/v1/rank', '{question, candidates ≤16}'], ['GET /showcase/v1/typed/replays', '—'], ['POST /showcase/v1/typed/replay', '{id}'], ['GET /showcase/v1/models', '—'], ['GET /showcase/v1/seats', '—'], ['POST /showcase/v1/runs', '{question, pages}'], ['GET /showcase/v1/runs/{id}/events?after=', '—'], ['GET /showcase/v1/runs/{id}/result', '—'], ['POST /showcase/v1/runs/{id}/replay', '—'],
+        ] },
+        { label: 'What a live run shows, event by event', note: 'Team resume-showcase@1, preset build-question.', head: ['Event', 'Shown', 'Left out'], cols: 'minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1.3fr)', minW: '640px', rows: [
+          ['plan', 'The planner’s assessment, the task names, the status', '—'],
+          ['supervisor', 'The turn, its text, Switchyard’s pick, what it handed out', 'Other tool arguments'],
+          ['worker', 'The role, the task, Switchyard’s pick, each tool call in words', 'The route’s settings; every argument but a search’s query and a page’s address'],
+          ['tool_result', 'The status; for a search, the addresses it found', 'Every result body: page text, file contents, paths'],
+          ['message', 'Sender, recipient and text', 'The visitor’s ID'],
+          ['tasks', 'Each task’s seat and status', '—'],
+          ['answer', 'The editor’s text and its sources', '—'],
+          ['answer_withheld, stopped', 'The reason', '—'],
+        ] },
+      ],
+    },
+    inside: { label: 'Its use cases', rows: [{ id: 'quantlay', description: 'Research, tickets and Ask AI on one tensor bus; the Desk answers through typed, receipted tools.' }, { id: 'axis' }, { id: 'estate', description: 'Reads from your tools, writes only through pull requests; its DevOps engineer runs on the harness.' }, { mono: 'SB', title: 'StateBlock', description: 'The runtime the harness’s safety mechanisms come from.', href: R + '/stateblock' }] },
+    aside: { label: 'Why the harness comes first', title: 'One engagement, the whole system', body: 'Every product here is a surface over the same engineering. The harness is what makes an agent’s work admissible, approved and recoverable — so it is the thing to show before the products that depend on it.' },
+  },
+  quantlay: {
+    tint: '#efe7e0',
+    eyebrow: 'Quantlay / Platform case study', title: ['From sports data', 'to decisions.'],
+    lede: 'A sports research platform connecting dense data, parlay tickets, live odds and conversational AI.',
+    scope: ['Models', 'Harness', 'Mobile UX'],
+    demo: { label: 'Start the guided demo', href: 'https://quantlay.world/?demo=tour&from=resume' },
+    stage: { eyebrow: 'The stage / Live view', link: 'quantlay.world', title: 'The live site, read-only.', caption: 'A controllable view of quantlay.world, held while the page scrolls: the featured game’s weather scene, who wins as one number in 100 and one bar, the likely score and total against the book’s line, tonight’s strongest calls.', slot: 'The live view embeds here, driven by scroll.', poster: 'public/stage/quantlay-landing.webp', alt: 'quantlay.world landing, captured 5 October 2026', badge: 'Capture · 5 October 2026', rail: ['The working product', 'One feature in focus', 'Product, agent, platform'] },
+    stepsLabel: 'The product experience',
+    steps: [
+      { title: 'Research', items: ['The hero card: who wins in 100, one bar, the calls', 'The weather scene over the game, live', 'Every line on the board, then the matchup'] },
+      { title: 'Tickets', items: ['Selected legs', 'Current odds', 'The research behind them'] },
+      { title: 'Ask AI', items: ['A question in context', 'Relevant research', 'The answer in the view'] },
+    ],
+    questions: [
+      { title: 'User need', body: 'Make dense sports research useful on a phone, while connecting the information to tickets, live odds and questions.' },
+      { title: 'Engineering scope', body: 'Model adaptation, a shared harness, a three-node DGX Spark platform, agent operations and an agent marketing team.' },
+      { title: 'Product experience', body: 'Research first. Inspect a parlay ticket. Ask a question with the relevant context still in view.' },
+      { title: 'Design decision', body: 'Position the product between numbers alone and chat alone, with useful context visible before the user asks.' },
+      { title: 'Proof to attach', body: 'The live product, a short walkthrough, a readable architecture view and dated model or workflow evaluations.' },
+      { title: 'Built on the harness', body: 'Ask runs on quantlay_agent: the model reads the engine’s resident tensors through a read-only bus view, works through typed, receipted tools, and every tool edge passes a law gate — registered knobs only, no prices.' },
+    ],
+    docs: { intro: 'What sits under the live view, and how the page frames it.', defs: [live('quantlay.world in production, lab.quantlay.world behind Access in development', '1280 × 800, read-only, steered by the scroll stages', '5 October 2026', [['Agent', 'The Desk answers in context, through typed and receipted tools on the harness.'], ['Platform', 'Three DGX Spark nodes: 8,192 simulations a game, the models, the data lake.']])] },
+    inside: { label: 'Inside Quantlay', rows: [{ mono: 'QA', title: 'Quantlay Ask', description: 'The Desk, the gate and the receipts.', href: R + '/quantlay/ask' }, { mono: 'QM', title: 'The models', description: 'Worlds counted on joint paths.', href: R + '/quantlay/models' }] },
+  },
+  axis: {
+    tint: '#e2eae5',
+    eyebrow: 'Axis Learning / AI workflow case study', title: ['The school week,', 'made manageable.'],
+    lede: 'A guide arrives each week; she answers it on any device and turns it in; a grown-up reviews it and the feedback comes back, live. Photos of schoolwork become the week’s material.',
+    scope: ['Weekly guides', 'Review loop', 'Accounts', 'Web + apps'],
+    demo: { label: 'Start the guided demo', href: 'https://axis-learning.app/demo/?demo=tour&from=resume' },
+    stage: { eyebrow: 'The stage / Live view', link: 'axis-learning.app', title: 'This week’s guide.', caption: 'The real app — every screen the family uses — on made-up content: Ivy’s week, held in your browser’s memory while this page scrolls. Nothing is kept, and the photo readings are written in for the demo.', slot: 'The demo embeds here, driven by scroll.', poster: 'public/stage/axis-guide.webp', alt: 'Axis Learning guide player, captured 6 October 2026', badge: 'Capture · 6 October 2026', rail: ['The guide', 'One answer, reviewed', 'Capture, organize, study'] },
+    stepsLabel: 'From photo to study plan',
+    steps: [
+      { title: 'Capture', items: ['A photo of schoolwork', 'Check the details', 'What goes into the week'] },
+      { title: 'Organize', items: ['The week: what is left, what came back', 'The next step in a tonal panel', 'Guides planned for later weeks'] },
+      { title: 'Study', items: ['Answer and turn it in', 'Got it or Try again, with hints', 'Progress: sessions, streak, try-agains fixed'] },
+    ],
+    questions: [
+      { title: 'User need', body: 'A child’s weekly schoolwork turned into something she can actually work through — and a grown-up can review.' },
+      { title: 'Engineering scope', body: 'One Flutter code base for the web site and the phone, tablet and Mac apps, on Material 3. A Dart server that runs at home on JSON files or with accounts: households in Postgres with row-level security, grown-ups on Auth0, a child’s device paired with a code, live updates over NATS JetStream.' },
+      { title: 'Product experience', body: 'Open the week. Answer the guide on any device. Turn it in and get the feedback back, live — Got it, Try again, a hint, a sticker.' },
+      { title: 'Design decision', body: 'Three study styles — Explore for K–5, Build for 6–8, Focus for 9–12 — suggested by her grade and chosen by her, with how much guidance she wants a separate choice.' },
+      { title: 'Proof to attach', body: 'The live site, a guide from worksheet to turned-in round, the review loop and docs/ACCOUNTS.md.' },
+      { title: 'Built on the harness', body: 'The repo ships the standards a harness follows to write guides and maps. Reading a photo of schoolwork, the short lesson, the study helper, flashcards and the practice quiz run on example content and carry a Sample tag until that backend lands.' },
+    ],
+    docs: { intro: 'What sits under the live view, and how the page frames it.', defs: [live('axis-learning.app/demo, the real app on made-up content', '1280 × 800 on wide screens, 390 × 700 on a phone; read-only', '6 October 2026', [['Capture', 'A photo becomes a guide. The demo’s three photos have their readings written in.'], ['Organize', 'The guide joins her week, with a due date.'], ['Study', 'She turns it in; a grown-up’s review comes back with a hint.']])] },
+  },
+  resi: {
+    tint: '#ebe9e4', soon: true,
+    eyebrow: 'MyLiveResi.app / Product case study', title: ['A résumé', 'you can ask.'],
+    lede: 'Live résumés built from a person’s real work — live sites, repos, uploads and recordings. Every claim carries its evidence, and the agent answers only from claims the owner approved. This page is the first one.',
+    scope: ['Evidence IDs', 'Approvals', 'Ask', 'Depth gate'],
+    demo: { label: 'Open the live résumé', href: R },
+    stage: { eyebrow: 'The stage / Walkthrough', link: 'myliveresi.app', title: 'This page, as the first live résumé.', caption: 'The landing you just scrolled is the first MyLiveResi.app résumé: five builds, each opening onto its live product and its case study, with an agent that answers from the write-ups.', slot: 'A recorded walkthrough lands here.', badge: 'Coming soon', rail: ['The work, built in front of you', 'One claim and its evidence', 'Ask, from approved claims'] },
+    stepsLabel: 'How a résumé goes live',
+    steps: [
+      { title: 'Collect', items: ['Live sites, repos, uploads and recordings', 'Each claim tied to an evidence ID'] },
+      { title: 'Approve', items: ['The owner approves every claim', 'Nothing public until it is approved'] },
+      { title: 'Ask', items: ['Recruiters ask in plain language', 'Answers only from approved claims', '“I don’t know — ask Leo.”'] },
+    ],
+    questions: [
+      { title: 'User need', body: 'Recruiters can’t tell what on a résumé is real. They want to see the work run and hear how it was built.' },
+      { title: 'Engineering scope', body: 'Evidence collection, the claim ledger, the owner’s approval flow, the depth gate and Ask, all on the harness.' },
+      { title: 'Product experience', body: 'Open a project. Try it live. Ask how it was built, and get an answer with its sources.' },
+      { title: 'Design decision', body: 'Four facets and no score — Runs, Endures, Reasoned, Confirmed. Passes of 30, 90 or 180 days that don’t renew.' },
+      { title: 'Proof to attach', body: 'This page: every build links to its live product and its case study.' },
+      { title: 'Built on the harness', body: 'Ask goes through the harness’s model gateway; it answers only from approved claims and says when it doesn’t know.' },
+    ],
+    docs: { intro: 'The planned mechanics. MyLiveResi.app is in build; this landing is its first résumé.', defs: [{ label: 'Planned mechanics', rows: [{ k: 'Evidence', v: 'Every claim carries an evidence ID: a crawled page, a commit, an uploaded file, a timestamp' }, { k: 'Approval', v: 'Nothing is public until the owner approves it' }, { k: 'Depth gate', v: 'Runs, Endures, Reasoned and Confirmed — four facets, no score' }, { k: 'Passes', v: '30, 90 and 180 days at $29, $69 and $119; they don’t renew' }] }] },
+    aside: { label: 'Status', title: 'Coming soon', body: 'MyLiveResi.app is in build. This landing — the harness and the products on it — is its first résumé.' },
+  },
+  estate: {
+    tint: '#f1e6df',
+    eyebrow: 'Estate console / Operations case study', title: ['The estate,', 'drawn as motion.'],
+    lede: 'The platform engineer’s view of the estate — services, fleets, SLOs, deploys, agents and policies on one map. It reads from your tools and writes only through pull requests.',
+    scope: ['Flutter web', 'Material 3', 'k3s', 'Flux', 'PRs only'],
+    demo: { label: 'Take the tour', href: R + '/console/?demo=tour&from=resume' },
+    stage: { eyebrow: 'The stage / Live view', link: 'The console, read-only', title: 'The estate, live.', caption: 'The real console on the real cluster — three DGX Sparks, read every ten seconds — as a visitor sees it: states and counts in the namespaces Leo allows, never logs, secrets or this site’s own namespace. Nothing here can change it.', slot: 'The console embeds here, driven by scroll.', poster: 'public/stage/estate-map.webp', alt: 'Estate console map, captured 6 October 2026', badge: 'Capture · 6 October 2026', rail: ['Every service', 'One service’s sheet', 'Lately on the estate'] },
+    stepsLabel: 'The product experience',
+    steps: [
+      { title: 'Find', items: ['The map: layers, lens, filters', 'Search by name, ID or IP', 'The service and its sheet'] },
+      { title: 'Change', items: ['Deploy a service: where, what, reach, isolation, why', 'A dry run in words, or every file of the PR', 'Open pull request, then Awaiting merge → Reconciling → Rolling out → Ready'] },
+      { title: 'Since you left', items: ['What changed, in order', 'What needs you', 'The permalink that carries it all'] },
+    ],
+    questions: [
+      { title: 'User need', body: 'One place to see the whole estate and change it safely.' },
+      { title: 'Engineering scope', body: 'The console shell — state, header, rails, maps drawn as painters, panels, overlays, footer — the estate fixtures, the Kubernetes mapping and the live-reader seam; Deploy a service, with its dry run and the pull request followed to Ready; Delivery; the Work destination; and the DevOps engineer on the harness.' },
+      { title: 'Product experience', body: 'Find the service. Deploy or change it — it opens a pull request and follows it to Ready. Read what happened since you left.' },
+      { title: 'Design decision', body: 'Every write path creates a change and opens the tray with “PR #N opened”; stops and alerts are immediate and audited; actions show a dry run and need a change ticket.' },
+      { title: 'Proof to attach', body: 'The live visitor view, the Kubernetes mapping document and the harness port map.' },
+      { title: 'Built on the harness', body: 'The AI DevOps engineer runs on the harness with StateBlock’s mechanisms ported light: who may do what, a person’s approval before a change, a write settled by a later observation, recovery after a crash, a typed catalog of runbooks.' },
+    ],
+    docs: { intro: 'What sits under the live view, and how the page frames it.', defs: [live('The console’s read-only visitor view, served from the résumé’s own origin', '1280 × 800; on a phone it opens on the list', '6 October 2026', [['Readers', 'Kubernetes, Prometheus, Flux and the tunnels, read every ten seconds.'], ['Visitor', 'Get and list in allowed namespaces only, on a ten-minute token the site signs.'], ['Writes', 'None here. Leo’s changes are pull requests that Flux applies.']])] },
+  },
+};
+
+const RULE = 'rgb(220,220,214)', SOFT_RULE = 'rgb(236,234,228)', INK = 'rgb(26,36,48)', MUTED = 'rgb(98,103,116)', COBALT = 'rgb(36,76,223)';
+const pad = (n) => String(n).padStart(2, '0');
+const rowFor = (r, pg) => {
+  if (r.id) return Object.assign({}, ROW[r.id], r.description ? { description: r.description } : {}, { href: (pg || PAGE) + r.id, target: '_self' });
+  return { mono: r.mono, title: r.title, description: r.description, href: r.href, target: '_blank' };
+};
+
+class Component extends DCLogic {
+  docsRef = React.createRef();
+  state = { id: 'harness', askPad: 0, embed: false };
+  componentWillUnmount() { window.removeEventListener('hb-ask-state', this.onAskState); }
+  componentDidMount() {
+    // the page gives the Ask column its width while it shows (70 / 30)
+    this.onAskState = () => {};
+    window.addEventListener('hb-ask-state', this.onAskState);
+    let id = 'harness', embed = false;
+    try { const sp = new URLSearchParams(window.location.search), p = sp.get('p'); if (p && CS[p]) id = p; embed = sp.get('embed') === '1'; } catch (e) {}
+    // embedded in the landing's end view: no header, footer or Ask of its own, on a clear ground
+    if (embed) { const de = document.documentElement; de.style.background = 'rgb(251,250,247)'; de.style.overscrollBehavior = 'contain'; document.body.style.background = 'rgb(251,250,247)'; }
+    if (id !== this.state.id || embed) this.setState({ id, embed });
+    document.title = CS[id].title.join(' ') + ' — Leo Coleman';
+  }
+  renderVals() {
+    const id = this.state.id, d = CS[id], i = ORDER.indexOf(id), nid = ORDER[(i + 1) % ORDER.length], pg = this.state.embed ? 'Case%20Study.dc.html?embed=1&p=' : PAGE;
+    const docs = d.docs || {};
+    const cs = {
+      tint: d.tint, tagBg: d.tagBg || 'rgb(232,236,251)', soon: !!d.soon,
+      eyebrow: d.eyebrow, t1: d.title[0], t2: d.title[1], lede: d.lede, scope: d.scope, demo: d.demo,
+      stage: d.stage, hasPoster: !!d.stage.poster, noPoster: !d.stage.poster,
+      rail: d.stage.rail.map((t, k) => ({ k: ['Arrive', 'Inspect', 'Reveal'][k], t, line: k === 0 ? COBALT : RULE, col: k === 0 ? COBALT : MUTED })),
+      stepsLabel: d.stepsLabel, steps: d.steps.map((s, k) => ({ n: pad(k + 1), title: s.title, items: s.items })),
+      qLeft: d.questions.slice(0, 3), qRight: d.questions.slice(3),
+      docs: {
+        intro: docs.intro || '',
+        hasFigure: !!docs.fig, fig: docs.fig || { eyebrow: '', title: '', version: '', note: '' },
+        hasNumbered: !!docs.numbered, numbered: docs.numbered ? { label: docs.numbered.label, items: docs.numbered.items.map((x, k) => ({ n: pad(k + 1), t: x.t, s: x.s })) } : { label: '', items: [] },
+        defs: docs.defs || [],
+        hasChips: !!docs.chips, chips: docs.chips ? { label: docs.chips.label, items: docs.chips.items, note: docs.chips.note || '', hasNote: !!docs.chips.note } : { label: '', items: [], note: '', hasNote: false },
+        tables: (docs.tables || []).map((tb) => ({ label: tb.label, note: tb.note || '', head: tb.head, cols: tb.cols, minW: tb.minW, rows: tb.rows.map((r, ri) => ({ cols: tb.cols, rule: ri ? SOFT_RULE : 'transparent', cells: r.map((t, ci) => ({ t, font: ci === 0 ? "400 12px/20px 'DM Mono', ui-monospace, monospace" : "400 13px/20px 'DM Sans', system-ui, sans-serif", col: ci === 0 ? COBALT : t === '—' ? MUTED : INK })) })) })),
+      },
+      hasInside: !!d.inside, inside: d.inside ? { label: d.inside.label, rows: d.inside.rows.map((r) => rowFor(r, pg)) } : { label: '', rows: [] },
+      next: Object.assign({ label: nid === 'harness' ? 'Back to the start' : 'Next', href: pg + nid }, ROW[nid]),
+      hasAside: !!d.aside, aside: d.aside || { label: '', title: '', body: '' },
+    };
+    return {
+      id, cs, docsRef: this.docsRef, askPad: this.state.embed ? 'var(--hb-pr, 0px)' : (this.state.askPad || 0) + 'px', notEmbed: !this.state.embed, isEmbed: this.state.embed, pageBg: this.state.embed ? 'rgb(251,250,247)' : 'rgb(244,241,235)',
+      fullHref: 'Case%20Study.dc.html?p=' + id,
+      backToEstate: () => { try { window.parent.dispatchEvent(new CustomEvent('hb-case-close')); } catch (err) {} },
+      toDocs: () => { const el = this.docsRef.current; if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: 'smooth' }); },
+      askToggle: () => window.dispatchEvent(new CustomEvent('hb-ask', { detail: 'toggle' })),
+    };
+  }
+}
+</script>
+</body>
+</html>

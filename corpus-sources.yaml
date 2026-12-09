@@ -1,0 +1,125 @@
+# Which repositories' documentation Ask can search, and which of it. `ci/sync_docs.py` reads this file; the ingest workflow's
+# image build syncs the repositories' default branches into /docs-corpus of the corpus image, beside the curated notes in
+# /corpus, and the Job `resume-library` in quantlay-infra loads that into the library `resume-docs` (tenant resume-visitors),
+# which Ask searches on demand beside the notes (`resume`). CI never writes the cluster or the database.
+#
+# The site is public: whatever is loaded can come out in a visitor's answer. So `ci/sync_docs.py` runs a safety pass over
+# every file before anything is written (see its header): private addresses, cluster hostnames, e-mail addresses and
+# OpenBao paths become `[internal]`; a file with anything credential-like in it is left out whole. Both are counted in
+# docs-corpus/SYNC_REPORT.json and the job summary. This file decides which files are *selected*; the pass decides what
+# of them may be said.
+#
+# Format
+#   defaults.include   globs (relative to a repository's root, case-insensitive; `*` stays in a folder, `**` crosses
+#                      folders) that select documents: README*.md at any depth, and docs/**/*.md.
+#   defaults.exclude   `{glob, why}`: removed from the selection in every repository. A `why` is required, and is printed
+#                      next to every file it removes (job summary, SYNC_REPORT.json).
+#   sources[]          `repo`, `project` (the folder under docs-corpus/ and the `project` Ask's passages carry), optional
+#                      `branch` (default: the repository's default branch), optional `include` (replaces the default) and
+#                      `exclude` (added to the default's).
+#
+# How a source repository tells live-resume its docs changed (an event, never a timer): a workflow on a push to main that
+# sends `repository_dispatch` with event type `docs-changed`. The token needs write access to LSAL-Solutions/live-resume
+# only (a fine-grained token with Contents: read and write on that one repository, or a GitHub App token the same way),
+# kept in the secret LIVE_RESUME_DISPATCH_TOKEN of the source repository. Put this in
+# .github/workflows/docs-changed.yml of each source repository (`runs-on`: use a label the repository's runners have):
+#
+#   name: docs-changed
+#   on:
+#     push:
+#       branches: [main]
+#       paths: ["README*.md", "**/README*.md", "docs/**"]
+#   permissions: {}
+#   jobs:
+#     notify:
+#       runs-on: ubuntu-latest
+#       steps:
+#         - name: Tell live-resume the docs changed
+#           env:
+#             TOKEN: ${{ secrets.LIVE_RESUME_DISPATCH_TOKEN }}
+#           run: |
+#             curl -fsS -X POST https://api.github.com/repos/LSAL-Solutions/live-resume/dispatches \
+#               -H "Accept: application/vnd.github+json" -H "Authorization: Bearer ${TOKEN}" \
+#               -d "{\"event_type\":\"docs-changed\",\"client_payload\":{\"repo\":\"${GITHUB_REPOSITORY}\",\"sha\":\"${GITHUB_SHA}\"}}"
+#
+# GitHub runs a repository_dispatch workflow from live-resume's default branch (main), so the ingest workflow must be on
+# main before a source repository's dispatch does anything.
+#
+# Each repository also needs the CI GitHub App installed on it, with contents: read (ci/app_token.py mints one token per
+# repository, and says which repository lacks the App).
+
+defaults:
+  include:
+    - "**/README*.md"
+    - "docs/**/*.md"
+  exclude:
+    # Imported, not Leo's own writing.
+    - {glob: "**/skills/**", why: "vendored skills (imported content, not this project's documentation)"}
+    - {glob: "**/third_party/**", why: "vendored third-party content"}
+    - {glob: "**/third-party/**", why: "vendored third-party content"}
+    - {glob: "**/node_modules/**", why: "installed dependencies"}
+    - {glob: "**/vendor/**", why: "vendored third-party content"}
+    - {glob: "**/vendored/**", why: "vendored third-party content"}
+    - {glob: "**/Assets.xcassets/**", why: "Xcode/Flutter project boilerplate"}
+    - {glob: "**/THIRD_PARTY_NOTICES*", why: "third-party licence notices"}
+    - {glob: "**/licenses/**", why: "third-party licence texts"}
+    # Generated.
+    - {glob: "**/CHANGELOG*", why: "changelog (generated history, not documentation)"}
+    - {glob: "**/RELEASE_NOTES*", why: "release notes (generated history)"}
+    - {glob: "**/generated/**", why: "generated files"}
+    - {glob: "**/dist/**", why: "build output"}
+    - {glob: "**/build/**", why: "build output"}
+    - {glob: "**/coverage/**", why: "test coverage output"}
+    - {glob: "**/fixtures/**", why: "test fixtures"}
+    - {glob: "**/evals/corpora/**", why: "eval corpus snapshots: frozen copies of this corpus (duplicates, and files the live sources exclude)"}
+    # What went wrong, and what was being tried: not what the project is.
+    - {glob: "**/*incident*", why: "incident write-up"}
+    - {glob: "**/incidents/**", why: "incident write-up"}
+    - {glob: "**/*postmortem*", why: "postmortem"}
+    - {glob: "**/*post-mortem*", why: "postmortem"}
+    - {glob: "**/postmortems/**", why: "postmortem"}
+    - {glob: "**/campaigns/**", why: "campaign drafts"}
+    - {glob: "**/campaign-*", why: "campaign drafts"}
+    # Working memory of agents and people.
+    - {glob: "**/memory/**", why: "memory folder"}
+    - {glob: "**/memories/**", why: "memory folder"}
+    - {glob: "**/notes/**", why: "notes folder"}
+    - {glob: "**/.claude/**", why: "agent working folder"}
+    - {glob: "**/.codex/**", why: "agent working folder"}
+    - {glob: "**/scratch/**", why: "scratch folder"}
+
+sources:
+  - repo: LSAL-Solutions/agent-harness
+    project: harness
+    exclude:
+      - {glob: "docs/Quantlay GTM Agent Team.md", why: "Quantlay's go-to-market and campaign plan for a marketing agent team: campaign material, not harness documentation"}
+      - {glob: "docs/plans/**", why: "private planning (owner 2026-12-08): the job-requirements plan names target roles, salary bands and gaps; the tuning, model-eval and Axis plans are work plans, not documentation"}
+
+  - repo: LSAL-Solutions/agent-protocol
+    project: agent-protocol
+
+  - repo: LSAL-Solutions/quantlay
+    project: quantlay
+    exclude:
+      - {glob: "archive/**", why: "archived app code that the design superseded (its README is the move manifest)"}
+      - {glob: "quarantine/**", why: "stale code held for deletion (its README is the audit manifest)"}
+      - {glob: "docs/evidence/**", why: "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"}
+      - {glob: "docs/treatments/*-html/**", why: "exported design-mockup boilerplate"}
+
+  - repo: LSAL-Solutions/quantlay-infra
+    project: quantlay-infra
+    exclude:
+      - {glob: "k3s-ha/spark2-no-workloads/**", why: "superseded the day it was last edited and written around a node reset"}
+      - {glob: "k3s-ha/netplan/**", why: "superseded by platform/nmstate (it says so itself)"}
+      - {glob: "reference/**", why: "reference copies of another repository's workflows, marked not active"}
+
+  - repo: LSAL-Solutions/live-resume
+    project: live-resume
+
+  - repo: LSAL-Solutions/estate-dashboard
+    project: estate
+    exclude:
+      - {glob: "web/fonts/**", why: "vendored font files' notes"}
+
+  - repo: LSAL-Solutions/axis-study
+    project: axis

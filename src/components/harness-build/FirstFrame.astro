@@ -1,0 +1,139 @@
+---
+// The landing's first frame, as plain HTML in the page: the header, the site plan's words and its five plots, and the
+// rail, where the Harness Build draws them. It paints with the page, before the build's code has loaded, and the build
+// takes it away once it has drawn its own (HarnessBuild). The UX review: "A blank first moment … show the site plan's
+// first frame while it loads" (specs/Landing UX Review.dc.html).
+//
+// Its words and sizes mirror harness-build.jsx: SiteHeader (the landing's bar, styles/build-topbar.css), SitePlanUI, PlotRow and ACTS, EcButton, and
+// the rail (ProgressRail). The script beside it places the plan as HarnessBuild's measure() would: in the 16:9 frame
+// on a wide screen, in the words' layer at the top of a tall one, in the column of a sideways phone. A visit that
+// stands elsewhere (a plot's address, or this tab's visit away from the plan) gets the header alone.
+import ResumeMenu from "../ResumeMenu.astro";
+
+const PLOTS = [
+  { id: "harness", mono: "AH", name: "The harness", line: "Models, a gateway and sandboxes, under one office." },
+  { id: "quantlay", mono: "QL", name: "Quantlay", line: "Football forecasts, on the same cluster." },
+  { id: "axis", mono: "AL", name: "Axis Learning", line: "A study guide every week, reviewed live." },
+  { id: "resi", mono: "MR", name: "MyLiveResi.app", line: "Live résumés from real work. Coming soon." },
+  { id: "estate", mono: "ES", name: "Estate console", line: "The platform engineer’s view of all of it." },
+];
+const out = "M3 9L9 3M4 3H9V8";
+---
+<div id="hb-first">
+  <header class="hb-top">
+    <div class="hb-top-in">
+      <div class="hb-id">
+        <a class="hb-name" href="/">Leo Coleman</a>
+        <div class="hb-role">Applied AI engineer<span class="hb-city">, Holly Springs, NC</span></div>
+      </div>
+      <nav class="hb-nav" aria-label="Contact">
+        <a class="hb-link hb-wide" href="/#experience">Experience</a>
+        <button class="hb-link hb-mid" type="button">Ask my agent</button>
+        <ResumeMenu linkClass="hb-link" class="hb-wide" />
+        <a class="hb-link hb-wide" href="https://www.linkedin.com/in/leo-coleman-a6815296/">LinkedIn</a>
+        <a class="hb-btn" href="mailto:lcoleman0422@yahoo.com">Email Leo</a>
+      </nav>
+    </div>
+  </header>
+  <div class="f-plan">
+    <div class="f-in">
+      <div class="f-eye">Watch the build</div>
+      <div class="f-hl">Five builds, one <i>harness.</i></div>
+      <div class="f-sub">Pick a plot, scroll to build in order, or play it all.</div>
+      <div class="f-list">
+        {PLOTS.map((p) => (
+          <a class="f-row" href={"#" + p.id} data-id={p.id}>
+            <span class="f-m">{p.mono}</span>
+            <span class="f-t"><span class="f-n">{p.name}</span><span class="f-l">{p.line}</span></span>
+            <span class="f-b">Built</span>
+            <svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true"><path d={out} /></svg>
+          </a>
+        ))}
+      </div>
+      <div class="f-act">
+        <span class="f-btn">Play the full build <svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5L10.5 6L3 10.5Z" class="f-fill" /></svg></span>
+        <span class="f-eye f-or">or scroll <svg width="16.5" height="16.5" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1V11M2 7L6 11L10 7" /></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="f-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+<script is:inline>
+  (function () {
+    var el = document.getElementById("hb-first");
+    if (!el) return;
+    var away = /^#(harness|quantlay|axis|resi|estate)$/.test(location.hash);
+    try {
+      var v = JSON.parse(sessionStorage.getItem("hb-visit") || "null");
+      if (v && v.v === 1 && (v.pick || v.prog > 0.003)) away = true;
+      // what this visit has built, marked as the plan marks it
+      if (v && v.v === 1 && Array.isArray(v.built)) v.built.forEach(function (id) { var r = el.querySelector('.f-row[data-id="' + id + '"]'); if (r) r.setAttribute("data-built", ""); });
+    } catch (e) {}
+    // the page's scrollbar keeps its width off the frame; the visit, not the browser, says where the scroll stands
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var t = document.createElement("div");
+    t.style.cssText = "position:absolute;top:-99px;width:99px;height:9px;overflow-y:scroll";
+    document.body.appendChild(t);
+    var sbw = t.offsetWidth - t.clientWidth;
+    t.remove();
+    el.style.setProperty("--sbw", sbw + "px");
+    if (away) { el.setAttribute("data-away", ""); return; }
+    // the build's view is the large viewport (100lvh: the page scrolls, and a phone's bars give way), and so is this
+    var lp = document.createElement("div");
+    lp.style.cssText = "position:fixed;top:0;width:0;height:100lvh;visibility:hidden";
+    document.body.appendChild(lp);
+    var LVH = lp.offsetHeight || innerHeight;
+    lp.remove();
+    var H0 = 82, aw = document.documentElement.clientWidth - sbw, ah = LVH - H0, k, x, y, w, z = 1, mode, compact = false;
+    if (aw / ah >= 1.2) {
+      var kk = Math.min(aw / 1920, ah / 1080);
+      if (kk >= 0.47) { mode = "wide"; k = kk; x = (aw - 1920 * k) / 2 + 120 * k; y = H0 + (ah - 1080 * k) * 0.3 + 80 * k; w = 660; }
+      else {
+        mode = "side"; compact = true;
+        var tk = Math.max(0.46, Math.min(0.6, ah / 620)), colW = Math.max(320, Math.min(540, aw * 0.46)), pad = Math.max(24, Math.min(96, aw * 0.06667));
+        k = tk; x = pad; y = H0 + 10; w = Math.min(660, (colW - pad - 12) / tk);
+      }
+    } else {
+      mode = "tall";
+      var phone = aw < 640, tk2 = phone ? Math.max(0.54, Math.min(0.62, aw / 700)) : Math.max(0.62, Math.min(0.8, aw / 1040));
+      var pad2 = Math.max(24, Math.min(96, aw * 0.06667));
+      compact = phone; z = phone ? 1.28 : 1;
+      k = tk2 * z; x = pad2; y = H0 + (phone ? 18 : 36); w = Math.min(660 * z, (aw - 2 * pad2) / tk2) / z;
+    }
+    el.style.setProperty("--k", k); el.style.setProperty("--x", x + "px"); el.style.setProperty("--y", y + "px");
+    el.style.setProperty("--w", w + "px"); el.style.setProperty("--hz", 1 / z);
+    el.setAttribute("data-mode", mode);
+    if (aw < 640) el.setAttribute("data-narrow", "");
+    if (compact) el.setAttribute("data-compact", "");
+  })();
+</script>
+<style is:global>
+  #hb-first { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #f4f6f3; color: #14201a; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; }
+  #hb-first .f-row { color: inherit; text-decoration: none; }
+  #hb-first svg path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  #hb-first svg path.f-fill { fill: currentColor; stroke: none; }
+  #hb-first .f-plan { position: absolute; left: var(--x, 120px); top: var(--y, 132px); width: var(--w, 660px); transform: scale(var(--k, 1)); transform-origin: 0 0; }
+  #hb-first[data-away] .f-plan, #hb-first[data-away] .f-rail { display: none; }
+  #hb-first .f-in { display: flex; flex-direction: column; gap: 15px; }
+  #hb-first .f-eye { font: 500 18px/24px Archivo, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #56635b; }
+  #hb-first .f-hl { font: 700 calc(54px * var(--hz, 1))/1.06 Archivo, 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.02em; }
+  #hb-first .f-hl i { color: #1e6b3a; font-style: normal; }
+  #hb-first .f-sub { font: 400 24px/36px 'Source Serif 4', Georgia, 'Times New Roman', serif; color: #56635b; }
+  #hb-first[data-mode="side"] .f-sub { display: none; }
+  #hb-first .f-list { display: flex; flex-direction: column; border-top: 1.5px solid rgb(214, 221, 213); }
+  #hb-first .f-row { box-sizing: border-box; display: flex; align-items: center; gap: 24px; min-height: 66px; padding: 21px 0; border-bottom: 1.5px solid rgb(214, 221, 213); }
+  #hb-first[data-compact] .f-row { padding: 7.5px 0; }
+  #hb-first .f-m { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 51px; height: 51px; border-radius: 15px; background: #14201a; color: #f4f6f3; font: 400 18px/24px Archivo, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.02em; }
+  #hb-first .f-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  #hb-first .f-n { font: 700 24px/36px Archivo, 'Helvetica Neue', Arial, sans-serif; }
+  #hb-first .f-l { font: 400 16.5px/24px 'Source Serif 4', Georgia, 'Times New Roman', serif; color: #56635b; }
+  #hb-first[data-compact] .f-l { display: none; }
+  #hb-first .f-b { display: none; font: 500 18px/24px Archivo, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #1e6b3a; }
+  #hb-first .f-row[data-built] .f-b { display: inline; }
+  #hb-first .f-act { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 9px; }
+  #hb-first .f-btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 66px; padding: 0 24px; border-radius: 9px; background: #1e6b3a; color: #ffffff; font: 500 19.5px/27px Archivo, 'Helvetica Neue', Arial, sans-serif; }
+  #hb-first .f-or { display: inline-flex; align-items: center; gap: 9px; color: #14201a; }
+  #hb-first .f-rail { position: absolute; right: calc(8px + var(--sbw, 0px)); top: 100px; bottom: 100px; width: 28px; display: flex; flex-direction: column; gap: 6px; }
+  #hb-first[data-narrow] .f-rail { right: var(--sbw, 0px); bottom: 96px; }
+  #hb-first .f-rail span { flex: 1 1 0; min-height: 24px; width: 3px; margin: 0 auto; border-radius: 2px; background: rgba(20, 32, 26, 0.14); }
+</style>

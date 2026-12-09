@@ -1,0 +1,56 @@
+/* The Lab (pages/lab.astro): the landing's own tokens and parts (styles/landing.css) with the few rules a two-column
+   comparison needs. Nothing here restyles a landing class. Colours are the landing's: ink #14201a, slate #56635b, ledger
+   green #1e6b3a, tint #e1ece0, rule #d6ddd5, page #f4f6f3. */
+.lab-q-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.lab-q{width:100%;height:100%;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:10px 14px;text-align:left}
+.lab-q .tag{margin-top:4px;padding:2px 8px;font-size:0.75rem}
+.lab-q span.q{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:0.9375rem;line-height:1.5}
+.lab-ask{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin-top:24px}
+.lab-ask .grow{flex:1 1 320px;min-width:0}
+.lab-input{display:block;width:100%;min-height:44px;margin-top:6px;padding:0 12px;box-sizing:border-box;border:1px solid #56635b;border-radius:6px;background:#ffffff;color:#14201a;font-family:'Source Serif 4',Georgia,serif;font-size:1rem;caret-color:#1e6b3a}
+.lab-count{margin-top:4px;text-align:right}
+.btn[disabled],.btn2[disabled]{opacity:0.6;cursor:default}
+.lab-notices{display:grid;gap:8px;margin-top:16px}
+.lab-notice{margin:0;padding:12px 16px;border-radius:6px;background:#e1ece0;color:#14201a;font-size:0.9375rem;line-height:1.6}
+.lab-status{margin:12px 0 0;min-height:1.54em}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+@media (min-width:960px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lab-col{padding:24px;box-sizing:border-box;overflow:visible;min-width:0}
+.lab-col header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px}
+.lab-col header p{margin:2px 0 0}
+.lab-state{margin:16px 0 0;min-height:1.6em;color:#56635b;font-size:0.9375rem;line-height:1.6}
+.lab-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:16px 0 0;padding:16px 0;border-top:1px solid #d6ddd5;border-bottom:1px solid #d6ddd5}
+.lab-stats dt{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.75rem;line-height:1.333;letter-spacing:0.06em;text-transform:uppercase;color:#56635b}
+.lab-stats dd{margin:2px 0 0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.3;font-variant-numeric:tabular-nums;color:#14201a}
+.lab-stats dd small{display:block;margin-top:2px;font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:0.8125rem;line-height:1.4;color:#56635b}
+.lab-answer{margin:16px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3.25rem}
+.lab-answer.is-empty{color:#56635b}
+.lab-problem{margin:12px 0 0;padding:12px 16px;border-radius:6px;border:1px solid #14201a;font-size:0.9375rem;line-height:1.6}
+.lab-how{margin-top:16px;border-top:1px solid #d6ddd5;padding-top:4px}
+.lab-how > summary,.lab-pass > summary,.lab-result > summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.385;color:#14201a}
+.lab-pass > summary,.lab-result > summary{min-height:36px;font-size:0.8125rem}
+.lab-how > summary:focus-visible,.lab-pass > summary:focus-visible,.lab-result > summary:focus-visible{outline:none;box-shadow:0 0 0 2px #f4f6f3,0 0 0 4px #1e6b3a;border-radius:3px}
+.lab-how h4{margin:20px 0 4px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:0.9375rem;line-height:1.47}
+.lab-how p{margin:4px 0 0;font-size:0.9375rem;line-height:1.6}
+.lab-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:8px 0 0;font-size:0.9375rem;line-height:1.6}
+.lab-kv dt{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.9;color:#56635b}
+.lab-kv dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lab-mount{margin:12px 0 0}
+.lab-mount h5{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:0.8125rem;line-height:1.54;color:#56635b}
+.lab-pass{border-top:1px solid #d6ddd5}
+.lab-pass pre,.lab-result pre{margin:0 0 12px;padding:12px 14px;max-height:360px;overflow:auto;border-radius:6px;background:#f4f6f3;font-family:'Source Serif 4',Georgia,serif;font-size:0.875rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab-pass .where{font-weight:400;color:#56635b}
+.lab-tool{margin:8px 0 0;padding:12px 14px;border:1px solid #d6ddd5;border-radius:6px}
+.lab-tool b{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700}
+.lab-tool pre{margin:8px 0 0}
+.lab-steps{margin-top:8px}
+.lab-steps .tbl th,.lab-steps .tbl td{padding:8px 12px;font-size:0.875rem}
+.lab-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px;margin-top:24px}
+.lab-tile{padding:14px 16px;background:#ffffff;border:1px solid #d6ddd5;border-radius:6px;min-width:0}
+.lab-tile .num{margin-top:4px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.75rem;line-height:1.2;font-variant-numeric:tabular-nums;color:#14201a}
+.lab-tile .num small{margin-left:4px;font-weight:500;font-size:0.8125rem;color:#56635b}
+.lab-tile svg{display:block;width:100%;height:28px;margin-top:6px}
+.lab-tile svg polyline{fill:none;stroke:#1e6b3a;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lab-tile .foot{margin:4px 0 0}
+.lab-card{padding:24px;max-width:720px}
+@media (max-width:480px){.lab-stats{grid-template-columns:minmax(0,1fr)}}
